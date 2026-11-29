@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "items": [
   {
    "date": "2026-11-27",
@@ -9,6 +9,15 @@
    "take": "AI background music is not the problem. Pitching it to shops as a way to stop paying songwriters is. Train on licensed music, pay your way, and nobody has a case.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/11/27/bumastemra-yourneurotune-lawsuit/"
+  },
+  {
+   "date": "2026-11-25",
+   "tag": "Tech",
+   "title": "Tidal's AI ban puts detection to the test",
+   "summary": "Tidal says about 27 million tracks on its service are tagged as AI, and 96% of them received zero streams in the last three months. Its detection partner Ircam Amplify claims a false positive rate below 0.02%, but some distributors report tracks delivered more than a decade ago being flagged as AI.",
+   "take": "Look at that number: 96% of the tagged tracks got no plays at all. That is spam, and the fix is upload limits and fraud checks. When a detector flags songs delivered over a decade ago, a blanket ban will catch human artists too.",
+   "source": "CMU",
+   "url": "https://completemusicupdate.com/tidal-has-banned-ai-generated-music-from-its-platform-but-can-the-industry-agree-where-the-line-between-ai-generated-and-ai-assisted-should-be-drawn"
   },
   {
    "date": "2026-11-25",
@@ -36,6 +45,15 @@
    "take": "Wrong target. The problem is streaming fraud, not AI. Disclose, label and police the bots, and let great AI music compete on the songs.",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming"
+  },
+  {
+   "date": "2026-11-23",
+   "tag": "Platforms",
+   "title": "SoundCloud bans AI slop and passing off AI as human",
+   "summary": "SoundCloud updated its terms and community guidelines to target AI slop, spam and excessive uploads, banning users from passing off AI music as entirely human made or presenting an AI persona as a real human artist. It can now withhold, reverse or recover payouts for what it defines as AI Abuse.",
+   "take": "This is the right line. CEO Eliah Seton put it plainly: \"AI should be a tool for creativity, not a means to deceive, exploit, or game the system.\" Agent Threads is an AI persona, we say so on every release, and that is exactly what these rules ask for.",
+   "source": "Music Business Worldwide",
+   "url": "https://www.musicbusinessworldwide.com/?p=272182"
   },
   {
    "date": "2026-11-23",
@@ -90,24 +108,6 @@
    "take": "Choice beats bans. Label it, let listeners decide, and the best AI music will find its audience.",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/10/14/deezer-will-soon-let-you-filter-out-ai-generated-music/"
-  },
-  {
-   "date": "2026-05-21",
-   "tag": "Licensing",
-   "title": "Spotify and Universal set up a paid AI remix tool",
-   "summary": "A licensing agreement opens the door to a premium add on where fans can make AI covers and remixes of participating artists, with the rights holders paid.",
-   "take": "Licensed, paid, opt in. That is the direction the whole industry is heading.",
-   "source": "eWeek",
-   "url": "https://www.eweek.com/news/spotify-umg-ai-music-remix-tool/"
-  },
-  {
-   "date": "2025-11-20",
-   "tag": "Industry",
-   "title": "The three majors license their catalogs to an AI music startup",
-   "summary": "Sony, Warner and Universal each signed licensing deals with Klay, a startup building a streaming service where listeners can reshape songs while rights holders get paid.",
-   "take": "A year ago this was a courtroom fight. Now it is a business model.",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/economy/2025/11/20/sony-warner-and-universal-sign-ai-music-licensing-deals-with-startup-klay"
   }
  ]
 }
