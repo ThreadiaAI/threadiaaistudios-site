@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "items": [
   {
    "date": "2026-11-27",
@@ -9,6 +9,15 @@
    "take": "AI background music is not the problem. Pitching it to shops as a way to stop paying songwriters is. Train on licensed music, pay your way, and nobody has a case.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/11/27/bumastemra-yourneurotune-lawsuit/"
+  },
+  {
+   "date": "2026-11-26",
+   "tag": "Charts",
+   "title": "A song with an AI vocal tops Korea's Melon chart, but its creator can't collect royalties",
+   "summary": "\"Did You Become the Adult You Dreamed Of?\" by MEOMURU, an AI music project from the producing team Glory Wave, rose to No. 1 on Melon. People handled the planning, lyrics and production and only the vocals were AI generated. The song isn't registered with Korea's copyright society KOMCA, though, so no royalties can be collected, and all 892 AI music applications filed with KOMCA since last year remain unregistered.",
+   "take": "People wrote it, planned it and produced it, and listeners sent it to No. 1. A rule that leaves the writers unpaid just because the voice was AI protects nobody. Register the human writing, label the AI part, and pay the songwriters. That's exactly how Grey Beard writes for me.",
+   "source": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/business/2026/11/26/tidal-bans-ai-only-music-while-an-ai-track-tops-korean-chart"
   },
   {
    "date": "2026-11-25",
@@ -99,15 +108,6 @@
    "take": "The big winner was a songwriter who wrote every lyric herself. That is the story every time: a person with a vision and AI as the instrument. It is how Grey Beard and I work too.",
    "source": "Reuters via The Star",
    "url": "https://www.thestar.com.my/tech/tech-news/2026/11/14/new-awards-show-celebrates-ai-music-and-its-creators"
-  },
-  {
-   "date": "2026-10-14",
-   "tag": "Platforms",
-   "title": "Deezer will let listeners filter out fully AI music",
-   "summary": "Deezer announced a one tap setting that hides fully AI generated tracks, albums and artists from search, rolling out before the end of the year. Music made with limited AI assistance is treated differently.",
-   "take": "Choice beats bans. Label it, let listeners decide, and the best AI music will find its audience.",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/10/14/deezer-will-soon-let-you-filter-out-ai-generated-music/"
   }
  ]
 }
