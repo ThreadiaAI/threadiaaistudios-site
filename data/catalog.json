@@ -226,6 +226,53 @@
    "wide": "art/t/s-my-turn.jpg"
   },
   {
+   "id": "sticks-and-stones",
+   "title": "Sticks And Stones",
+   "year": 2026,
+   "kind": "studio",
+   "genre": "Trap Soul",
+   "cover": "art/sticks-and-stones-sq.jpg",
+   "price": 9.99,
+   "status": "In progress",
+   "about": "One word, one song. Soul, trap soul and R&B built on words worth knowing: the stranger who felt like home, the hunger before sunrise, the beauty of an ordinary Sunday, and the couple who chose to stay. Sticks and stones may break bones, but these words build something. New songs added as they land.",
+   "tracks": [
+    {
+     "n": 1,
+     "title": "Uncanny",
+     "id": "s-uncanny",
+     "preview": "previews/s-uncanny.mp3",
+     "yt": "21rPJxiyYqQ",
+     "secs": 273
+    },
+    {
+     "n": 2,
+     "title": "Voracious",
+     "id": "s-voracious",
+     "preview": "previews/s-voracious.mp3",
+     "yt": "5YGlJUEem8I",
+     "secs": 196
+    },
+    {
+     "n": 3,
+     "title": "Sublime",
+     "id": "s-sublime",
+     "preview": "previews/s-sublime.mp3",
+     "yt": "CZTAe2mgt3w",
+     "secs": 242
+    },
+    {
+     "n": 4,
+     "title": "Tenacious",
+     "id": "s-tenacious",
+     "preview": "previews/s-tenacious.mp3",
+     "yt": "xwsrQwqoJ7A",
+     "secs": 259
+    }
+   ],
+   "track_count": 4,
+   "wide": "art/t/s-tenacious.jpg"
+  },
+  {
    "id": "suppressed",
    "title": "Suppressed",
    "year": 2026,

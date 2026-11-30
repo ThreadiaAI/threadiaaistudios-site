@@ -194,17 +194,17 @@
   $("#drawerX").onclick = closeDrawer; $("#scrim").onclick = closeDrawer;
 
   /* ---------------- albums ---------------- */
-  const albumQueue = a => a.tracks.map(t => ({ id: a.id + "-" + t.n, title: t.title, preview: t.preview, yt: t.yt, sub: a.title, art: a.cover, cover: a.cover, buy: { ...a, kind: "album", art: a.cover } }));
+  const albumQueue = a => a.tracks.map(t => ({ id: a.id + "-" + t.n, title: t.title, preview: t.preview, yt: t.yt, sub: a.title, art: a.cover, cover: a.cover, buy: a.status === "In progress" ? (CAT.songs.find(x => x.id === t.id) || { ...a, kind: "album", art: a.cover }) : { ...a, kind: "album", art: a.cover } }));
   function openAlbum(a) {
     openDrawer(`<p class="kicker">${esc(a.kind === "studio" ? "Vocal album" : "Instrumental series")} · ${esc(a.genre)}</p>
       <h2 class="d-title">${esc(a.title)}</h2><p class="d-sub">Agent Threads · ${a.track_count} tracks · ${esc(a.status)}</p>
       <div class="d-cover" style="background-image:url('${esc(a.cover)}')"></div>
       <p class="d-sub">${esc(a.about)}</p>
-      <div class="d-buy"><div><small class="mutedish">Instant download after purchase</small><div class="pr">${money(a.price)}</div></div><div class="d-btns">${shareBtn("dShare", "Share " + a.title)}<button class="btn btn-primary" id="dBuy">Buy album</button></div></div>
+      ${a.status === "In progress" ? `<div class="d-buy"><div><small class="mutedish">Album in progress, new songs added as they land</small><div class="pr" style="font-size:1rem">Get each song as a single</div></div><div class="d-btns">${shareBtn("dShare", "Share " + a.title)}</div></div>` : `<div class="d-buy"><div><small class="mutedish">Instant download after purchase</small><div class="pr">${money(a.price)}</div></div><div class="d-btns">${shareBtn("dShare", "Share " + a.title)}<button class="btn btn-primary" id="dBuy">Buy album</button></div></div>`}
       <button class="btn btn-ghost" id="dPlay" style="margin-bottom:12px">${ICON_PLAY} Play all previews</button>
       <ol class="tracklist">${a.tracks.map((t, i) => `<li data-i="${i}" data-pid="${esc(a.id + "-" + t.n)}"><span class="n">${String(t.n).padStart(2, "0")}</span><span class="t">${esc(t.title)}</span><span class="d">${(CAT.songs.find(x => x.id === t.id) || {}).page ? `<a class="link lyr" href="${esc(CAT.songs.find(x => x.id === t.id).page)}">Lyrics</a>` : (t.preview ? "1:00" : "")}</span></li>`).join("")}</ol>`);
     const q = albumQueue(a);
-    $("#dBuy").onclick = () => addToCart({ ...a, kind: "album", art: a.cover });
+    if ($("#dBuy")) $("#dBuy").onclick = () => addToCart({ ...a, kind: "album", art: a.cover });
     $("#dShare").onclick = () => share("album", a);
     $("#dPlay").onclick = () => playQueue(q, 0);
     $$("#drawerBody .tracklist li").forEach(li => li.onclick = () => playQueue(q, +li.dataset.i));
