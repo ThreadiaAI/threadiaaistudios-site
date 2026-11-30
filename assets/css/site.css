@@ -857,3 +857,7 @@ section[id]{scroll-margin-top:84px}
   .bk-hero-bg{transform:none;inset:0}
   .col-card:hover,.bk-ch:hover .bk-ch-art img,.ab-feature:hover .ab-feature-bg{transform:none}
 }
+
+/* the music pill steps up above the audiobook player when it is open */
+body.bk-has-player .bgm{bottom:92px}
+@media (max-width:900px){body.bk-has-player .bgm{bottom:132px}}

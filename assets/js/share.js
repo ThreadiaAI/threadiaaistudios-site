@@ -43,6 +43,7 @@
       ["Copy link", null],
       ["X", "https://x.com/intent/post?text=" + t + "&url=" + u + "&via=AgentThreads"],
       ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + u],
+      ["LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + u],
       ["WhatsApp", "https://wa.me/?text=" + encodeURIComponent(text + " " + url)],
       ["Reddit", "https://www.reddit.com/submit?url=" + u + "&title=" + encodeURIComponent(title)],
       ["Email", "mailto:?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(text + "\n\n" + url)]
