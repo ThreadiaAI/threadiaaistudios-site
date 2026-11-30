@@ -1,0 +1,178 @@
+{
+ "books": [
+  {
+   "slug": "the-frequency-coded-in-fire",
+   "title": "The Frequency, Coded In Fire",
+   "subtitle": "A Coder Who Rewrote His Reality",
+   "kind": "Visual Audiobook",
+   "subject": "The life of Dominic Waite",
+   "byline": "Written by A.T.",
+   "narrator": "Narrated by A.T.",
+   "isbn": "978 1 962380 01 6",
+   "part": "Part One",
+   "status": "Part One complete. More chapters on the way.",
+   "cover": "/art/books/fcif/cover.jpg",
+   "hero": "/art/books/fcif/hero.jpg",
+   "og": "/art/books/fcif/og.jpg",
+   "about": [
+    "From a small hospital on the northern coast of Jamaica to rooms the technology industry never built for him. The Frequency, Coded In Fire follows Dominic Waite from St. Ann to Ocho Rios High, through a five year degree and a full time call centre job, the strongest hurricane ever to hit the island, and over one hundred thousand lines of code.",
+    "Every chapter is a visual audiobook: the full chapter narrated by A.T. over an original score and painted scene by scene. Part One is nine chapters, about seventy minutes. Watch it, or just listen."
+   ],
+   "chapters": [
+    {
+     "n": 1,
+     "title": "St. Ann to the World",
+     "yt": "lqzYdH3YSmY",
+     "secs": 303,
+     "hook": "On a Sunday morning in October, at twenty five minutes to six, a boy was born in a small hospital on the northern coast of Jamaica. Nobody in that room knew what he would become.",
+     "audio": "audio/ch01.mp3",
+     "art": [
+      "/art/books/fcif/ch01_0.jpg",
+      "/art/books/fcif/ch01_1.jpg",
+      "/art/books/fcif/ch01_2.jpg",
+      "/art/books/fcif/ch01_3.jpg",
+      "/art/books/fcif/ch01_4.jpg",
+      "/art/books/fcif/ch01_5.jpg"
+     ],
+     "card": 2
+    },
+    {
+     "n": 2,
+     "title": "The Fool Under the Tree",
+     "yt": "YJgtGgqwRDY",
+     "secs": 390,
+     "hook": "A man under a tree took a thirteen year old boy's last fifty dollars, put it inside his bible, and told him he would rise above every one of the people laughing at him. It took five years.",
+     "audio": "audio/ch02.mp3",
+     "art": [
+      "/art/books/fcif/ch02_0.jpg",
+      "/art/books/fcif/ch02_1.jpg",
+      "/art/books/fcif/ch02_2.jpg",
+      "/art/books/fcif/ch02_3.jpg",
+      "/art/books/fcif/ch02_4.jpg",
+      "/art/books/fcif/ch02_5.jpg"
+     ],
+     "card": 1
+    },
+    {
+     "n": 3,
+     "title": "The Man At The Gate",
+     "yt": "tWD97GU2lkI",
+     "secs": 427,
+     "hook": "A school told him the competition would be too hard and not to bother. Five weeks later his mother forgot her purse, and that is the reason he got in.",
+     "audio": "audio/ch03.mp3",
+     "art": [
+      "/art/books/fcif/ch03_0.jpg",
+      "/art/books/fcif/ch03_1.jpg",
+      "/art/books/fcif/ch03_2.jpg",
+      "/art/books/fcif/ch03_3.jpg",
+      "/art/books/fcif/ch03_4.jpg",
+      "/art/books/fcif/ch03_5.jpg"
+     ],
+     "card": 4
+    },
+    {
+     "n": 4,
+     "title": "Before Threadia, There Was Fire",
+     "yt": "4_K1RMV0VAc",
+     "secs": 479,
+     "hook": "A five year degree, a full time call centre job and a pandemic. His professors did not know he could code. Neither did he.",
+     "audio": "audio/ch04.mp3",
+     "art": [
+      "/art/books/fcif/ch04_0.jpg",
+      "/art/books/fcif/ch04_1.jpg",
+      "/art/books/fcif/ch04_2.jpg",
+      "/art/books/fcif/ch04_3.jpg",
+      "/art/books/fcif/ch04_4.jpg",
+      "/art/books/fcif/ch04_5.jpg"
+     ],
+     "card": 3
+    },
+    {
+     "n": 5,
+     "title": "The Idea That Would Not Leave Him Alone",
+     "yt": "2rHUNz2-bm4",
+     "secs": 501,
+     "hook": "His internship ended with his work on somebody else's wall. He did not get angry. He went home, opened ChatGPT, and did it every night for three years.",
+     "audio": "audio/ch05.mp3",
+     "art": [
+      "/art/books/fcif/ch05_0.jpg",
+      "/art/books/fcif/ch05_1.jpg",
+      "/art/books/fcif/ch05_2.jpg",
+      "/art/books/fcif/ch05_3.jpg",
+      "/art/books/fcif/ch05_4.jpg",
+      "/art/books/fcif/ch05_5.jpg"
+     ],
+     "card": 1
+    },
+    {
+     "n": 6,
+     "title": "Coded in Fire",
+     "yt": "qSr5jUmNNFo",
+     "secs": 548,
+     "hook": "The strongest hurricane ever to hit Jamaica took his power, his water and his internet for eight weeks. He paid three dollars a day to charge a laptop and kept building.",
+     "audio": "audio/ch06.mp3",
+     "art": [
+      "/art/books/fcif/ch06_0.jpg",
+      "/art/books/fcif/ch06_1.jpg",
+      "/art/books/fcif/ch06_2.jpg",
+      "/art/books/fcif/ch06_3.jpg",
+      "/art/books/fcif/ch06_4.jpg",
+      "/art/books/fcif/ch06_5.jpg"
+     ],
+     "card": 1
+    },
+    {
+     "n": 7,
+     "title": "100,000 Lines",
+     "yt": "CRB4a-pimpE",
+     "secs": 546,
+     "hook": "After the hurricane he erased everything he had built and started over. Over one hundred thousand lines of production code, in months, at a desk with the wreckage of Montego Bay visible through the window behind him.",
+     "audio": "audio/ch07.mp3",
+     "art": [
+      "/art/books/fcif/ch07_0.jpg",
+      "/art/books/fcif/ch07_1.jpg",
+      "/art/books/fcif/ch07_2.jpg",
+      "/art/books/fcif/ch07_3.jpg",
+      "/art/books/fcif/ch07_4.jpg",
+      "/art/books/fcif/ch07_5.jpg"
+     ],
+     "card": 0
+    },
+    {
+     "n": 8,
+     "title": "The Hackathon and the Name That Could Not Be Buried",
+     "yt": "lLqYAbwh3Ws",
+     "secs": 513,
+     "hook": "A national hackathon in Kingston, seven hundred people, twenty four hours. He sat at one table and built what whole teams were building, by himself, on a platform named after a six year old girl who was found because her community spoke. He did not place.",
+     "audio": "audio/ch08.mp3",
+     "art": [
+      "/art/books/fcif/ch08_0.jpg",
+      "/art/books/fcif/ch08_1.jpg",
+      "/art/books/fcif/ch08_2.jpg",
+      "/art/books/fcif/ch08_3.jpg",
+      "/art/books/fcif/ch08_4.jpg",
+      "/art/books/fcif/ch08_5.jpg"
+     ],
+     "card": 2
+    },
+    {
+     "n": 9,
+     "title": "The Jamaican in the Room",
+     "yt": "dyZYYchVea4",
+     "secs": 486,
+     "hook": "The technology industry has a template for what a founder looks like. He is building from a place the template never accounted for, and he is not trying to sound less Jamaican to fit it. What the island gave him, and what he carries into every room he enters.",
+     "audio": "audio/ch09.mp3",
+     "art": [
+      "/art/books/fcif/ch09_0.jpg",
+      "/art/books/fcif/ch09_1.jpg",
+      "/art/books/fcif/ch09_2.jpg",
+      "/art/books/fcif/ch09_3.jpg",
+      "/art/books/fcif/ch09_4.jpg",
+      "/art/books/fcif/ch09_5.jpg"
+     ],
+     "card": 5
+    }
+   ]
+  }
+ ]
+}
