@@ -24,13 +24,20 @@
      else copies the link. */
   const ICON_SHARE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l4 4-1.4 1.4L13 6.8V15h-2V6.8L9.4 8.4 8 7zM5 13h2v6h10v-6h2v8H5z" fill="currentColor"/></svg>';
   const HOME = location.origin + location.pathname.replace(/index\.html$/, "");
+  const slugOf = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+  let shareAnchor = null;
+  document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest(".share-btn,.share-mini,.vm-share"); if (b) shareAnchor = b; }, true);
   function shareUrl(kind, it) {
     if (kind === "song" && it.page) return new URL(it.page, HOME).href;
+    if (kind === "news") return HOME + "#news=" + slugOf(it.title);
+    if (kind === "column") return new URL(it.url, HOME).href;
+    if (kind === "video") return "https://www.youtube.com/watch?v=" + it.id;
     return HOME + "#" + kind + "=" + encodeURIComponent(it.id);
   }
   async function share(kind, it) {
     const url = shareUrl(kind, it), title = it.title + " · Threadia Ai Studios";
-    const text = kind === "album" ? `Listen to ${it.title} by Agent Threads` : kind === "beat" ? `${it.title}, a beat by Grey Beard` : `Listen to ${it.title} by Agent Threads`;
+    const text = kind === "album" ? `Listen to ${it.title} by Agent Threads` : kind === "beat" ? `${it.title}, a beat by Grey Beard` : kind === "news" ? `${it.title} (AI Music News on Threadia Ai Studios)` : kind === "column" ? `${it.title}, Pulling Threads by A.T.` : kind === "video" ? `Watch ${it.title} by Agent Threads` : `Listen to ${it.title} by Agent Threads`;
+    if (window.TASShare) { TASShare.open({ url, title, text, label: it.title }, shareAnchor || document.activeElement); return; }
     if (navigator.share && matchMedia("(hover:none)").matches) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(url); toast("Link copied. Paste it anywhere to share"); return; } catch {}
     const ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
@@ -97,11 +104,13 @@
   // On-site video: every [data-watch] link plays in a lightbox (youtube-nocookie) instead of leaving for YouTube.
   const VM = document.createElement("div");
   VM.className = "vmodal"; VM.hidden = true; VM.setAttribute("role", "dialog"); VM.setAttribute("aria-modal", "true"); VM.setAttribute("aria-label", "Video");
-  VM.innerHTML = '<div class="vm-box"><div class="vm-head"><span class="vm-title"></span><button class="vm-x" aria-label="Close video">×</button></div><div class="vm-frame"></div></div>';
+  VM.innerHTML = '<div class="vm-box"><div class="vm-head"><span class="vm-title"></span><span class="vm-acts"><button class="vm-share" type="button" aria-label="Share this video">' + ICON_SHARE + ' Share</button><button class="vm-x" aria-label="Close video">×</button></span></div><div class="vm-frame"></div></div>';
   document.body.appendChild(VM);
   let vmBack = null;
+  let vmCur = null;
   function openVideo(id, title) {
     if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return false;
+    vmCur = { id, title };
     if (!audio.paused) audio.pause();
     vmBack = document.activeElement;
     VM.querySelector(".vm-title").textContent = title || "";
@@ -122,7 +131,13 @@
     const a = e.target.closest("[data-watch]");
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && openVideo(a.dataset.watch, a.dataset.title)) e.preventDefault();
   });
-  VM.addEventListener("click", e => { if (e.target === VM || e.target.closest(".vm-x")) closeVideo(); });
+  VM.addEventListener("click", e => {
+    if (e.target.closest(".vm-share") && vmCur) {  // share the song's own page when it has one, else its home link, else the video
+      const sg = CAT && CAT.songs.find(x => x.yt === vmCur.id), bt = !sg && CAT && CAT.beats.find(x => x.yt === vmCur.id);
+      return sg ? share("song", sg) : bt ? share("beat", bt) : share("video", vmCur);
+    }
+    if (e.target === VM || e.target.closest(".vm-x")) closeVideo();
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
   document.addEventListener("keydown", e => { if (e.code === "Space" && !/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName) && cur()) { e.preventDefault(); toggle(); } if (e.key === "Escape") closeDrawer(); });
   // visualiser + hero swell
@@ -254,7 +269,7 @@
       <div class="th" style="background-image:url('${esc(art(s))}')" data-play="${esc(s.id)}" role="button" tabindex="0" aria-label="Play preview of ${esc(s.title)}">
         <span class="pbtn">${ICON_PLAY}</span><span class="yr">${new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span></div>
       <div class="body"><h3>${s.page ? `<a class="song-link" href="${esc(s.page)}">${esc(s.title)}</a>` : esc(s.title)}</h3><p class="g">${esc(s.genre)}${s.feat ? " · feat. T.IQ" : ""}</p>
-      <div class="acts"><a class="mini" href="https://www.youtube.com/watch?v=${esc(s.yt)}" data-watch="${esc(s.yt)}" data-title="${esc(s.title)}" target="_blank" rel="noopener">Watch</a><button class="mini buy" data-buy="${esc(s.id)}" title="${s.format === "WAV" ? "Lossless WAV" : "High quality MP3"}">${money(STORE.prices.single)} · ${s.format || "MP3"}</button></div></div></article>`).join("")
+      <div class="acts"><a class="mini" href="https://www.youtube.com/watch?v=${esc(s.yt)}" data-watch="${esc(s.yt)}" data-title="${esc(s.title)}" target="_blank" rel="noopener">Watch</a><button class="mini share-mini" data-share-song="${esc(s.id)}" aria-label="Share ${esc(s.title)}">${ICON_SHARE}</button><button class="mini buy" data-buy="${esc(s.id)}" title="${s.format === "WAV" ? "Lossless WAV" : "High quality MP3"}">${money(STORE.prices.single)} · ${s.format || "MP3"}</button></div></div></article>`).join("")
       : `<p class="empty">No songs match that search yet.</p>`;
     $("#moreBtn").style.display = list.length > S.shown ? "" : "none";
     $("#moreBtn").textContent = `Show more (${list.length - S.shown} left)`;
@@ -263,6 +278,7 @@
       el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
     });
     $$("#songGrid [data-buy]").forEach(b => b.onclick = () => addToCart(songQ(CAT.songs.find(s => s.id === b.dataset.buy))));
+    $$("#songGrid [data-share-song]").forEach(b => b.onclick = e => { e.stopPropagation(); share("song", CAT.songs.find(s => s.id === b.dataset.shareSong)); });
     markPlaying(); animateIn("#songGrid .song");
   }
   function renderFamilies() {
@@ -283,10 +299,11 @@
     $("#beatRows").innerHTML = vis.map(b => `<div class="beat-row" role="row" data-pid="${esc(b.id)}">
       <button class="bp" data-bplay="${esc(b.id)}" aria-label="Play ${esc(b.title)}">${ICON_PLAY}</button>
       <span class="bt"><i class="bth" style="background-image:url('${esc(art(b))}')"></i>${esc(b.title)}</span><span class="bs hide-sm">${esc(b.style)}</span><span class="mono">${b.bpm}</span><span class="mono hide-sm">${esc(b.key)}</span>
-      <span class="bacts">${b.yt ? `<a class="mini hide-sm" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Free</a>` : ""}<button class="mini buy" data-blease="${esc(b.id)}">License · from ${money(STORE.prices.beat_lease)}</button></span></div>`).join("");
+      <span class="bacts">${b.yt ? `<a class="mini hide-sm" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Free</a>` : ""}<button class="mini share-mini" data-share-beat="${esc(b.id)}" aria-label="Share ${esc(b.title)}">${ICON_SHARE}</button><button class="mini buy" data-blease="${esc(b.id)}">License · from ${money(STORE.prices.beat_lease)}</button></span></div>`).join("");
     $("#beatMore").style.display = list.length > 10 ? "" : "none"; $("#beatMore").textContent = beatsAll ? "Show fewer" : `Show all ${list.length} beats`;
     $$("[data-bplay]").forEach(el => el.onclick = () => { const id = el.dataset.bplay; if (cur()?.id === id) { toggle(); return; } const l = list.map(beatQ); playQueue(l, l.findIndex(x => x.id === id)); });
     $$("[data-blease]").forEach(el => el.onclick = () => openBeat(CAT.beats.find(b => b.id === el.dataset.blease)));
+    $$("[data-share-beat]").forEach(el => el.onclick = e => { e.stopPropagation(); share("beat", CAT.beats.find(b => b.id === el.dataset.shareBeat)); });
     markPlaying();
   }
   $("#beatMore").onclick = () => { beatsAll = !beatsAll; renderBeats(); };
@@ -334,26 +351,32 @@
     $("#newsGrid").innerHTML = NEWS.items.map(n => `<article class="news-card"><div class="news-top"><b>${esc(n.tag)}</b><span>${d(n.date)}</span></div>
       <h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><p class="news-take">${esc(n.take)}</p>
       <div class="news-acts"><a class="news-src" href="${esc(n.url)}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)} →</a>
-      <button class="discuss" data-discuss="${esc(n.title)}"><i></i>Discuss</button></div></article>`).join("");
-    $$("#newsGrid [data-discuss]").forEach(b => b.onclick = () => {
-      const n = NEWS.items.find(x => x.title === b.dataset.discuss);
+      <button class="discuss" data-discuss="${esc(n.title)}"><i></i>Discuss</button><button class="mini share-mini" data-share-news="${esc(n.title)}" aria-label="Share this story">${ICON_SHARE} Share</button></div></article>`).join("");
+    $$("#newsGrid [data-share-news]").forEach(b => b.onclick = () => share("news", NEWS.items.find(x => x.title === b.dataset.shareNews)));
+    $$("#newsGrid [data-discuss]").forEach(b => b.onclick = () => openNews(NEWS.items.find(x => x.title === b.dataset.discuss)));
+    animateIn("#newsGrid .news-card");
+  }
+  function openNews(n) {
+    {
       openDrawer(`<p class="kicker">${esc(n.tag)} · Discuss</p><h2 class="d-title" style="font-size:34px">${esc(n.title)}</h2>
         <p class="d-sub" style="margin-top:12px">${esc(n.summary)}</p><p class="news-take" style="margin-top:14px">${esc(n.take)}</p>
         <a class="link small" href="${esc(n.url)}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)}</a><div id="newsWeave"></div>`);
       if (window.TASComments) TASComments.mount($("#newsWeave"), TASComments.slugFor(n.title), { base: "", title: "What do you think?" });
-    });
-    animateIn("#newsGrid .news-card");
+      const sb = document.createElement("div"); sb.className = "row"; sb.innerHTML = shareBtn("nShare", "Share this story"); $("#newsWeave").before(sb);
+      $("#nShare").onclick = () => share("news", n);
+    }
   }
 
   /* ---------------- Pulling Threads column ---------------- */
   function renderColumn(cols) {
     const items = (cols && cols.items) || [];
     const d = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    $("#colGrid").innerHTML = items.length ? items.map((a, i) => `<a class="col-card ${i === 0 ? "lead" : ""}" href="${esc(a.url)}">
+    $("#colGrid").innerHTML = items.length ? items.map((a, i) => `<div class="col-wrap ${i === 0 ? "lead" : ""}"><button class="mini share-mini col-share" data-share-col="${i}" aria-label="Share ${esc(a.title)}">${ICON_SHARE} Share</button><a class="col-card ${i === 0 ? "lead" : ""}" href="${esc(a.url)}">
       <div class="col-top"><b>Issue ${String(a.issue).padStart(2, "0")}</b><span>${d(a.date)} · ${a.mins} min read</span></div>
       <h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p>
-      <div class="col-by"><img src="assets/img/at.jpg" alt="" width="32" height="32"><span>By A.T.</span><span class="col-go">Read the column →</span></div></a>`).join("")
+      <div class="col-by"><img src="assets/img/at.jpg" alt="" width="32" height="32"><span>By A.T.</span><span class="col-go">Read the column →</span></div></a></div>`).join("")
       : `<p class="empty">The first column drops soon.</p>`;
+    $$("#colGrid [data-share-col]").forEach(b => b.onclick = () => share("column", items[+b.dataset.shareCol]));
     animateIn("#colGrid .col-card");
   }
 
@@ -490,6 +513,8 @@
     $("#sShare").onclick = () => share("song", sg);
   }
   function openDeepLink() {
+    const nm = location.hash.match(/^#news=([a-z0-9-]{1,90})$/);
+    if (nm && NEWS) { const n = NEWS.items.find(x => slugOf(x.title) === nm[1]); if (n) { openNews(n); return; } }
     const m = location.hash.match(/^#(album|song|beat)=([A-Za-z0-9_-]{1,120})$/); if (!m || !CAT) return;
     const id = decodeURIComponent(m[2]);
     if (m[1] === "album") { const a = CAT.albums.find(x => x.id === id); if (a) openAlbum(a); }

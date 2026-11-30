@@ -3,7 +3,14 @@
 (function () {
   "use strict";
   var B = JSON.parse(document.getElementById("bookData").textContent);
-  var CH = B.chapters, KEY = "tas_book_" + B.slug;
+  var CH = B.chapters, KEY = "tas_book_" + B.slug, FOCUS = +document.body.getAttribute("data-focus") || 0;
+  var BOOK_URL = location.origin + "/audiobooks/" + B.slug + "/";
+  function chUrl(n) { return BOOK_URL + "chapter-" + n + "/"; }
+  function shareCh(c, anchor) {
+    if (!window.TASShare || !c) return;
+    TASShare.open({ url: chUrl(c.n), title: "Chapter " + WORDS[c.n] + ": " + c.title + " · " + B.title,
+      text: "Chapter " + WORDS[c.n] + " of " + B.title + ": " + c.title, label: "Chapter " + WORDS[c.n] }, anchor);
+  }
   var WORDS = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split(" ");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -60,7 +67,8 @@
   // ---- modal shell shared by the film and the pictures
   var M = document.createElement("div");
   M.className = "vmodal bk-modal"; M.hidden = true; M.setAttribute("role", "dialog"); M.setAttribute("aria-modal", "true");
-  M.innerHTML = '<div class="vm-box"><div class="vm-head"><span class="vm-title"></span><button class="vm-x" type="button" aria-label="Close">×</button></div><div class="vm-frame"></div></div>';
+  M.innerHTML = '<div class="vm-box"><div class="vm-head"><span class="vm-title"></span><span class="vm-acts"><button class="vm-share" type="button" aria-label="Share this chapter">' + (window.TASShare ? TASShare.icon : "") + ' Share</button><button class="vm-x" type="button" aria-label="Close">×</button></span></div><div class="vm-frame"></div></div>';
+  var modalCh = null;
   document.body.appendChild(M);
   var back = null, onKey = null;
   function openModal(title, node, kind) {
@@ -73,11 +81,14 @@
     $(".vm-frame", M).replaceChildren(); M.hidden = true; document.documentElement.classList.remove("vm-open"); onKey = null;
     if (back && back.focus) back.focus();
   }
-  M.addEventListener("click", function (e) { if (e.target === M || e.target.closest(".vm-x")) closeModal(); });
+  M.addEventListener("click", function (e) {
+    if (e.target.closest(".vm-share")) return shareCh(modalCh, e.target.closest(".vm-share"));
+    if (e.target === M || e.target.closest(".vm-x")) closeModal();
+  });
   addEventListener("keydown", function (e) { if (M.hidden) return; if (e.key === "Escape") closeModal(); else if (onKey) onKey(e); });
 
   function watch(n) {
-    var c = byN(n); if (!c || !/^[A-Za-z0-9_-]{6,20}$/.test(c.yt)) return;
+    var c = byN(n); if (!c || !/^[A-Za-z0-9_-]{6,20}$/.test(c.yt)) return; modalCh = c;
     if (A && !A.paused) A.pause();
     var f = document.createElement("iframe");
     f.src = "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
@@ -150,13 +161,14 @@
   $("#pSeek").addEventListener("input", function (e) { seeking = true; if (A && A.duration) $("#pTime").textContent = fmt(e.target.value / 1000 * A.duration) + " / " + fmt(A.duration); });
   $("#pSeek").addEventListener("change", function (e) { if (A && A.duration) A.currentTime = e.target.value / 1000 * A.duration; seeking = false; });
   $("#pRate").addEventListener("click", function () { ri = (ri + 1) % rates.length; this.textContent = rates[ri] + "x"; if (A) A.playbackRate = rates[ri]; });
+  $("#pShare").addEventListener("click", function () { shareCh(cur || byN(FOCUS) || CH[0], this); });
   $("#pClose").addEventListener("click", function () { if (A) { save(); A.pause(); } P.hidden = true; document.body.classList.remove("bk-has-player", "bk-listening"); });
   addEventListener("pagehide", save);
 
   document.addEventListener("click", function (e) {
     var w = e.target.closest("[data-watch-ch]"); if (w) { e.preventDefault(); watch(+w.dataset.watchCh); return; }
     var l = e.target.closest("[data-listen]"); if (l) { e.preventDefault(); var n = +l.dataset.listen;
-      if (l.closest(".bk-cta") && saved.last && !cur) n = saved.last; listen(n); }
+      if (l.closest(".bk-cta") && !FOCUS && saved.last && !cur) n = saved.last; listen(n); }
   });
 
   // offer to pick up where the visitor stopped
@@ -168,6 +180,7 @@
   paintProg();
 
   // deep link: #ch-4 scrolls there and glows it
+  if (FOCUS && !/^#ch-\d+$/.test(location.hash)) { var tf = $("#ch-" + FOCUS); if (tf) { tf.classList.add("in", "flash", "now"); setTimeout(function () { tf.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); }, 900); } }
   if (/^#ch-\d+$/.test(location.hash)) { var t = $(location.hash); if (t) { t.classList.add("in", "flash"); setTimeout(function () { t.scrollIntoView({ block: "center" }); }, 60); } }
 
   // ---- the pictures
@@ -192,7 +205,7 @@
     drawGallery(b.dataset.k);
   });
   function showShot(i) {
-    i = (i + shown.length) % shown.length; var s = shown[i], c = byN(s.n);
+    i = (i + shown.length) % shown.length; var s = shown[i], c = byN(s.n); modalCh = c;
     var fig = document.createElement("figure"); fig.className = "bk-fig";
     fig.innerHTML = '<img alt=""><figcaption></figcaption><button type="button" class="bk-nav bk-prev" aria-label="Previous picture">‹</button><button type="button" class="bk-nav bk-next" aria-label="Next picture">›</button>';
     $("img", fig).src = s.src; $("figcaption", fig).textContent = label(c);
