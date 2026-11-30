@@ -630,3 +630,29 @@ img.live-hidden{visibility:hidden;animation:none!important}
 .sec-head.center .gb-crest{margin-left:auto;margin-right:auto}
 .gb-mark{display:block;width:72px;height:auto;margin:-4px 0 10px -4px;opacity:.95}
 .gb-foot{display:block;width:200px;height:auto;margin-top:14px;opacity:.85}
+
+/* Pulling Threads: "Read the article to me, A.T." (narration player, shown only when the column's MP3 exists) */
+.listen{margin-top:26px}
+.listen[hidden]{display:none}
+.listen-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.listen-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 6px;border-radius:999px;cursor:pointer;
+  font:600 15px/1 var(--sans);color:var(--ink);background:var(--gold);border:0;box-shadow:0 6px 24px rgba(242,196,109,.22);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.listen-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(242,196,109,.32)}
+.listen-btn:focus-visible,.listen-rate:focus-visible,.listen-seek:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.listen-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold)}
+.listen.playing .listen-ico{animation:listenPulse 1.6s ease-in-out infinite}
+@keyframes listenPulse{50%{box-shadow:0 0 0 6px rgba(5,6,10,.18)}}
+.listen-ctl{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-width:0}
+.listen-ctl[hidden]{display:none}
+.listen-seek{flex:1;min-width:80px;accent-color:var(--gold);height:4px;cursor:pointer}
+.listen-time{font:12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.listen-rate{font:500 12px/1 var(--mono);color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:999px;height:30px;min-width:48px;padding:0 10px;cursor:pointer}
+.listen.docked .listen-in{position:fixed;z-index:80;left:50%;bottom:16px;transform:translateX(-50%);width:min(620px,calc(100% - 32px));
+  padding:8px 16px 8px 8px;border-radius:999px;background:rgba(10,12,19,.92);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 18px 50px rgba(0,0,0,.5);flex-wrap:nowrap}
+.listen.docked .listen-btn{height:40px;padding:0 6px;box-shadow:none}
+.listen.docked .listen-txt{display:none}
+.listen.docked .listen-ctl{flex:1 1 auto}
+body.listening .bgm{bottom:84px}
+@media (max-width:640px){.listen-btn{font-size:14px}.listen.docked .listen-in{bottom:12px}.listen.docked .listen-time{display:none}}
+@media (prefers-reduced-motion:reduce){.listen.playing .listen-ico{animation:none}.listen-btn{transition:none}}
