@@ -624,3 +624,9 @@ html.no-xmas .garland,html.no-xmas .hero-snow{display:none}
 .live-cv{position:absolute;left:50%;bottom:0;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .6s}
 .live-cv.on{opacity:1}
 img.live-hidden{visibility:hidden;animation:none!important}
+
+/* GreyBeardOnTheTrack producer marks (2026-11-29) */
+.gb-crest{display:block;width:min(450px,80vw);height:auto;margin:0 0 18px -6px;opacity:.95}
+.sec-head.center .gb-crest{margin-left:auto;margin-right:auto}
+.gb-mark{display:block;width:72px;height:auto;margin:-4px 0 10px -4px;opacity:.95}
+.gb-foot{display:block;width:200px;height:auto;margin-top:14px;opacity:.85}

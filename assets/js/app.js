@@ -283,7 +283,7 @@
     $("#beatRows").innerHTML = vis.map(b => `<div class="beat-row" role="row" data-pid="${esc(b.id)}">
       <button class="bp" data-bplay="${esc(b.id)}" aria-label="Play ${esc(b.title)}">${ICON_PLAY}</button>
       <span class="bt"><i class="bth" style="background-image:url('${esc(art(b))}')"></i>${esc(b.title)}</span><span class="bs hide-sm">${esc(b.style)}</span><span class="mono">${b.bpm}</span><span class="mono hide-sm">${esc(b.key)}</span>
-      <span class="bacts"><a class="mini hide-sm" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Free</a><button class="mini buy" data-blease="${esc(b.id)}">License · from ${money(STORE.prices.beat_lease)}</button></span></div>`).join("");
+      <span class="bacts">${b.yt ? `<a class="mini hide-sm" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Free</a>` : ""}<button class="mini buy" data-blease="${esc(b.id)}">License · from ${money(STORE.prices.beat_lease)}</button></span></div>`).join("");
     $("#beatMore").style.display = list.length > 10 ? "" : "none"; $("#beatMore").textContent = beatsAll ? "Show fewer" : `Show all ${list.length} beats`;
     $$("[data-bplay]").forEach(el => el.onclick = () => { const id = el.dataset.bplay; if (cur()?.id === id) { toggle(); return; } const l = list.map(beatQ); playQueue(l, l.findIndex(x => x.id === id)); });
     $$("[data-blease]").forEach(el => el.onclick = () => openBeat(CAT.beats.find(b => b.id === el.dataset.blease)));
@@ -317,7 +317,7 @@
         <div><b>${esc(t.name)} <button class="info" data-info="${esc(t.key)}" aria-label="License terms for ${esc(t.name)}">i</button></b><p>${esc(t.terms)}</p></div>
         ${t.price == null ? `<a class="btn btn-ghost" href="mailto:admin@threadiaai.com?subject=${encodeURIComponent("Exclusive rights: " + b.title)}">Ask</a>`
           : `<button class="btn btn-primary" data-tier="${esc(t.key)}">${money(t.price)}</button>`}</div>`).join("")}</div>
-      <p class="note">Secure checkout by Stripe. Download your files and your license instantly, no account needed. The tagged version is free for non profit use with credit: <a class="link" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">watch it here</a>.</p>`);
+      <p class="note">Secure checkout by Stripe. Download your files and your license instantly, no account needed. ${b.yt ? `The tagged version is free for non profit use with credit: <a class="link" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">watch it here</a>.` : "Hit play above to hear the tagged preview."}</p>`);
     $("#bPlay").onclick = () => playQueue([beatQ(b)], 0);
     $("#bShare").onclick = () => share("beat", b);
     $$("#drawerBody [data-info]").forEach(el => el.onclick = () => openLicense(el.dataset.info, b));
@@ -470,7 +470,7 @@
     $("#botdPlay").innerHTML = ICON_PLAY;
     $("#botdPlay").onclick = () => { if (cur()?.id === b.id) { toggle(); return; } playQueue([beatQ(b)], 0); };
     $("#botdActs").innerHTML = `<button class="btn btn-primary" id="botdLic">License · from ${money(STORE.prices.beat_lease)}</button>
-      <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Watch</a>${shareBtn("botdShare", "Share " + b.title)}`;
+      ${b.yt ? `<a class="btn btn-ghost" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Watch</a>` : ""}${shareBtn("botdShare", "Share " + b.title)}`;
     $("#botdLic").onclick = () => openBeat(b);
     $("#botdShare").onclick = () => share("beat", b);
   }
