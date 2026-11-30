@@ -23,15 +23,18 @@
   // ---- embers rising through the hero
   var cv = $("#embers");
   if (cv && !reduce) {
-    var ctx = cv.getContext("2d"), parts = [], W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), running = true;
+    var PH = matchMedia("(hover:none),(pointer:coarse)").matches, lastE = 0;
+    var ctx = cv.getContext("2d"), parts = [], W = 0, H = 0, dpr = PH ? 1 : Math.min(2, devicePixelRatio || 1), running = true;
     var size = function () { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     var spawn = function (y) { return { x: Math.random() * W, y: y == null ? H + 10 : y, r: Math.random() * 1.8 + .4, vy: Math.random() * .6 + .25,
       vx: (Math.random() - .5) * .25, life: Math.random() * .6 + .4, ph: Math.random() * 6.28, hue: 18 + Math.random() * 26 }; };
     size(); addEventListener("resize", size);
-    for (var i = 0; i < 90; i++) parts.push(spawn(Math.random() * H));
+    for (var i = 0; i < (PH ? 36 : 90); i++) parts.push(spawn(Math.random() * H));
     new IntersectionObserver(function (e) { running = e[0].isIntersecting; if (running) requestAnimationFrame(tick); }).observe(cv);
     var tick = function (t) {
       if (!running) return;
+      if (PH && t - lastE < 32) { requestAnimationFrame(tick); return; }
+      lastE = t;
       ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = "lighter";
       parts.forEach(function (p, i) {
         p.y -= p.vy; p.x += p.vx + Math.sin(t / 1400 + p.ph) * .18;

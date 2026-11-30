@@ -56,7 +56,8 @@
     if (e && e.target && e.target.closest && e.target.closest(".bgm")) { off(); return; }
     off(); if (!wantOff && a.paused) play();
   }
-  function off() { ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { removeEventListener(ev, gesture, true); }); }
+  var GEST = matchMedia("(hover:none),(pointer:coarse)").matches ? ["click", "keydown"] : ["pointerdown", "keydown", "touchstart"];
+  function off() { GEST.forEach(function (ev) { removeEventListener(ev, gesture, true); }); }
   function mount() {
     document.body.appendChild(b); paint();
     var pl = document.getElementById("player");
@@ -66,7 +67,7 @@
     if (!wantOff) {
       var p = a.play();
       if (p && p.then) p.then(function () { fade(VOL, 2200); paint(); off(); }).catch(function () {
-        ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
+        GEST.forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
       });
     }
   }

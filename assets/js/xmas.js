@@ -24,7 +24,7 @@
   let W = 0, H = 0, flakes = [], vis = true, raf = 0, wind = 0, tw = 0;
   function size() {
     const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round((phone ? 70 : 150) * Math.min(1.4, W / 1400 + .4));
+    const n = Math.round((phone ? 45 : 150) * Math.min(1.4, W / 1400 + .4));
     flakes = Array.from({ length: n }, () => mk(true));
   }
   function mk(any) {
@@ -48,7 +48,8 @@
   if (reduced) { flakes.forEach(f => { ctx.globalAlpha = f.a * .7; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }); return; }
   new IntersectionObserver(es => { vis = es[0].isIntersecting; kick(); }).observe(cv);
   document.addEventListener("visibilitychange", kick);
-  addEventListener("resize", () => { size(); }, { passive: true });
+  let lw = innerWidth;
+  addEventListener("resize", () => { if (phone && innerWidth === lw) return; lw = innerWidth; size(); }, { passive: true });
   addEventListener("pointermove", e => { tw = (e.clientX / innerWidth - .5) * 1.2; }, { passive: true });
   kick();
 })();

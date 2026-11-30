@@ -82,6 +82,7 @@
   }
 
   function boot() {
+    if (matchMedia("(hover:none),(pointer:coarse)").matches) return;  // phones keep the still: two decoding videos composited every frame was too much
     document.querySelectorAll("img[data-live]").forEach(function (img) {
       if (reduced) { fail(img); return; }
       var go = function () { new Live(img); };

@@ -832,3 +832,28 @@ body.bk-listening .bk-book-glow{animation-duration:1.6s}
 .bk-share-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .col-wrap.lead{grid-column:1/-1}.col-wrap>.col-card{height:100%}.col-wrap .col-top{padding-right:96px}
 @media (max-width:720px){.col-wrap.lead{grid-column:auto}}
+
+
+/* ============ PHONE MODE (2026 11 30, after Dom said the site felt choppy and fought him on his phone) ============
+   Touch screens get the same look with the expensive parts taken out: no frosted glass blur (it is redrawn on every
+   scroll frame over moving content), no animated full screen grain, no drifting hero image, and solid panels in their
+   place so text stays readable. Native scrolling is left alone (see app.js motion()). */
+section[id]{scroll-margin-top:84px}
+@media (hover:none),(pointer:coarse){
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .grain{display:none}
+  .nav{background:rgba(8,10,16,.94)}
+  .glass{background:linear-gradient(180deg,rgba(24,27,37,.97),rgba(14,16,24,.97))}
+  .tag,.badge-float{background:rgba(5,6,10,.9)}
+  .player{background:rgba(10,12,19,.97)}
+  .scrim{background:rgba(0,0,0,.72)}
+  .vmodal{background:rgba(3,4,8,.96)}
+  .snd-toggle,.bgm{background:rgba(10,12,19,.95)}
+  .sotd,.botd{background:linear-gradient(180deg,rgba(14,20,34,.93),rgba(8,10,18,.95))}
+  .tas-share{background:rgb(14,16,24)}
+  .bk-player{background:rgba(14,8,5,.98)}
+  .listen.docked .listen-in{background:rgba(10,12,19,.98)}
+  .bk-hero-bg,.bk-book,.bk-book-glow{animation:none}
+  .bk-hero-bg{transform:none;inset:0}
+  .col-card:hover,.bk-ch:hover .bk-ch-art img,.ab-feature:hover .ab-feature-bg{transform:none}
+}

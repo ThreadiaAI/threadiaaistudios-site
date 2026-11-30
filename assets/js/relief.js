@@ -186,6 +186,7 @@
 
   function boot() {
     if (reduced) return;
+    if (matchMedia("(hover:none),(pointer:coarse)").matches) return;  // phones keep the still image
     document.querySelectorAll("img[data-relief-depth]").forEach(function (img) {
       var r = new Relief(img), go = function () { r.start(); };
       // a figure with real footage (livevid.js) only falls back to the relief if that video cannot play

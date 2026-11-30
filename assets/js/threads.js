@@ -5,10 +5,13 @@
   if (!c) return;
   const gl = c.getContext("webgl", { antialias: false, premultipliedAlpha: false, alpha: true });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PHONE = matchMedia("(hover:none),(pointer:coarse)").matches || innerWidth < 760;
+  const NT = PHONE ? "10" : "18";
   if (!gl) { c.style.background = "radial-gradient(80% 60% at 70% 30%, rgba(47,107,255,.35), transparent 60%), radial-gradient(60% 50% at 20% 80%, rgba(24,200,196,.25), transparent 60%)"; return; }
 
   const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`;
-  const fs = `precision highp float;
+  const fs = `#define NTH ${NT}
+  precision highp float;
   uniform vec2 r; uniform float t; uniform vec2 m; uniform float lv;
   float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5453); }
   vec3 ribbon(float x){ // blue -> teal -> green -> warm gold edge
@@ -21,9 +24,9 @@
     float time = t * .18;
     vec3 col = vec3(0.);
     float amp = .16 + lv * .22;
-    for (int i = 0; i < 18; i++) {
+    for (int i = 0; i < NTH; i++) {
       float fi = float(i);
-      float k = fi / 18.;
+      float k = fi / float(NTH);
       float off = (k - .5) * 1.25;
       float bend = exp(-pow(uv.x - mo.x, 2.) * 3.) * (mo.y - off) * .35;
       float y = off + bend
@@ -51,19 +54,26 @@
   const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m"), uL = gl.getUniformLocation(pr, "lv");
   let W = 0, H = 0, mx = 0, my = 0, tx = 0, ty = 0, lv = 0, visible = true;
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; gl.viewport(0, 0, c.width, c.height); tx = mx = c.width * .62; ty = my = c.height * .5; }
+  const dpr = PHONE ? .6 : Math.min(window.devicePixelRatio || 1, 1.5);
+  let lastW = -1;
+  function size() { if (PHONE && c.clientWidth === lastW && lastW > 0) return; lastW = c.clientWidth; W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; gl.viewport(0, 0, c.width, c.height); tx = mx = c.width * .62; ty = my = c.height * .5; }
   size(); addEventListener("resize", size);
   addEventListener("pointermove", e => { const rc = c.getBoundingClientRect(); tx = (e.clientX - rc.left) * dpr; ty = (rc.height - (e.clientY - rc.top)) * dpr; }, { passive: true });
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(c);
+  let raf = 0, lastT = 0;
+  const kick = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(c);
+  document.addEventListener("visibilitychange", kick);
   const t0 = performance.now();
   function frame(now) {
-    requestAnimationFrame(frame);
-    if (!visible) return;
+    raf = 0;
+    if (!visible || document.hidden) return;
+    raf = requestAnimationFrame(frame);
+    if (PHONE && now - lastT < 32) return;
+    lastT = now;
     mx += (tx - mx) * .05; my += (ty - my) * .05;
     lv += ((window.__level || 0) - lv) * .12;
     gl.uniform2f(uR, c.width, c.height); gl.uniform1f(uT, reduced ? 12 : (now - t0) / 1000); gl.uniform2f(uM, mx, my); gl.uniform1f(uL, lv);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
-  requestAnimationFrame(frame);
+  kick();
 })();

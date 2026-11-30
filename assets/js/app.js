@@ -13,6 +13,9 @@
 
   let CAT, NEWS, STORE;
   const art = it => it.art || it.thumb || it.cover || "";
+  // cards use the 640px WebP thumbnail (art/s), about a third of the weight; drawers and featured spots keep the full art
+  const thumb = it => { const a = art(it); return /^art\/t\/[^/]+\.(jpe?g|png)$/i.test(a) ? a.replace("art/t/", "art/s/").replace(/\.(jpe?g|png)$/i, ".webp") : a; };
+  const TOUCH = matchMedia("(hover:none),(pointer:coarse)").matches;
 
   /* ---------------- toast ---------------- */
   let toastT;
@@ -68,7 +71,7 @@
     const pl = $("#player"); pl.hidden = false;
     $("#pTitle").textContent = it.title;
     $("#pSub").textContent = (it.sub || "Agent Threads") + " · 1 min preview";
-    $("#pArt").style.backgroundImage = `url("${art(it)}")`;
+    $("#pArt").style.backgroundImage = `url("${thumb(it)}")`;
     const w = $("#pWatch"); if (it.yt) { w.hidden = false; w.href = "https://www.youtube.com/watch?v=" + it.yt; w.dataset.watch = it.yt; w.dataset.title = it.title; } else w.hidden = true;
     $("#pBuy").onclick = () => addToCart(it.buy || it);
     $("#pShare").onclick = () => it.buy && it.buy.kind === "album" ? share("album", it.buy) : share(it.kind === "beat" ? "beat" : "song", CAT.songs.find(x => x.id === it.id) || CAT.beats.find(x => x.id === it.id) || it);
@@ -266,7 +269,7 @@
   function renderSongs() {
     const list = filtered(), vis = list.slice(0, S.shown);
     $("#songGrid").innerHTML = vis.length ? vis.map(s => `<article class="song" data-pid="${esc(s.id)}">
-      <div class="th" style="background-image:url('${esc(art(s))}')" data-play="${esc(s.id)}" role="button" tabindex="0" aria-label="Play preview of ${esc(s.title)}">
+      <div class="th" style="background-image:url('${esc(thumb(s))}')" data-play="${esc(s.id)}" role="button" tabindex="0" aria-label="Play preview of ${esc(s.title)}">
         <span class="pbtn">${ICON_PLAY}</span><span class="yr">${new Date(s.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}</span></div>
       <div class="body"><h3>${s.page ? `<a class="song-link" href="${esc(s.page)}">${esc(s.title)}</a>` : esc(s.title)}</h3><p class="g">${esc(s.genre)}${s.feat ? " · feat. T.IQ" : ""}</p>
       <div class="acts"><a class="mini" href="https://www.youtube.com/watch?v=${esc(s.yt)}" data-watch="${esc(s.yt)}" data-title="${esc(s.title)}" target="_blank" rel="noopener">Watch</a><button class="mini share-mini" data-share-song="${esc(s.id)}" aria-label="Share ${esc(s.title)}">${ICON_SHARE}</button><button class="mini buy" data-buy="${esc(s.id)}" title="${s.format === "WAV" ? "Lossless WAV" : "High quality MP3"}">${money(STORE.prices.single)} · ${s.format || "MP3"}</button></div></div></article>`).join("")
@@ -298,7 +301,7 @@
     const list = [...CAT.beats].sort((a, b) => b.date.localeCompare(a.date)), vis = beatsAll ? list : list.slice(0, 10);
     $("#beatRows").innerHTML = vis.map(b => `<div class="beat-row" role="row" data-pid="${esc(b.id)}">
       <button class="bp" data-bplay="${esc(b.id)}" aria-label="Play ${esc(b.title)}">${ICON_PLAY}</button>
-      <span class="bt"><i class="bth" style="background-image:url('${esc(art(b))}')"></i>${esc(b.title)}</span><span class="bs hide-sm">${esc(b.style)}</span><span class="mono">${b.bpm}</span><span class="mono hide-sm">${esc(b.key)}</span>
+      <span class="bt"><i class="bth" style="background-image:url('${esc(thumb(b))}')"></i>${esc(b.title)}</span><span class="bs hide-sm">${esc(b.style)}</span><span class="mono">${b.bpm}</span><span class="mono hide-sm">${esc(b.key)}</span>
       <span class="bacts">${b.yt ? `<a class="mini hide-sm" href="https://www.youtube.com/watch?v=${esc(b.yt)}" data-watch="${esc(b.yt)}" data-title="${esc(b.title)}" target="_blank" rel="noopener">Free</a>` : ""}<button class="mini share-mini" data-share-beat="${esc(b.id)}" aria-label="Share ${esc(b.title)}">${ICON_SHARE}</button><button class="mini buy" data-blease="${esc(b.id)}">License · from ${money(STORE.prices.beat_lease)}</button></span></div>`).join("");
     $("#beatMore").style.display = list.length > 10 ? "" : "none"; $("#beatMore").textContent = beatsAll ? "Show fewer" : `Show all ${list.length} beats`;
     $$("[data-bplay]").forEach(el => el.onclick = () => { const id = el.dataset.bplay; if (cur()?.id === id) { toggle(); return; } const l = list.map(beatQ); playQueue(l, l.findIndex(x => x.id === id)); });
@@ -393,7 +396,10 @@
   function motion() {
     if (!window.gsap || reduced) { $$(".reveal").forEach(e => { e.style.opacity = 1; e.style.transform = "none"; }); countUp(true); return; }
     gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis) {
+    // Phones resize the viewport whenever the address bar slides; refreshing every trigger on that made the page jump
+    // under the thumb. Ignore those height only resizes, and never take over touch scrolling.
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    if (window.Lenis && !TOUCH) {
       lenis = new Lenis({ lerp: .1, smoothWheel: true });
       lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
       $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); $("#menuBtn").setAttribute("aria-expanded", "false"); $(".links").classList.remove("open"); } }));
@@ -406,7 +412,7 @@
       .add(() => countUp(), "-=.6");
     $$(".section .display").forEach(h => gsap.from(h, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 88%", once: true } }));
     $$(".section .lede, .section .kicker").forEach(h => gsap.from(h, { y: 24, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 90%", once: true } }));
-    gsap.to("#threads", { yPercent: 18, opacity: .35, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (!TOUCH) gsap.to("#threads", { yPercent: 18, opacity: .35, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.from(".spot-art", { scale: .86, rotate: -4, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "#spotlight", start: "top 75%", once: true } });
     gsap.from(".studio-visual", { scale: .8, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "#studio", start: "top 75%", once: true } });
     gsap.from(".founder, .duo .card, .pillars li", { y: 40, opacity: 0, duration: 1, ease: "power3.out", stagger: .1, scrollTrigger: { trigger: "#founders", start: "top 80%", once: true } });
