@@ -238,6 +238,14 @@
    "tracks": [
     {
      "n": 1,
+     "title": "Sticks And Stones",
+     "id": "s-sticks-and-stones",
+     "preview": "previews/s-sticks-and-stones.mp3",
+     "yt": "rgiOgj_CGDw",
+     "secs": 253
+    },
+    {
+     "n": 2,
      "title": "Uncanny",
      "id": "s-uncanny",
      "preview": "previews/s-uncanny.mp3",
@@ -245,7 +253,7 @@
      "secs": 273
     },
     {
-     "n": 2,
+     "n": 3,
      "title": "Voracious",
      "id": "s-voracious",
      "preview": "previews/s-voracious.mp3",
@@ -253,7 +261,7 @@
      "secs": 196
     },
     {
-     "n": 3,
+     "n": 4,
      "title": "Sublime",
      "id": "s-sublime",
      "preview": "previews/s-sublime.mp3",
@@ -261,7 +269,7 @@
      "secs": 242
     },
     {
-     "n": 4,
+     "n": 5,
      "title": "Tenacious",
      "id": "s-tenacious",
      "preview": "previews/s-tenacious.mp3",
@@ -269,7 +277,7 @@
      "secs": 259
     }
    ],
-   "track_count": 4,
+   "track_count": 5,
    "wide": "art/t/s-tenacious.jpg"
   },
   {
@@ -1385,6 +1393,24 @@
   }
  ],
  "songs": [
+  {
+   "yt": "rgiOgj_CGDw",
+   "date": "2026-11-30",
+   "thumb": "https://i.ytimg.com/vi/rgiOgj_CGDw/maxresdefault.jpg",
+   "views": 0,
+   "secs": 253,
+   "id": "s-sticks-and-stones",
+   "title": "Sticks And Stones",
+   "genre": "Trap Soul",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-sticks-and-stones.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-sticks-and-stones.jpg",
+   "format": "WAV",
+   "page": "music/sticks-and-stones/"
+  },
   {
    "yt": "xwsrQwqoJ7A",
    "date": "2026-11-30",
@@ -4028,7 +4054,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 132,
+  "songs": 133,
   "beats": 38,
   "albums": 15
  }
