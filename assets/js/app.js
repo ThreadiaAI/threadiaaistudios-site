@@ -47,13 +47,17 @@
     document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove();
     toast(ok ? "Link copied. Paste it anywhere to share" : url);
   }
+  const safeUrl = u => /^https:\/\//i.test(String(u || "")) ? u : "#";   // news links come from an agent: https only, never javascript:
   const shareBtn = (id, label) => `<button class="btn btn-ghost share-btn" id="${id}" aria-label="${esc(label)}">${ICON_SHARE} Share</button>`;
 
   /* ---------------- player ---------------- */
   const audio = new Audio(); audio.preload = "none"; audio.crossOrigin = "anonymous";
   const P = { queue: [], i: -1, ctx: null, an: null, data: null };
+  // Phones play the preview straight from the audio element. Routed through Web Audio (for the visualiser) the sound
+  // depends on an AudioContext the phone suspends and resumes when the site goes to the background, and the beat
+  // stuttered and "tripped" while Luke answered a text (2026-12-01). The bars on phones are drawn without it.
   function ensureAnalyser() {
-    if (P.ctx) return;
+    if (P.ctx || TOUCH) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext; P.ctx = new AC();
       const src = P.ctx.createMediaElementSource(audio); P.an = P.ctx.createAnalyser(); P.an.fftSize = 64;
@@ -104,6 +108,35 @@
   });
   $("#pSeek").addEventListener("input", e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
   $("#pPlay").onclick = toggle; $("#pNext").onclick = next; $("#pPrev").onclick = prev;
+  /* One thing plays at a time (Luke 2026-12-01: "once a visitor presses an action the other action should
+     automatically stop"). Every YouTube frame is made by ytFrame() with the JS API on, so a preview starting pauses
+     every video, and a video starting (even from its own play button, which the page cannot see) pauses the preview
+     and the other videos. "tas:media" tells music.js to step aside. */
+  const YT = "https://www.youtube-nocookie.com";
+  function ytFrame(id, title) {
+    const f = document.createElement("iframe");
+    f.src = YT + "/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    f.title = title || "Video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.addEventListener("load", () => { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id, channel: "widget" }), YT); } catch {} });
+    return f;
+  }
+  function pauseFrames(except) {
+    $$('iframe[src^="' + YT + '/"]').forEach(f => { if (f !== except) try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), YT); } catch {} });
+  }
+  function claim(who) { window.dispatchEvent(new CustomEvent("tas:media", { detail: who })); }
+  addEventListener("message", e => {
+    if (e.origin !== YT || typeof e.data !== "string") return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    const st = d && (d.event === "onStateChange" ? d.info : d.info && d.info.playerState);
+    const src = $$('iframe[src^="' + YT + '/"]').find(f => f.contentWindow === e.source);
+    if (!src || typeof st !== "number") return;
+    ytState.set(src, st);
+    if (st === 1) { if (!audio.paused) audio.pause(); pauseFrames(src); claim("video"); }
+    else if ((st === 0 || st === 2) && !videoPlaying()) claim("video-idle");   // the music comes back (music.js)
+  });
+  const ytState = new WeakMap();
+  const videoPlaying = () => $$('iframe[src^="' + YT + '/"]').some(f => ytState.get(f) === 1);
+  audio.addEventListener("play", () => { pauseFrames(); claim("preview"); });
   // On-site video: every [data-watch] link plays in a lightbox (youtube-nocookie) instead of leaving for YouTube.
   const VM = document.createElement("div");
   VM.className = "vmodal"; VM.hidden = true; VM.setAttribute("role", "dialog"); VM.setAttribute("aria-modal", "true"); VM.setAttribute("aria-label", "Video");
@@ -114,13 +147,10 @@
   function openVideo(id, title) {
     if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return false;
     vmCur = { id, title };
-    if (!audio.paused) audio.pause();
+    if (!audio.paused) audio.pause(); pauseFrames(); claim("video");
     vmBack = document.activeElement;
     VM.querySelector(".vm-title").textContent = title || "";
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-    f.title = title || "Video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-    VM.querySelector(".vm-frame").replaceChildren(f);
+    VM.querySelector(".vm-frame").replaceChildren(ytFrame(id, title));
     VM.hidden = false; document.documentElement.classList.add("vm-open");
     VM.querySelector(".vm-x").focus();
     return true;
@@ -128,6 +158,7 @@
   function closeVideo() {
     if (VM.hidden) return;
     VM.querySelector(".vm-frame").replaceChildren(); VM.hidden = true; document.documentElement.classList.remove("vm-open");
+    if (!videoPlaying()) claim("video-idle");
     if (vmBack && vmBack.focus) vmBack.focus();
   }
   document.addEventListener("click", e => {
@@ -155,6 +186,11 @@
       const g = vctx.createLinearGradient(0, 0, vz.width, 0); g.addColorStop(0, "#2f6bff"); g.addColorStop(.5, "#18c8c4"); g.addColorStop(1, "#6be38a"); vctx.fillStyle = g;
       for (let i = 0; i < n; i++) { const v = P.data[i + 1] / 255; level += v; const h = Math.max(2, v * vz.height); vctx.fillRect(i * bw + 1, vz.height - h, bw - 2, h); }
       level /= n;
+    } else if (TOUCH && !audio.paused && !document.hidden) {
+      const n = 20, bw = vz.width / n, t = performance.now() / 1000;
+      const g = vctx.createLinearGradient(0, 0, vz.width, 0); g.addColorStop(0, "#2f6bff"); g.addColorStop(.5, "#18c8c4"); g.addColorStop(1, "#6be38a"); vctx.fillStyle = g;
+      for (let i = 0; i < n; i++) { const v = .35 + .3 * Math.sin(t * (3 + i % 5) + i * 1.7) * Math.sin(t * 1.3 + i); const h = Math.max(2, v * vz.height); vctx.fillRect(i * bw + 1, vz.height - h, bw - 2, h); }
+      level = .3;
     }
     window.__level = level;
   })();
@@ -353,7 +389,7 @@
     $("#newsUpdated").textContent = "Updated " + d(NEWS.updated) + ".";
     $("#newsGrid").innerHTML = NEWS.items.map(n => `<article class="news-card"><div class="news-top"><b>${esc(n.tag)}</b><span>${d(n.date)}</span></div>
       <h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><p class="news-take">${esc(n.take)}</p>
-      <div class="news-acts"><a class="news-src" href="${esc(n.url)}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)} →</a>
+      <div class="news-acts"><a class="news-src" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)} →</a>
       <button class="discuss" data-discuss="${esc(n.title)}"><i></i>Discuss</button><button class="mini share-mini" data-share-news="${esc(n.title)}" aria-label="Share this story">${ICON_SHARE} Share</button></div></article>`).join("");
     $$("#newsGrid [data-share-news]").forEach(b => b.onclick = () => share("news", NEWS.items.find(x => x.title === b.dataset.shareNews)));
     $$("#newsGrid [data-discuss]").forEach(b => b.onclick = () => openNews(NEWS.items.find(x => x.title === b.dataset.discuss)));
@@ -363,7 +399,7 @@
     {
       openDrawer(`<p class="kicker">${esc(n.tag)} · Discuss</p><h2 class="d-title" style="font-size:34px">${esc(n.title)}</h2>
         <p class="d-sub" style="margin-top:12px">${esc(n.summary)}</p><p class="news-take" style="margin-top:14px">${esc(n.take)}</p>
-        <a class="link small" href="${esc(n.url)}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)}</a><div id="newsWeave"></div>`);
+        <a class="link small" href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener nofollow">Read at ${esc(n.source)}</a><div id="newsWeave"></div>`);
       if (window.TASComments) TASComments.mount($("#newsWeave"), TASComments.slugFor(n.title), { base: "", title: "What do you think?" });
       const sb = document.createElement("div"); sb.className = "row"; sb.innerHTML = shareBtn("nShare", "Share this story"); $("#newsWeave").before(sb);
       $("#nShare").onclick = () => share("news", n);
@@ -477,11 +513,8 @@
       <span class="sotd-glow"></span><span class="sotd-pbtn">${ICON_PLAY}</span><span class="sotd-label">${s.yt ? "Watch the music video" : "Play the song"}</span></button>`;
     $("#sotdMedia .sotd-poster").onclick = () => {
       if (!s.yt) { playQueue([songQ(s)], 0); return; }
-      if (!audio.paused) audio.pause();
-      const f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + s.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-      f.title = s.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
-      $("#sotdMedia").replaceChildren(f);
+      if (!audio.paused) audio.pause(); pauseFrames(); claim("video");
+      $("#sotdMedia").replaceChildren(ytFrame(s.yt, s.title));
     };
     $("#sotdActs").innerHTML = `${s.preview ? `<button class="btn btn-ghost" id="sotdPrev">${ICON_PLAY} 1 min preview</button>` : ""}
       ${s.nosale ? "" : `<button class="btn btn-primary" id="sotdBuy">Buy · ${money(STORE.prices.single)}</button>`}

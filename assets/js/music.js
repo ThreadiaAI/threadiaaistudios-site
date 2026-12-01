@@ -2,7 +2,8 @@
    that stays with them (fixed, bottom left beside the sound toggle) as they move around the site.
    Browsers refuse sound before a visitor's first tap, click or key, so it tries straight away and otherwise starts
    on that first gesture. A pause is remembered for the visit (and "off" is remembered for good), the place in the
-   track carries across pages, and it steps aside for a song preview or a video, then waits to be asked back. */
+   track carries across pages, and it steps aside for a song preview or a video and comes back by itself the moment
+   that preview or video stops (Luke 2026-12-01), unless the visitor turned the music off with the pill. */
 (function () {
   "use strict";
   var SRC = (document.querySelector('meta[name="bgm"]') || {}).content || "/assets/audio/nsm-christmas-instrumental-suno.mp3";
@@ -15,14 +16,41 @@
   }
   var a = new Audio(); a.src = SRC; a.loop = true; a.preload = "auto"; a.volume = 0; a.setAttribute("data-bgm", "");
   var t0 = parseFloat(store.get(sessionStorage, K_T) || "0"); if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
-  var wantOff = store.get(localStorage, K_OFF) === "1" || store.get(sessionStorage, K_P) === "1";
-  var fadeT = 0;
+  function userOff() { return store.get(localStorage, K_OFF) === "1" || store.get(sessionStorage, K_P) === "1"; }
+  var wantOff = userOff();
+  var fadeT = 0, want = false, stepped = false;   // want: we still mean to be playing when play() resolves; stepped: something else took over
   function fade(to, ms, done) {
     clearInterval(fadeT); var from = a.volume, steps = Math.max(1, Math.round(ms / 40)), n = 0;
     fadeT = setInterval(function () { n++; a.volume = Math.max(0, Math.min(1, from + (to - from) * n / steps)); if (n >= steps) { clearInterval(fadeT); if (done) done(); } }, 40);
   }
-  function play() { var p = a.play(); if (p && p.then) p.then(function () { fade(VOL, 1800); paint(); }).catch(function () { paint(); }); else { fade(VOL, 1800); paint(); } }
-  function pause(remember) { fade(0, 450, function () { a.pause(); paint(); }); if (remember) store.set(sessionStorage, K_P, "1"); }
+  // A play() promise can resolve AFTER a preview has asked the music to step aside (the first tap on a phone both
+  // unlocks the music and starts the preview); without the want check the late fade in overrode the pause and the
+  // two played over each other.
+  function play(ms, done, fail) {
+    want = true; stepped = false;
+    var ok = function () { if (!want) { a.pause(); paint(); if (done) done(); return; } fade(VOL, ms || 1800); paint(); if (done) done(); };
+    var p = a.play(); if (p && p.then) p.then(ok).catch(function () { want = false; paint(); if (fail) fail(); }); else ok();
+  }
+  function pause(remember) { want = false; fade(0, 450, function () { a.pause(); paint(); }); if (remember) store.set(sessionStorage, K_P, "1"); }
+  function stepAside() { stepped = true; clearTimeout(backT); if (want || !a.paused) pause(false); }
+  // Come back when the preview or video that pushed the music aside has stopped and nothing else is playing.
+  var others = [], videoBusy = false, backT = 0;
+  function busy() { return videoBusy || others.some(function (m) { return !m.paused && !m.ended; }); }
+  function comeBack() {
+    clearTimeout(backT);
+    // never while the site is in the background: a phone pausing or resuming media there must not start a tug of war
+    backT = setTimeout(function () { if (!document.hidden && stepped && !busy() && !userOff() && a.paused && !want) play(1500); }, 900);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(backT); else if (stepped) comeBack(); });
+  // The pill asking for the music back stops whatever else is playing (one thing at a time).
+  function hush() {
+    others.forEach(function (m) { if (!m.paused) m.pause(); });
+    videoBusy = false;
+    document.querySelectorAll('iframe[src^="https://www.youtube-nocookie.com/"]').forEach(function (f) {
+      try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "https://www.youtube-nocookie.com"); } catch (e) {}
+    });
+  }
+  function watch(m) { if (others.indexOf(m) >= 0) return; others.push(m); m.addEventListener("pause", comeBack); m.addEventListener("ended", comeBack); }
 
   var b = document.createElement("button");
   b.type = "button"; b.className = "bgm";
@@ -36,7 +64,7 @@
       + '<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="bgm-txt">' + (on ? "Pause music" : "Play music") + "</span>";
   }
   b.addEventListener("click", function () {
-    if (a.paused) { store.set(sessionStorage, K_P, "0"); try { localStorage.removeItem(K_OFF); } catch (e) {} play(); }
+    if (a.paused && !want) { hush(); store.set(sessionStorage, K_P, "0"); try { localStorage.removeItem(K_OFF); } catch (e) {} play(); }
     else pause(true);
   });
   a.addEventListener("play", paint); a.addEventListener("pause", paint);
@@ -47,16 +75,32 @@
   // The site's preview player is an Audio() that never joins the DOM, so its play events cannot be heard from the
   // document; wrapping play() catches every other media element on the page, attached or not.
   var nativePlay = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function () { if (this !== a && !a.paused) pause(false); return nativePlay.apply(this, arguments); };
-  new MutationObserver(function () { if (document.documentElement.classList.contains("vm-open") && !a.paused) pause(false); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("click", function (e) { if (e.target.closest(".sotd-poster") && !a.paused) pause(false); }, true);
+  // Muted media (the live A.T. and T.IQ footage) is picture only and must not silence the music.
+  HTMLMediaElement.prototype.play = function () { if (this !== a && !this.muted) { watch(this); stepAside(); } return nativePlay.apply(this, arguments); };
+  var vmWas = false;
+  new MutationObserver(function () {
+    var vm = document.documentElement.classList.contains("vm-open");
+    if (vm && !vmWas) { videoBusy = true; stepAside(); } else if (!vm && vmWas) { videoBusy = false; comeBack(); }
+    vmWas = vm;
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("click", function (e) { if (e.target.closest(".sotd-poster")) { videoBusy = true; stepAside(); } }, true);
+  // app.js and song.js: "video" when a YouTube video starts, "video-idle" when every video has paused or ended
+  addEventListener("tas:media", function (e) {
+    if (e.detail === "video-idle") { videoBusy = false; comeBack(); return; }
+    if (e.detail === "video") videoBusy = true;
+    stepAside();
+  });
 
+  // Phones refuse sound until a real touch, so the music starts on the visitor's FIRST touch of any kind (a scroll
+  // included where the browser allows it). The listeners stay until play() actually succeeds, so a touch the browser
+  // does not count (a swipe on some phones) no longer uses up the only chance.
   function gesture(e) {
     if (e && e.target && e.target.closest && e.target.closest(".bgm")) { off(); return; }
-    off(); if (!wantOff && a.paused) play();
+    if (wantOff || stepped) { off(); return; }
+    if (!a.paused || want) return;
+    play(1800, off);
   }
-  var GEST = matchMedia("(hover:none),(pointer:coarse)").matches ? ["click", "keydown"] : ["pointerdown", "keydown", "touchstart"];
+  var GEST = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
   function off() { GEST.forEach(function (ev) { removeEventListener(ev, gesture, true); }); }
   function mount() {
     document.body.appendChild(b); paint();
@@ -65,10 +109,8 @@
     if (pl) new MutationObserver(lift).observe(pl, { attributes: true, attributeFilter: ["hidden"] });
     lift();
     if (!wantOff) {
-      var p = a.play();
-      if (p && p.then) p.then(function () { fade(VOL, 2200); paint(); off(); }).catch(function () {
-        GEST.forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
-      });
+      GEST.forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
+      play(2200, off);   // desktop browsers that already trust the site play straight away; phones wait for the first touch
     }
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
