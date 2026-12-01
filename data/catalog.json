@@ -1394,6 +1394,24 @@
  ],
  "songs": [
   {
+   "yt": "FRt4t2uVqQs",
+   "date": "2026-11-30",
+   "thumb": "https://i.ytimg.com/vi/FRt4t2uVqQs/maxresdefault.jpg",
+   "views": 0,
+   "secs": 308,
+   "id": "s-pretty-little-problem",
+   "title": "Pretty Little Problem",
+   "genre": "Jazz Hop",
+   "family": "Hip Hop",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-pretty-little-problem.mp3",
+   "artist": "Apostrophe ft. A.T.",
+   "art": "art/t/s-pretty-little-problem.jpg",
+   "format": "WAV",
+   "page": "music/pretty-little-problem/"
+  },
+  {
    "yt": "rgiOgj_CGDw",
    "date": "2026-11-30",
    "thumb": "https://i.ytimg.com/vi/rgiOgj_CGDw/maxresdefault.jpg",
@@ -4054,7 +4072,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 133,
+  "songs": 134,
   "beats": 38,
   "albums": 15
  }
