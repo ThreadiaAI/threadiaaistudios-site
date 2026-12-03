@@ -3553,6 +3553,19 @@
  ],
  "beats": [
   {
+   "title": "Don't Give Up",
+   "style": "Cam'ron x Dipset Soul Sample",
+   "bpm": 83,
+   "key": "A#",
+   "date": "2026-12-02",
+   "thumb": "art/t/b-dont-give-up.jpg",
+   "views": 0,
+   "secs": 240,
+   "id": "b-dont-give-up",
+   "preview": "previews/b-dont-give-up.mp3",
+   "art": "art/t/b-dont-give-up.jpg"
+  },
+  {
    "title": "Stop Playing",
    "style": "Dark Trap Beat",
    "bpm": 88,
@@ -4086,7 +4099,7 @@
  },
  "counts": {
   "songs": 134,
-  "beats": 38,
+  "beats": 40,
   "albums": 15
  }
 }
