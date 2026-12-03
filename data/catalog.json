@@ -3553,6 +3553,19 @@
  ],
  "beats": [
   {
+   "title": "Stop Playing",
+   "style": "Dark Trap Beat",
+   "bpm": 88,
+   "key": "G#m",
+   "date": "2026-12-02",
+   "thumb": "art/t/b-stop-playing.jpg",
+   "views": 0,
+   "secs": 155,
+   "id": "b-stop-playing",
+   "preview": "previews/b-stop-playing.mp3",
+   "art": "art/t/b-stop-playing.jpg"
+  },
+  {
    "title": "HollowPoint",
    "style": "Dark Dancehall Riddim",
    "bpm": 106,
