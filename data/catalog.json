@@ -1394,6 +1394,24 @@
  ],
  "songs": [
   {
+   "yt": "dFsZVYImFyo",
+   "date": "2026-12-03",
+   "thumb": "https://i.ytimg.com/vi/dFsZVYImFyo/maxresdefault.jpg",
+   "views": 0,
+   "secs": 279,
+   "id": "s-equals-and-opposites",
+   "title": "Equals And Opposites",
+   "genre": "Jazz Hop",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-equals-and-opposites.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-equals-and-opposites.jpg",
+   "format": "WAV",
+   "page": "music/equals-and-opposites/"
+  },
+  {
    "yt": "if1MUyk-bMQ",
    "date": "2026-12-03",
    "thumb": "https://i.ytimg.com/vi/if1MUyk-bMQ/maxresdefault.jpg",
@@ -4116,7 +4134,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 135,
+  "songs": 136,
   "beats": 40,
   "albums": 15
  }
