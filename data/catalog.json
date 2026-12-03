@@ -1394,6 +1394,24 @@
  ],
  "songs": [
   {
+   "yt": "if1MUyk-bMQ",
+   "date": "2026-12-03",
+   "thumb": "https://i.ytimg.com/vi/if1MUyk-bMQ/maxresdefault.jpg",
+   "views": 0,
+   "secs": 256,
+   "id": "s-finding-peace",
+   "title": "Finding Peace",
+   "genre": "Trap Soul",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-finding-peace.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-finding-peace.jpg",
+   "format": "WAV",
+   "page": "music/finding-peace/"
+  },
+  {
    "yt": "FRt4t2uVqQs",
    "date": "2026-11-30",
    "thumb": "https://i.ytimg.com/vi/FRt4t2uVqQs/maxresdefault.jpg",
@@ -4098,7 +4116,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 134,
+  "songs": 135,
   "beats": 40,
   "albums": 15
  }
