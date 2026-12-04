@@ -22,6 +22,9 @@
     // A.T.: a person standing still, the portal numbers scaled up a touch for a figure drawn ~2x larger.
     at:  { nx: 96, ny: 144, chest: 0.27, chestW: 0.10, parallax: 9, swayX: 9, swayY: 2.2, swayRotDeg: 1.3,
            tremor: 0, breathPx: 4.5, bob: 0, relief: 1.0, rim: [1.0, 0.42, 0.48], rimK: 0.12, mouse: 8, slow: 1.6 },
+    // Nurse NiNi (Prelycian Pulse): A.T.'s person numbers on a finer mesh, because her gap between the legs stair stepped on the 96x144 grid.
+    nini: { nx: 192, ny: 288, chest: 0.30, chestW: 0.10, parallax: 7, swayX: 7, swayY: 2.0, swayRotDeg: 1.1,
+           tremor: 0, breathPx: 3.8, bob: 0, relief: 0.8, rim: [0.66, 0.42, 1.0], rimK: 0.12, mouse: 8, slow: 1.5 },
     // T.IQ: a small robot mid dance, so a bouncier bob on a beat and a wider rock, still pivoting on his foot.
     tiq: { nx: 110, ny: 110, chest: 0.48, chestW: 0.16, parallax: 5.0, swayX: 4.0, swayY: 1.5, swayRotDeg: 2.6,
            tremor: 0, breathPx: 1.6, bob: 6.0, bobHz: 1.1, relief: 1.1, rim: [1.0, 0.78, 0.42], rimK: 0.14, mouse: 9, slow: 1 }

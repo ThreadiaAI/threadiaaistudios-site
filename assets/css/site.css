@@ -861,3 +861,47 @@ section[id]{scroll-margin-top:84px}
 /* the music pill steps up above the audiobook player when it is open */
 body.bk-has-player .bgm{bottom:92px}
 @media (max-width:900px){body.bk-has-player .bgm{bottom:132px}}
+
+/* ===== Prelycian Pulse (2026-12-04): nursing study albums, palette from the Nurse NiNi artwork ===== */
+.pulse{--pv-v:#a66bff;--pv-t:#3fe0b8;--pv-p:#ff4fb3;--pv-grad:linear-gradient(100deg,#a66bff 0%,#ff4fb3 50%,#3fe0b8 100%)}
+.pv-kick{color:var(--pv-t)}
+.pv-grad{background:var(--pv-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.pv-feature{position:relative;display:grid;grid-template-columns:minmax(170px,280px) 1fr;gap:clamp(24px,5vw,60px);align-items:center;padding:clamp(22px,4vw,50px);border-radius:28px;overflow:hidden;isolation:isolate;border:1px solid rgba(166,107,255,.35);box-shadow:0 30px 80px -30px rgba(255,79,179,.35)}
+.pv-feature-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 35%;filter:brightness(.42) saturate(1.15);transition:transform 1.4s var(--ease)}
+.pv-feature:hover .pv-feature-bg{transform:scale(1.04)}
+.pv-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,6,24,.95),rgba(14,6,24,.72) 55%,rgba(14,6,24,.35))}
+.pv-cover img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s var(--ease)}
+.pv-cover:hover img{transform:translateY(-6px) rotate(-1deg)}
+.pv-badge{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(63,224,184,.14);color:var(--pv-t);border:1px solid rgba(63,224,184,.4)}
+.pv-single{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;margin:14px 0 12px}
+.pv-single em{font-style:normal;background:var(--pv-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pv-lede{max-width:56ch;opacity:.9;margin-bottom:20px}
+.pv-btn{background:var(--pv-grad);color:#14061f;font-weight:800;border:0}
+.pv-btn:hover{filter:brightness(1.08)}
+.pv-prog{height:3px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:16px;max-width:420px;overflow:hidden}
+.pv-prog div{height:100%;width:0;background:var(--pv-grad);transition:width .25s linear}
+.pv-albums{margin-top:clamp(36px,6vw,64px)}
+.pv-albums-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.pv-h3{font-size:1.4rem;margin:0}
+.pv-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pv-card{position:relative;aspect-ratio:1/1;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,79,179,.32),transparent 55%),radial-gradient(110% 90% at 0% 100%,rgba(63,224,184,.28),transparent 55%),linear-gradient(160deg,#1c0d33,#0d0718);
+  border:1px solid rgba(166,107,255,.28);transition:transform .5s var(--ease),border-color .5s}
+.pv-card:hover{transform:translateY(-6px);border-color:rgba(255,79,179,.55)}
+.pv-num{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pv-t)}
+.pv-title{font-size:1.25rem;line-height:1.15}
+.pv-topic{font-size:.88rem;opacity:.75}
+.pv-soon{position:absolute;top:16px;left:16px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,79,179,.16);color:#ff9ad6;border:1px solid rgba(255,79,179,.45)}
+.pv-closer{margin-top:clamp(28px,5vw,48px);text-align:center;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:800;letter-spacing:.04em;background:var(--pv-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pv-legal{text-align:center;max-width:72ch;margin:10px auto 0}
+@media (max-width:720px){.pv-feature{grid-template-columns:1fr}.pv-cover{max-width:230px}}
+/* Nurse NiNi leads the section: her living figure stands beside the heading and steps down over the feature card. */
+.pv-top{display:grid;grid-template-columns:1fr minmax(220px,360px);align-items:end;gap:24px}
+.pv-meet{margin-top:14px;max-width:52ch;opacity:.88}
+.pv-meet b{color:var(--pv-t)}
+.pv-nini{position:relative;margin:0 0 -140px;height:min(600px,70vh);justify-self:center;z-index:3;pointer-events:none;
+  filter:drop-shadow(0 26px 50px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(166,107,255,.28))}
+.pv-nini img{height:100%;width:auto;max-width:none;display:block;transform-origin:50% 100%}
+.pv-nini::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(166,107,255,.45),transparent);z-index:-1}
+.pulse .pv-feature{padding-right:clamp(22px,22vw,380px)}
+@media (max-width:900px){.pv-top{grid-template-columns:1fr}.pv-nini{height:420px;margin:0 auto -90px}.pulse .pv-feature{padding-right:clamp(22px,4vw,50px);padding-top:110px}}
