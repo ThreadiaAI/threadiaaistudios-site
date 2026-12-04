@@ -18,7 +18,9 @@
   }
 
   // hero snowfall (2D canvas, about 140 flakes, paused off screen)
-  const cv = document.getElementById("heroSnow"); if (!cv) return;
+  // every canvas.hero-snow gets its own snowfall: the hero, and the Prelycian Pulse section (Luke 2026-12-04)
+  document.querySelectorAll("canvas.hero-snow").forEach(snow);
+  function snow(cv) {
   const ctx = cv.getContext("2d"); const phone = matchMedia("(hover:none),(pointer:coarse)").matches;
   const dpr = Math.min(devicePixelRatio || 1, phone ? 1 : 1.5);
   let W = 0, H = 0, flakes = [], vis = true, raf = 0, wind = 0, tw = 0;
@@ -52,4 +54,5 @@
   addEventListener("resize", () => { if (phone && innerWidth === lw) return; lw = innerWidth; size(); }, { passive: true });
   addEventListener("pointermove", e => { tw = (e.clientX / innerWidth - .5) * 1.2; }, { passive: true });
   kick();
+  }
 })();
