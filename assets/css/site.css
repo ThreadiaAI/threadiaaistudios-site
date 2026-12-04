@@ -923,3 +923,8 @@ body.bk-has-player .bgm{bottom:92px}
 .pv-card .pv-topic{min-height:2.5em;line-height:1.25}
 @media (max-width:1000px){.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-card{aspect-ratio:16/10}}
 @media (max-width:520px){.pv-grid{grid-template-columns:1fr}.pv-card{aspect-ratio:auto;min-height:190px}}
+/* Pulling Threads: the newest issue leads full width, older issues pair up two across, and an odd one out spans the
+   row instead of sitting alone beside empty space */
+.col-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col-grid>.col-wrap:not(.lead):last-child:nth-child(even){grid-column:1/-1}
+@media (max-width:720px){.col-grid{grid-template-columns:1fr}}
