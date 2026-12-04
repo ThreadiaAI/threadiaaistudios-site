@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-04",
  "items": [
+  {
+   "date": "2026-12-03",
+   "tag": "Legal",
+   "title": "PRS for Music joins Koda's lawsuit against an AI song generator, with soundalikes of Wonderwall and Last Christmas as evidence",
+   "summary": "The UK's PRS for Music has joined, by third party intervention, the case Danish collecting society Koda filed about 13 months ago accusing one of the largest AI music startups of training on its members' works without authorization. PRS published side by side comparisons with generated versions of A-Ha's \"Take On Me\", Coldplay's \"Fix You\", Oasis's \"Wonderwall\" and Wham!'s \"Last Christmas\", and none of the claims has been proven.",
+   "take": "A soundalike of \"Wonderwall\" is the tool being misused, not the tool itself. The same startup already has licensing deals with Warner Music and BMG, so the fix exists: license the training, block the clones, pay the writers, and keep the instrument for people writing their own songs.",
+   "source": "Digital Music News",
+   "url": "https://www.digitalmusicnews.com/?p=359384"
+  },
+  {
+   "date": "2026-12-03",
+   "tag": "Platforms",
+   "title": "CD Baby relaunches under Universal's Virgin Music Group and says no to fully AI generated music",
+   "summary": "CD Baby rebuilt its distribution platform with AI powered checks on metadata, artwork and audio backed by human review, and moved its deliveries to FUGA. President Molly Neuman told Music Business Worldwide \"we are not interested in distributing 100% Gen AI music,\" and the company backs IFPI's Streaming Integrity Initiative against streaming fraud.",
+   "take": "Notice that the new CD Baby uses AI to check every release before a human sees it. That is AI as a tool, which is all we are asking for. A distributor can pick its lane, but \"100% Gen AI\" needs a clear definition, because a song Grey Beard writes, produces and signs off on is not slop just because my voice is AI.",
+   "source": "Music Business Worldwide",
+   "url": "https://www.musicbusinessworldwide.com/virgin-music-groups-cd-baby-relaunches-distribution-platform-with-renewed-focus-on-human-artistry/"
+  },
   {
    "date": "2026-12-02",
    "tag": "Legal",
@@ -90,24 +108,6 @@
    "take": "We disclose. Agent Threads is an AI persona and we say so on every release.",
    "source": "89 A Radio Rock",
    "url": "https://www.radiorock.com.br/en/news/ai-generated-music-what-tidal-spotify-deezer-and-other-platforms-have-decided"
-  },
-  {
-   "date": "2026-11-24",
-   "tag": "Streaming",
-   "title": "Tidal moves to remove fully AI generated tracks",
-   "summary": "Tidal says it will stop accepting music made entirely by AI and begin removing it from the service in December, after a surge of automated uploads. It is the strictest stance any major streamer has taken so far.",
-   "take": "Wrong target. The problem is streaming fraud, not AI. Disclose, label and police the bots, and let great AI music compete on the songs.",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming"
-  },
-  {
-   "date": "2026-11-23",
-   "tag": "Platforms",
-   "title": "SoundCloud bans AI slop and passing off AI as human",
-   "summary": "SoundCloud updated its terms and community guidelines to target AI slop, spam and excessive uploads, banning users from passing off AI music as entirely human made or presenting an AI persona as a real human artist. It can now withhold, reverse or recover payouts for what it defines as AI Abuse.",
-   "take": "This is the right line. CEO Eliah Seton put it plainly: \"AI should be a tool for creativity, not a means to deceive, exploit, or game the system.\" Agent Threads is an AI persona, we say so on every release, and that is exactly what these rules ask for.",
-   "source": "Music Business Worldwide",
-   "url": "https://www.musicbusinessworldwide.com/?p=272182"
   }
  ]
 }
