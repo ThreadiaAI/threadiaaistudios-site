@@ -905,3 +905,9 @@ body.bk-has-player .bgm{bottom:92px}
 .pv-nini::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(166,107,255,.45),transparent);z-index:-1}
 .pulse .pv-feature{padding-right:clamp(22px,22vw,380px)}
 @media (max-width:900px){.pv-top{grid-template-columns:1fr}.pv-nini{height:420px;margin:0 auto -90px}.pulse .pv-feature{padding-right:clamp(22px,4vw,50px);padding-top:110px}}
+
+/* Prelycian brand: Nini's logo kept exactly as drawn, on a light badge, and her sidekick small at her feet */
+.pv-logo{display:block;width:min(320px,70%);height:auto;margin:6px 0 14px;padding:10px 18px;background:#fbf8ff;border-radius:18px;box-shadow:0 10px 30px rgba(166,107,255,.25)}
+.pv-side{position:absolute;left:-4%;bottom:0;height:28%;margin:0;z-index:4}
+.pv-side img{height:100%;width:auto;max-width:none;display:block;transform-origin:50% 100%}
+@media (max-width:900px){.pv-side{left:-10%;height:30%}}

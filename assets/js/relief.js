@@ -25,6 +25,9 @@
     // Nurse NiNi (Prelycian Pulse): A.T.'s person numbers on a finer mesh, because her gap between the legs stair stepped on the 96x144 grid.
     nini: { nx: 192, ny: 288, chest: 0.30, chestW: 0.10, parallax: 7, swayX: 7, swayY: 2.0, swayRotDeg: 1.1,
            tremor: 0, breathPx: 3.8, bob: 0, relief: 0.8, rim: [0.66, 0.42, 1.0], rimK: 0.12, mouse: 8, slow: 1.5 },
+    // Nurse NiNi's sidekick (her own drawing, cut out unchanged): a small furry creature, a soft happy bounce and a little rock from the feet.
+    kick: { nx: 120, ny: 150, chest: 0.40, chestW: 0.16, parallax: 5.0, swayX: 4.0, swayY: 1.5, swayRotDeg: 2.2,
+           tremor: 0, breathPx: 2.2, bob: 4.0, bobHz: 0.9, relief: 1.0, rim: [1.0, 0.45, 0.85], rimK: 0.14, mouse: 9, slow: 1.2 },
     // T.IQ: a small robot mid dance, so a bouncier bob on a beat and a wider rock, still pivoting on his foot.
     tiq: { nx: 110, ny: 110, chest: 0.48, chestW: 0.16, parallax: 5.0, swayX: 4.0, swayY: 1.5, swayRotDeg: 2.6,
            tremor: 0, breathPx: 1.6, bob: 6.0, bobHz: 1.1, relief: 1.1, rim: [1.0, 0.78, 0.42], rimK: 0.14, mouse: 9, slow: 1 }
