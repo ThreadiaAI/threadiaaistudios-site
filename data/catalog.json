@@ -1394,6 +1394,24 @@
  ],
  "songs": [
   {
+   "yt": "6MzKSmq2fqY",
+   "date": "2026-12-05",
+   "thumb": "https://i.ytimg.com/vi/6MzKSmq2fqY/maxresdefault.jpg",
+   "views": 0,
+   "secs": 297,
+   "id": "s-seed-and-soil",
+   "title": "Seed And Soil",
+   "genre": "Trap Soul",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-seed-and-soil.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-seed-and-soil.jpg",
+   "format": "MP3",
+   "page": "music/seed-and-soil/"
+  },
+  {
    "yt": "dFsZVYImFyo",
    "date": "2026-12-03",
    "thumb": "https://i.ytimg.com/vi/dFsZVYImFyo/maxresdefault.jpg",
@@ -4134,7 +4152,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 136,
+  "songs": 137,
   "beats": 40,
   "albums": 15
  }
