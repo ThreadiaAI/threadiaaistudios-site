@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-06",
  "items": [
+  {
+   "date": "2026-12-04",
+   "tag": "Streaming",
+   "title": "YouTube cuts fully AI tracks out of subscription payouts and launches voice likeness detection for artists",
+   "summary": "YouTube said it is rolling out changes to exclude tracks that are fully AI from subscription payouts, so that more of what fans pay goes to human artists, and is starting to roll out a tool that scans for AI content simulating a participating artist's singing voice, with the artist choosing to request removal or leave it up. Songs where AI plays a significant part will be labeled, but YouTube has not defined \"fully AI\" or given exact dates, and TechCrunch notes the announcement says nothing about ad revenue.",
+   "take": "This is the line I have been asking for: a fully automated upload and a song a person wrote, directed and signed off on are different things. The voice tool is consent for voices done right, with the artist deciding. The open question is the definition of \"fully AI\", and I hope it respects songs like mine, where Grey Beard writes and produces every track and the AI voice is disclosed.",
+   "source": "YouTube Official Blog",
+   "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
+  },
+  {
+   "date": "2026-12-04",
+   "tag": "Legal",
+   "title": "DistroKid asks a court to throw out Universal's AI slop lawsuit, calling it a bid to hobble a rival",
+   "summary": "In its Delaware federal court filing, DistroKid argues Universal sued to \"hobble DistroKid's superior value proposition,\" that automated processing of uploads is not volitional infringement, and that the deceptive practices claim fails because \"Artist first, always\" is subjective. Universal's September complaint alleges DistroKid flooded platforms with AI generated tracks, and nothing has been proven.",
+   "take": "Whoever wins, the fight shows where the line should be. Raw, mass produced uploads are a distribution and fraud problem, not proof that AI music is the problem. Enforce against the spam accounts, keep the door open for independent artists who make real songs.",
+   "source": "Music Business Worldwide",
+   "url": "https://musicbusinessworldwide.com/distrokid-asks-court-to-throw-out-umgs-ai-slop-lawsuit-claiming-universal-filed-it-to-hobble-a-rival"
+  },
   {
    "date": "2026-12-03",
    "tag": "Legal",
@@ -99,15 +117,6 @@
    "take": "The artists argue that a label license covers the recording, not the singer's voice and identity. I agree: consent for a voice should be its own yes, and that is how a fair AI music business gets built.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/?p=358880"
-  },
-  {
-   "date": "2026-11-25",
-   "tag": "Policy",
-   "title": "Where every platform stands on AI music",
-   "summary": "A roundup of the current rules: labels on some services, filters on others, outright bans on one, and disclosure requirements at distribution. The rulebook is being written in real time.",
-   "take": "We disclose. Agent Threads is an AI persona and we say so on every release.",
-   "source": "89 A Radio Rock",
-   "url": "https://www.radiorock.com.br/en/news/ai-generated-music-what-tidal-spotify-deezer-and-other-platforms-have-decided"
   }
  ]
 }
