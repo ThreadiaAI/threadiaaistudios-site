@@ -1,7 +1,8 @@
 /* Holiday background music: the N.S.M Christmas instrumental plays as visitors arrive, with a small pause button
    that stays with them (fixed, bottom left beside the sound toggle) as they move around the site.
-   Browsers refuse sound before a visitor's first tap, click or key, so it tries straight away and otherwise starts
-   on that first gesture. A pause is remembered for the visit (and "off" is remembered for good), the place in the
+   The music is opt in: it does not autoplay and the ~7 MB track is not fetched until the visitor presses the pill,
+   so a passing scroll, tap or key never starts or loads it. A pause is remembered for the visit (and "off" is
+   remembered for good), the place in the
    track carries across pages, and it steps aside for a song preview or a video and comes back by itself the moment
    that preview or video stops (Luke 2026-12-01), unless the visitor turned the music off with the pill. */
 (function () {
@@ -14,8 +15,18 @@
     var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
     if (!((m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 6))) return;
   }
-  var a = new Audio(); a.src = SRC; a.loop = true; a.preload = "auto"; a.volume = 0; a.setAttribute("data-bgm", "");
-  var t0 = parseFloat(store.get(sessionStorage, K_T) || "0"); if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
+  // The track is ~7 MB. Nothing is set or fetched until the visitor presses the pill: src stays empty and preload is
+  // off, so the browser never loads or plays it on a passing scroll, tap or key. ensureSrc() wires it up once, on the
+  // first real press, and only then does the place in the track (and the resume seek) come into play.
+  var a = new Audio(); a.loop = true; a.preload = "none"; a.volume = 0; a.setAttribute("data-bgm", "");
+  var srcSet = false;
+  function ensureSrc() {
+    if (srcSet) return;
+    srcSet = true;
+    var t0 = parseFloat(store.get(sessionStorage, K_T) || "0");
+    if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
+    a.src = SRC;
+  }
   function userOff() { return store.get(localStorage, K_OFF) === "1" || store.get(sessionStorage, K_P) === "1"; }
   var wantOff = userOff();
   var fadeT = 0, want = false, stepped = false;   // want: we still mean to be playing when play() resolves; stepped: something else took over
@@ -27,6 +38,7 @@
   // unlocks the music and starts the preview); without the want check the late fade in overrode the pause and the
   // two played over each other.
   function play(ms, done, fail) {
+    ensureSrc();
     want = true; stepped = false;
     var ok = function () { if (!want) { a.pause(); paint(); if (done) done(); return; } fade(VOL, ms || 1800); paint(); if (done) done(); };
     var p = a.play(); if (p && p.then) p.then(ok).catch(function () { want = false; paint(); if (fail) fail(); }); else ok();
@@ -91,27 +103,14 @@
     stepAside();
   });
 
-  // Phones refuse sound until a real touch, so the music starts on the visitor's FIRST touch of any kind (a scroll
-  // included where the browser allows it). The listeners stay until play() actually succeeds, so a touch the browser
-  // does not count (a swipe on some phones) no longer uses up the only chance.
-  function gesture(e) {
-    if (e && e.target && e.target.closest && e.target.closest(".bgm")) { off(); return; }
-    if (wantOff || stepped) { off(); return; }
-    if (!a.paused || want) return;
-    play(1800, off);
-  }
-  var GEST = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
-  function off() { GEST.forEach(function (ev) { removeEventListener(ev, gesture, true); }); }
   function mount() {
     document.body.appendChild(b); paint();
     var pl = document.getElementById("player");
     var lift = function () { b.classList.toggle("lift", !!pl && !pl.hidden); };
     if (pl) new MutationObserver(lift).observe(pl, { attributes: true, attributeFilter: ["hidden"] });
     lift();
-    if (!wantOff) {
-      GEST.forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
-      play(2200, off);   // desktop browsers that already trust the site play straight away; phones wait for the first touch
-    }
+    // The music no longer starts on a passing scroll, tap or key, and it never fetches the track on its own. It waits
+    // for the visitor to press the pill, and only that press sets the source and begins playing.
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();
