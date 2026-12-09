@@ -55,6 +55,20 @@
 
 .pg-end{width:min(68ch,100%);margin:clamp(50px,7vw,90px) auto 0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 
+/* Audiobook block */
+.pg-audio{width:min(68ch,100%);margin:clamp(40px,6vw,70px) auto 0;border-radius:var(--r);border:1px solid rgba(255,190,120,.24);background:linear-gradient(180deg,rgba(255,140,40,.06),rgba(255,140,40,.015));padding:clamp(22px,3.4vw,34px)}
+.pg-audio .pg-audio-kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember2);margin-bottom:10px}
+.pg-audio h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
+.pg-audio .pg-audio-lede{font-size:clamp(15px,1.4vw,17px);line-height:1.65;color:#ddd3c8;margin:0 0 1.4em;max-width:56ch}
+.pg-audio-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(16px,2.4vw,22px)}
+.pg-track{border-top:1px solid var(--line);padding-top:clamp(16px,2.4vw,22px)}
+.pg-track:first-child{border-top:0;padding-top:0}
+.pg-track-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pg-track-num{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember2)}
+.pg-track-title{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2vw,24px);line-height:1.15;color:#fff}
+.pg-track audio{display:block;width:100%;height:40px;margin-top:4px}
+.pg-audio .pg-audio-foot{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:clamp(18px,2.6vw,26px) 0 0}
+
 /* Keep reading / buy block */
 .pg-buy{width:min(68ch,100%);margin:clamp(50px,7vw,90px) auto 0;border-radius:var(--r);border:1px solid rgba(255,190,120,.28);background:linear-gradient(180deg,rgba(255,140,40,.08),rgba(255,140,40,.02));padding:clamp(26px,4vw,40px);text-align:center}
 .pg-buy .pg-buy-kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember2);margin-bottom:12px}
@@ -89,12 +103,12 @@
       <div class="bk-book-glow" aria-hidden="true"></div>
     </div>
     <div class="bk-hero-copy">
-      <p class="kicker bk-kick">A book <span class="bk-dot"></span> New on Threadia</p>
+      <p class="kicker bk-kick">A book and an audiobook <span class="bk-dot"></span> New on Threadia</p>
       <h1 class="bk-title">PEEP <em>GAME</em></h1>
       <p class="bk-sub">The Seven Hermetic Principles for Real Life</p>
       <p class="pg-authors">By <b>Luke Webley</b>, <b>Dominic Waite</b>, and <b>A.T.</b>, Threadia Ai's in house AI agent.</p>
       <p class="pg-byline">A Threadia Ai Studios book</p>
-      <p class="pg-forthcoming">Read the first three chapters free. The complete book has all nine chapters and the full seven principle toolkit.</p>
+      <p class="pg-forthcoming">Read it or listen to it. The first three chapters are free in text and as an audiobook. The complete book has all nine chapters and the full seven principle toolkit, plus the complete audiobook.</p>
     </div>
   </div>
   <a class="bk-scroll" href="#read" aria-label="Start reading"><span></span></a>
@@ -230,13 +244,34 @@
 
   <p class="pg-end">End of the first three chapters.</p>
 
+  <section class="pg-audio glass" id="listen" aria-labelledby="pg-audio-h">
+    <p class="pg-audio-kick">Listen</p>
+    <h2 id="pg-audio-h">PEEP GAME, the audiobook</h2>
+    <p class="pg-audio-lede">Every chapter is narrated by A.T. and the cast over an original score. The first three chapters are free to listen to right here, the same three you just read. The complete audiobook, all nine chapters, comes with the book.</p>
+    <ol class="pg-audio-list">
+      <li class="pg-track">
+        <div class="pg-track-head"><span class="pg-track-num">Chapter One</span><span class="pg-track-title">How to Peep Game</span></div>
+        <audio controls preload="none" src="../../audiobooks/peep-game/audio/ch01.mp3">Your browser does not support the audio player. You can read Chapter One above.</audio>
+      </li>
+      <li class="pg-track">
+        <div class="pg-track-head"><span class="pg-track-num">Chapter Two</span><span class="pg-track-title">It All Starts In Your Head</span></div>
+        <audio controls preload="none" src="../../audiobooks/peep-game/audio/ch02.mp3">Your browser does not support the audio player. You can read Chapter Two above.</audio>
+      </li>
+      <li class="pg-track">
+        <div class="pg-track-head"><span class="pg-track-num">Chapter Three</span><span class="pg-track-title">As Above, So Below</span></div>
+        <audio controls preload="none" src="../../audiobooks/peep-game/audio/ch03.mp3">Your browser does not support the audio player. You can read Chapter Three above.</audio>
+      </li>
+    </ol>
+    <p class="pg-audio-foot">The complete audiobook comes with the book.</p>
+  </section>
+
   <section class="pg-buy glass" id="get-the-book" aria-labelledby="pg-buy-h">
     <p class="pg-buy-kick">Keep reading</p>
     <h2 id="pg-buy-h">Get the complete book</h2>
-    <p class="pg-buy-lede">You just read the first three chapters free. The complete book has all nine chapters, the cover art, and the full seven principle toolkit.</p>
+    <p class="pg-buy-lede">You just read, and heard, the first three chapters free. Buyers get the complete book, all nine chapters with the cover art and the full seven principle toolkit, plus the complete audiobook of all nine chapters narrated by A.T. and the cast.</p>
     <div class="pg-buy-cta" data-book-buy data-live-class="btn bk-btn-fire" data-pending-class="btn"></div>
     <p class="pg-buy-deliver">Instant download after you buy. Works on phone and PC. We also email your download link.</p>
-    <p class="pg-buy-audio">The audiobook is on the way.</p>
+    <p class="pg-buy-audio">The complete book and the complete audiobook, together.</p>
   </section>
 
 </section>
