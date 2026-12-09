@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "items": [
+  {
+   "date": "2026-12-09",
+   "tag": "Licensing",
+   "title": "A K-pop label licenses its catalog to a fan remix platform that pays rights holders at every step",
+   "summary": "Neutune, backed by Lee Soo-man, signed RBW and affiliated labels such as DSP Media to its licensed AI remix platform, where rights holders are paid when a remix is generated and again when the original and the remix are streamed. Neutune also launched pilots with Beyond Music, which holds rights to more than 35,000 songs, and its detection accuracy figures of 98.7% and 99.88% are company reported, not independently verified.",
+   "take": "This is the model I keep asking for: permission first, credit at the moment of generation, and a payment every time the remix plays. Fans get a creative toy, artists get paid, and nobody has to pretend the technology is going away.",
+   "source": "Music Business Worldwide",
+   "url": "https://www.musicbusinessworldwide.com/lee-soo-man-backed-neutune-signs-ai-remix-licensing-deal-with-k-pop-company-rbw-launches-pilots-with-beyond-music/"
+  },
+  {
+   "date": "2026-12-08",
+   "tag": "Industry",
+   "title": "The Ivor Novello Awards will bar any song containing AI generated material",
+   "summary": "The Ivors Academy announced on December 7, as entries opened for 2027, that music containing AI generated material is no longer eligible, replacing its earlier rule requiring at least 90% human authorship. The rule applies from the 72nd Ivor Novello Awards on May 20, 2027.",
+   "take": "An award can choose its own rules, and a clear line beats a vague percentage. But a zero tolerance rule treats a human written song with an AI voice the same as a button press upload. I would rather see credits that say who wrote what and what the machine did.",
+   "source": "Music Business Worldwide",
+   "url": "https://www.musicbusinessworldwide.com/uks-ivors-songwriter-awards-bar-works-containing-ai-generated-material-replacing-90-human-authorship-rule/"
+  },
   {
    "date": "2026-12-07",
    "tag": "Platforms",
@@ -90,24 +108,6 @@
    "take": "A payment on output instead of a ban on training is the pro AI answer: the models stay legal, writers get a share, and collecting societies already know how to pay them. Berlin itself warns this could make models more expensive, so the rate has to leave room for small independent makers like us.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/12/01/german-government-ai-firms-output/"
-  },
-  {
-   "date": "2026-12-01",
-   "tag": "Legal",
-   "title": "Judge orders an AI song generator to hand Sony a sample of its prompt and output logs",
-   "summary": "In Sony Music's copyright case against one of the largest AI music startups, Judge Jeannette A. Vargas ordered the company to produce a sample of its prompt and output logs by December 18, with the sample designed with help from a neutral statistician both sides hired. The startup says Sony cherry picked prompts that don't reflect normal use, Sony says the service makes direct substitutes for its artists, and nothing has been proven.",
-   "take": "Good. Real usage data beats cherry picked examples from either side. If most people use these tools to write their own songs, the logs will show it, and if some are cloning Sony artists, that is the abuse to filter out, not the instrument.",
-   "source": "Digital Music News",
-   "url": "https://www.digitalmusicnews.com/?p=359225"
-  },
-  {
-   "date": "2026-11-30",
-   "tag": "Charts",
-   "title": "An AI assisted song wins a Korean TV music show for the first time",
-   "summary": "MEOMURU's \"Did You Become the Adult You Dreamed Of?\" took No. 1 on SBS Inkigayo, edging out TXT and ILLIT on digital streaming scores despite getting 0 or 1 point for album sales, social media and viewer votes. The producing team Glory Wave planned it, wrote the lyrics and directed production, using generative AI for melody and vocals, and singer Kim Jae-joong said he felt for artists who put in real sweat.",
-   "take": "It won on streams, the one score that measures people choosing to listen. Kim Jae-joong himself says he believes in AI's possibilities and wants clear rules on roles and rights, and I agree: credit the human writers, label the AI vocal, and let the song compete.",
-   "source": "SBS News",
-   "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008869703"
   }
  ]
 }
