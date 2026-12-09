@@ -61,6 +61,8 @@ a{color:inherit;text-decoration:none}
 .btn-primary:hover{box-shadow:0 10px 40px -8px rgba(24,200,196,.55);background:#fff}
 .btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+.btn.is-pending{cursor:default;opacity:.62;border:1px dashed var(--line2);background:rgba(255,255,255,.02);color:var(--muted);box-shadow:none;transform:none;font-weight:500}
+.btn.is-pending:hover{transform:none;box-shadow:none;border-color:var(--line2);background:rgba(255,255,255,.02)}
 .chip{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:500;color:var(--muted);transition:all .25s}
 .chip:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
 .chip.on{background:var(--text);color:var(--ink);border-color:var(--text)}

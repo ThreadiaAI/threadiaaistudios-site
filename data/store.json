@@ -1,10 +1,11 @@
 {
- "_note": "Stripe Payment Links from Dom (2026-11-25), all one-time USD. Buy buttons open the matching link with client_reference_id set to the item id. Exclusive beat rights are quoted and invoiced by hand.",
+ "_note": "Stripe Payment Links from Dom (2026-11-25), all one-time USD. Buy buttons open the matching link with client_reference_id set to the item id. Exclusive beat rights are quoted and invoiced by hand. The book link is PENDING_DOM_STRIPE_LINK until Dom creates the 5 dollar one time PDF Payment Link and loads the book PDF into the delivery backend under client_reference_id book-peep-game; the buy button stays a non clickable note until a real https buy link is set.",
  "checkout": null,
  "currency": "USD",
  "prices": {
   "single": 1.29,
-  "beat_lease": 29.99
+  "beat_lease": 29.99,
+  "book": 5
  },
  "beat_tiers": [
   {
@@ -38,7 +39,8 @@
   "single": "https://buy.stripe.com/8x228talb0Od1ITbdS93y02",
   "beat-mp3": "https://buy.stripe.com/7sY4gBdxnbsR73d5Ty93y03",
   "beat-wav": "https://buy.stripe.com/fZu4gBalbaoNfzJ6XC93y04",
-  "beat-stems": "https://buy.stripe.com/14A14p9h7eF32MX2Hm93y05"
+  "beat-stems": "https://buy.stripe.com/14A14p9h7eF32MX2Hm93y05",
+  "book": "PENDING_DOM_STRIPE_LINK"
  },
  "delivery": "Pay securely with Stripe and download instantly. No account needed."
 }
