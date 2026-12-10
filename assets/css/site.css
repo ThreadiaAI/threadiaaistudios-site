@@ -955,3 +955,29 @@ body.bk-has-player .bgm{bottom:92px}
 .pv-live .pv-title{order:1;min-height:0}.pv-live .pv-num{order:2}.pv-live .pv-topic{order:3;min-height:0}.pv-live .pv-time{order:4}
 .pv-live{gap:4px}
 @media (max-width:1000px) and (min-width:521px){.pv-card{aspect-ratio:auto;min-height:300px}}
+/* Study EP cards and track list */
+.pv-open{position:absolute!important;bottom:12px;right:12px;font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--pv-t);background:rgba(13,7,24,.6);border:1px solid rgba(63,224,184,.6);border-radius:999px;padding:6px 12px;cursor:pointer;z-index:2}
+.pv-open:hover{background:rgba(63,224,184,.15)}
+.pv-open:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pv-epcard .pv-now{display:none}
+.pv-ep{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(5,2,10,.78);backdrop-filter:blur(6px)}
+.pv-ep[hidden]{display:none}
+.pv-ep-box{position:relative;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0d0718;border:1px solid rgba(63,224,184,.45);border-radius:20px;padding:26px 22px 18px;box-shadow:0 30px 80px -20px rgba(255,79,179,.45)}
+.pv-ep-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.pv-ep-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pv-ep-num{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pv-t);margin:0 0 4px}
+.pv-ep-list .pv-h3{margin:0 0 6px;padding-right:40px}
+.pv-trks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.pv-trk{position:relative;display:grid;grid-template-columns:22px 96px 1fr auto 44px;align-items:center;gap:12px;padding:8px 10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.pv-trk.is-playing{border-color:rgba(255,79,179,.7);background:rgba(255,79,179,.08)}
+.pv-tno{font-weight:800;opacity:.6;text-align:center}
+.pv-trk img{width:96px;height:54px;object-fit:cover;border-radius:6px;display:block}
+.pv-tinfo{display:grid;gap:2px;min-width:0}
+.pv-tinfo b{font-size:.95rem}
+.pv-tinfo span{font-size:.78rem;opacity:.75}
+.pv-ttime{font-size:.78rem;opacity:.7;font-variant-numeric:tabular-nums}
+.pv-tplay{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#14061f;background:var(--pv-grad)}
+.pv-tplay:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pv-tplay .i-pause,.pv-trk.is-playing .pv-tplay .i-play{display:none}
+.pv-trk.is-playing .pv-tplay .i-pause{display:block}
+@media (max-width:560px){.pv-trk{grid-template-columns:72px 1fr 44px;gap:10px}.pv-tno,.pv-ttime{display:none}.pv-trk img{width:72px;height:40px}.pv-ep-box{padding:22px 14px 14px}}

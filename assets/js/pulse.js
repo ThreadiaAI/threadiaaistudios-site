@@ -36,5 +36,29 @@
       idle: function () { card.classList.remove("is-playing"); btn.setAttribute("aria-label", "Play " + name); }
     });
   });
+  document.querySelectorAll(".pv-trk .pv-tplay").forEach(function (btn) {
+    var row = btn.closest(".pv-trk"), name = btn.getAttribute("aria-label").replace(/^(Play|Pause) /, "");
+    make(btn, {
+      fill: row.querySelector(".pv-cprog i"),
+      busy: function () { row.classList.add("is-playing"); btn.setAttribute("aria-label", "Pause " + name); },
+      idle: function () { row.classList.remove("is-playing"); btn.setAttribute("aria-label", "Play " + name); }
+    });
+  });
+  /* Study EP track list: a dialog per subject, opened from its card. Songs keep playing after it closes. */
+  var ep = document.getElementById("pvEp"), opener = null;
+  function closeEp() { if (!ep || ep.hidden) return; ep.hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
+  if (ep) {
+    document.querySelectorAll(".pv-open").forEach(function (b) {
+      b.addEventListener("click", function () {
+        opener = b;
+        ep.querySelectorAll(".pv-ep-list").forEach(function (l) { l.hidden = l.dataset.ep !== b.dataset.ep; });
+        ep.hidden = false; document.body.style.overflow = "hidden";
+        ep.querySelector(".pv-ep-x").focus();
+      });
+    });
+    ep.querySelector(".pv-ep-x").addEventListener("click", closeEp);
+    ep.addEventListener("click", function (e) { if (e.target === ep) closeEp(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeEp(); });
+  }
   window.addEventListener("tas:media", function (e) { if (e.detail !== "pulse") players.forEach(function (o) { o.stop(); }); });
 })();
