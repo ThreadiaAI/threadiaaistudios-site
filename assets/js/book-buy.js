@@ -21,7 +21,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = cls;
-    btn.textContent = "Buy the full book · " + priceLabel + " · PDF";
+    btn.textContent = "Buy the full book · " + priceLabel + " · PDF + audiobook";
     btn.addEventListener("click", function () {
       var u = new URL(link);
       u.searchParams.set("client_reference_id", REF.replace(/[^A-Za-z0-9_-]/g, "_"));
