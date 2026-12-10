@@ -1,5 +1,5 @@
 {
- "_note": "Stripe Payment Links from Dom (2026-11-25), all one-time USD. Buy buttons open the matching link with client_reference_id set to the item id. Exclusive beat rights are quoted and invoiced by hand. The book link is PENDING_DOM_STRIPE_LINK until Dom creates the 5 dollar one time Payment Link and loads the delivery for client_reference_id book-peep-game into the backend. That delivery must load the complete book PDF AND the complete audiobook (all nine chapters), not the book PDF alone, because the storefront promises both; the buy button stays a non clickable note until a real https buy link is set.",
+ "_note": "Stripe Payment Links from Dom (2026-11-25), all one-time USD. Buy buttons open the matching link with client_reference_id set to the item id. Exclusive beat rights are quoted and invoiced by hand. The book link is LIVE as of 2026-12-09. Dom created the 5 dollar one time Payment Link and loaded the delivery for client_reference_id book-peep-game into the backend, which serves the complete book PDF AND the complete audiobook. The buy button is now live.",
  "checkout": null,
  "currency": "USD",
  "prices": {
@@ -40,7 +40,7 @@
   "beat-mp3": "https://buy.stripe.com/7sY4gBdxnbsR73d5Ty93y03",
   "beat-wav": "https://buy.stripe.com/fZu4gBalbaoNfzJ6XC93y04",
   "beat-stems": "https://buy.stripe.com/14A14p9h7eF32MX2Hm93y05",
-  "book": "PENDING_DOM_STRIPE_LINK"
+  "book": "https://buy.stripe.com/eVq5kF1OFeF373dgyc93y06"
  },
  "delivery": "Pay securely with Stripe and download instantly. No account needed."
 }
