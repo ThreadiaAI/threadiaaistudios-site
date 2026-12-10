@@ -933,3 +933,25 @@ body.bk-has-player .bgm{bottom:92px}
 
 .pv-card[style*="span"]{aspect-ratio:auto}
 .pv-notes{margin:22px 0}.pv-notes summary{cursor:pointer}.pv-notes-list{margin:10px 0 0 1.2em;display:grid;gap:8px;line-height:1.55}
+/* Pulse subjects with a live song (Luke 2026-12-10): the cover art fills the card, a big play button top right, the
+   card glows while it plays and a thin bar runs along the bottom. One thing plays at a time across the whole site. */
+.pv-live{background-color:#0d0718;background-size:100% auto;background-position:center top;background-repeat:no-repeat;border-color:rgba(63,224,184,.45)}
+.pv-live::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,7,24,0) 0%,rgba(13,7,24,0) 28%,rgba(13,7,24,.85) 46%,#0d0718 58%)}
+.pv-live .pv-num{text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.pv-live::after{display:none}
+.pv-live .pv-num{color:var(--pv-t)}
+.pv-live .pv-topic{opacity:.85}
+.pv-now{position:absolute;bottom:16px;right:16px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(13,7,24,.7);color:var(--pv-t);border:1px solid rgba(63,224,184,.6)}
+.pv-play{position:absolute;top:calc(36% - 27px);right:14px;width:54px;height:54px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#14061f;background:var(--pv-grad);box-shadow:0 10px 26px -8px rgba(255,79,179,.7);transition:transform .3s var(--ease),filter .3s}
+.pv-play:hover{transform:scale(1.08);filter:brightness(1.08)}
+.pv-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pv-play .i-pause,.pv-live.is-playing .pv-play .i-play{display:none}
+.pv-live.is-playing .pv-play .i-pause{display:block}
+.pv-live.is-playing{border-color:rgba(255,79,179,.8);box-shadow:0 0 0 1px rgba(255,79,179,.5),0 20px 50px -18px rgba(255,79,179,.6)}
+.pv-time{font-size:.74rem;letter-spacing:.06em;opacity:.7}
+.pv-cprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}
+.pv-cprog i{display:block;height:100%;width:0;background:var(--pv-grad);transition:width .25s linear}
+@media (max-width:520px){.pv-live{min-height:240px}}
+.pv-live .pv-title{order:1;min-height:0}.pv-live .pv-num{order:2}.pv-live .pv-topic{order:3;min-height:0}.pv-live .pv-time{order:4}
+.pv-live{gap:4px}
+@media (max-width:1000px) and (min-width:521px){.pv-card{aspect-ratio:auto;min-height:300px}}
