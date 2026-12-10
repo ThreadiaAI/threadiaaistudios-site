@@ -1,9 +1,51 @@
-/* Holiday background music: the N.S.M Christmas instrumental plays as visitors arrive, with a small pause button
-   that stays with them (fixed, bottom left beside the sound toggle) as they move around the site.
-   The music is opt in: it does not autoplay and the ~7 MB track is not fetched until the visitor presses the pill,
-   so a passing scroll, tap or key never starts or loads it. A pause is remembered for the visit (and "off" is
-   remembered for good), the place in the
-   track carries across pages, and it steps aside for a song preview or a video and comes back by itself the moment
+/* One thing plays at a time, on every page and all year (Luke 2026-12-01, and again 2026-12-10: "every play needs to
+   stop the other play before it"). Any sound that starts (a song or beat preview, the Song of the Day, the Beat of the
+   Day, a book chapter, an article read aloud, the Pulse preview, a plain audio player, a YouTube video) pauses whatever
+   was playing before it. It hears plays two ways: play() calls on any media element (the site's players are Audio()
+   objects that never join the page) and the play event for elements on the page (a browser audio player's own button
+   never calls play() from script). YouTube frames made with enablejsapi report their state by message. Muted media
+   (the live A.T. and T.IQ footage) is picture only and never counts. The holiday music below handles itself. */
+(function () {
+  "use strict";
+  if (window.TASOne) return;
+  var YT = "https://www.youtube-nocookie.com", known = [], ytState = new WeakMap();
+  function isBgm(m) { return !!(m && m.hasAttribute && m.hasAttribute("data-bgm")); }
+  function track(m) { if (known.indexOf(m) < 0) known.push(m); }
+  function frames() { return Array.prototype.slice.call(document.querySelectorAll('iframe[src^="' + YT + '/"]')); }
+  function pauseFrames(except) {
+    frames().forEach(function (f) { if (f !== except) try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), YT); } catch (e) {} });
+  }
+  function pauseMedia(except) {
+    Array.prototype.forEach.call(document.querySelectorAll("audio,video"), track);
+    known.forEach(function (m) { if (m !== except && !isBgm(m) && !m.muted && !m.paused) m.pause(); });
+  }
+  function claim(m) { if (!m.muted && !isBgm(m)) { track(m); pauseMedia(m); pauseFrames(null); } }
+  var nativePlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { claim(this); return nativePlay.apply(this, arguments); };
+  document.addEventListener("play", function (e) { if (e.target instanceof HTMLMediaElement) claim(e.target); }, true);
+  addEventListener("message", function (e) {
+    if (e.origin !== YT || typeof e.data !== "string") return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    var st = d && (d.event === "onStateChange" ? d.info : d.info && d.info.playerState);
+    if (typeof st !== "number") return;
+    var f = frames().filter(function (x) { return x.contentWindow === e.source; })[0]; if (!f) return;
+    var was = ytState.get(f); ytState.set(f, st);
+    if (st === 1 && was !== 1) {
+      pauseMedia(null); pauseFrames(f);
+      window.dispatchEvent(new CustomEvent("tas:media", { detail: "video" }));
+    } else if ((st === 0 || st === 2) && was === 1 && !frames().some(function (x) { return ytState.get(x) === 1; })) {
+      window.dispatchEvent(new CustomEvent("tas:media", { detail: "video-idle" }));
+    }
+  });
+  window.TASOne = { stopAll: function () { pauseMedia(null); pauseFrames(null); } };
+})();
+
+/* Holiday background music: the soft N.S.M Christmas instrumental plays as visitors arrive (back on, Luke 2026-12-10,
+   after a day as opt in), with a small pause button that stays with them (fixed, bottom left beside the sound toggle)
+   as they move around the site. Browsers refuse sound before a visitor's first tap, click or key, so it tries straight
+   away and otherwise starts on that first gesture. It stops the moment the visitor presses play on anything else (a
+   song or beat preview, a book chapter, a video) or turns it off with the pill. A pause is remembered for the visit
+   (and "off" is remembered for good), the place in the track carries across pages, and it comes back by itself once
    that preview or video stops (Luke 2026-12-01), unless the visitor turned the music off with the pill. */
 (function () {
   "use strict";
@@ -15,18 +57,8 @@
     var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
     if (!((m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 6))) return;
   }
-  // The track is ~7 MB. Nothing is set or fetched until the visitor presses the pill: src stays empty and preload is
-  // off, so the browser never loads or plays it on a passing scroll, tap or key. ensureSrc() wires it up once, on the
-  // first real press, and only then does the place in the track (and the resume seek) come into play.
-  var a = new Audio(); a.loop = true; a.preload = "none"; a.volume = 0; a.setAttribute("data-bgm", "");
-  var srcSet = false;
-  function ensureSrc() {
-    if (srcSet) return;
-    srcSet = true;
-    var t0 = parseFloat(store.get(sessionStorage, K_T) || "0");
-    if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
-    a.src = SRC;
-  }
+  var a = new Audio(); a.src = SRC; a.loop = true; a.preload = "auto"; a.volume = 0; a.setAttribute("data-bgm", "");
+  var t0 = parseFloat(store.get(sessionStorage, K_T) || "0"); if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
   function userOff() { return store.get(localStorage, K_OFF) === "1" || store.get(sessionStorage, K_P) === "1"; }
   var wantOff = userOff();
   var fadeT = 0, want = false, stepped = false;   // want: we still mean to be playing when play() resolves; stepped: something else took over
@@ -38,7 +70,6 @@
   // unlocks the music and starts the preview); without the want check the late fade in overrode the pause and the
   // two played over each other.
   function play(ms, done, fail) {
-    ensureSrc();
     want = true; stepped = false;
     var ok = function () { if (!want) { a.pause(); paint(); if (done) done(); return; } fade(VOL, ms || 1800); paint(); if (done) done(); };
     var p = a.play(); if (p && p.then) p.then(ok).catch(function () { want = false; paint(); if (fail) fail(); }); else ok();
@@ -51,7 +82,7 @@
   function comeBack() {
     clearTimeout(backT);
     // never while the site is in the background: a phone pausing or resuming media there must not start a tug of war
-    backT = setTimeout(function () { if (!document.hidden && stepped && !busy() && !userOff() && a.paused && !want) play(1500); }, 900);
+    backT = setTimeout(function () { if (!document.hidden && stepped && !busy() && !userOff() && a.paused && !want) play(1500); }, 500);
   }
   document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(backT); else if (stepped) comeBack(); });
   // The pill asking for the music back stops whatever else is playing (one thing at a time).
@@ -89,6 +120,7 @@
   var nativePlay = HTMLMediaElement.prototype.play;
   // Muted media (the live A.T. and T.IQ footage) is picture only and must not silence the music.
   HTMLMediaElement.prototype.play = function () { if (this !== a && !this.muted) { watch(this); stepAside(); } return nativePlay.apply(this, arguments); };
+  document.addEventListener("play", function (e) { var m = e.target; if (m instanceof HTMLMediaElement && m !== a && !m.muted) { watch(m); stepAside(); } }, true);
   var vmWas = false;
   new MutationObserver(function () {
     var vm = document.documentElement.classList.contains("vm-open");
@@ -103,14 +135,27 @@
     stepAside();
   });
 
+  // Phones refuse sound until a real touch, so the music starts on the visitor's FIRST touch of any kind (a scroll
+  // included where the browser allows it). The listeners stay until play() actually succeeds, so a touch the browser
+  // does not count (a swipe on some phones) no longer uses up the only chance.
+  function gesture(e) {
+    if (e && e.target && e.target.closest && e.target.closest(".bgm")) { off(); return; }
+    if (wantOff || stepped) { off(); return; }
+    if (!a.paused || want) return;
+    play(1800, off);
+  }
+  var GEST = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
+  function off() { GEST.forEach(function (ev) { removeEventListener(ev, gesture, true); }); }
   function mount() {
     document.body.appendChild(b); paint();
     var pl = document.getElementById("player");
     var lift = function () { b.classList.toggle("lift", !!pl && !pl.hidden); };
     if (pl) new MutationObserver(lift).observe(pl, { attributes: true, attributeFilter: ["hidden"] });
     lift();
-    // The music no longer starts on a passing scroll, tap or key, and it never fetches the track on its own. It waits
-    // for the visitor to press the pill, and only that press sets the source and begins playing.
+    if (!wantOff) {
+      GEST.forEach(function (ev) { addEventListener(ev, gesture, { capture: true, passive: true }); });
+      play(2200, off);   // desktop browsers that already trust the site play straight away; phones wait for the first touch
+    }
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();

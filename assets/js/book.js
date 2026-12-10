@@ -94,7 +94,9 @@
     var c = byN(n); if (!c || !/^[A-Za-z0-9_-]{6,20}$/.test(c.yt)) return; modalCh = c;
     if (A && !A.paused) A.pause();
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+    // enablejsapi lets music.js pause this video when anything else starts, and hear when it starts (one thing at a time)
+    f.src = "https://www.youtube-nocookie.com/embed/" + c.yt + "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    f.addEventListener("load", function () { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: c.yt, channel: "widget" }), "https://www.youtube-nocookie.com"); } catch (e) {} });
     f.title = label(c); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     openModal(label(c), f, "video");
   }
