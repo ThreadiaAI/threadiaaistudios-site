@@ -981,3 +981,9 @@ body.bk-has-player .bgm{bottom:92px}
 .pv-tplay .i-pause,.pv-trk.is-playing .pv-tplay .i-play{display:none}
 .pv-trk.is-playing .pv-tplay .i-pause{display:block}
 @media (max-width:560px){.pv-trk{grid-template-columns:72px 1fr 44px;gap:10px}.pv-tno,.pv-ttime{display:none}.pv-trk img{width:72px;height:40px}.pv-ep-box{padding:22px 14px 14px}}
+
+/* Section share buttons */
+.sec-share{display:inline-flex;align-items:center;gap:7px;margin:10px 0 4px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:13px;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s}
+.sec-share:hover,.sec-share:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(255,190,120,.5)}
+.center .sec-share,.join-inner .sec-share,.xmas-head .sec-share{margin-left:auto;margin-right:auto}
+.join-inner .sec-share{display:flex;width:max-content}
