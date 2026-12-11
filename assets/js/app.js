@@ -561,6 +561,22 @@
     else { const b = CAT.beats.find(x => x.id === id); if (b) openBeat(b); }
   }
 
+  // A shared section link (like /#pulse) lands correctly at first, then the catalogue, albums and beats above it render
+  // and push the section down, so phones ended up in the catalogue. Keep the section pinned while the page settles,
+  // and let go the moment the visitor touches, scrolls or presses a key.
+  function pinSectionHash() {
+    if (!/^#[a-z][a-z0-9-]*$/.test(location.hash)) return;
+    const t = document.getElementById(location.hash.slice(1)); if (!t) return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    let done = false;
+    const go = () => { if (done) return; const y = t.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo(0, Math.max(0, y)); };
+    const stop = () => { done = true; ro && ro.disconnect(); ["touchstart", "wheel", "keydown", "mousedown"].forEach(ev => removeEventListener(ev, stop)); };
+    ["touchstart", "wheel", "keydown", "mousedown"].forEach(ev => addEventListener(ev, stop, { passive: true }));
+    const ro = window.ResizeObserver ? new ResizeObserver(go) : null; ro && ro.observe(document.body);
+    go(); addEventListener("load", go); setTimeout(go, 600); setTimeout(go, 1500); setTimeout(stop, 6000);
+  }
+  pinSectionHash();
+
   /* ---------------- boot ---------------- */
   Promise.all([fetch("data/catalog.json").then(r => r.json()), fetch("data/news.json").then(r => r.json()), fetch("data/store.json").then(r => r.json())])
     .then(([c, n, s]) => {
