@@ -987,3 +987,15 @@ body.bk-has-player .bgm{bottom:92px}
 .sec-share:hover,.sec-share:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(255,190,120,.5)}
 .center .sec-share,.join-inner .sec-share,.xmas-head .sec-share{margin-left:auto;margin-right:auto}
 .join-inner .sec-share{display:flex;width:max-content}
+
+/* Prelycian call to action in the Pulse section (12-12) */
+.pv-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px;max-width:640px;padding:18px 20px;border-radius:16px;text-decoration:none;color:inherit;
+  background:linear-gradient(rgba(20,6,31,.78),rgba(20,6,31,.78)) padding-box,var(--pv-grad) border-box;border:1.5px solid transparent;box-shadow:0 14px 36px rgba(166,107,255,.18);transition:transform .2s ease,box-shadow .2s ease}
+.pv-cta:hover,.pv-cta:focus-visible{transform:translateY(-2px);box-shadow:0 18px 44px rgba(255,79,179,.26)}
+.pv-cta-txt{display:flex;flex-direction:column;gap:4px;flex:1 1 300px;min-width:0}
+.pv-cta-kick{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--pv-t)}
+.pv-cta-txt b{font-size:1.06rem;line-height:1.35}
+.pv-cta-sub{font-size:.88rem;opacity:.78}
+.pv-cta-go{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--pv-grad);color:#14061f;font-weight:800;white-space:nowrap}
+.pv-cta:hover .pv-cta-go{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){.pv-cta{transition:none}.pv-cta:hover{transform:none}}
