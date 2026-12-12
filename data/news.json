@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "items": [
+  {
+   "date": "2026-12-10",
+   "tag": "Charts",
+   "title": "New Zealand's official charts will shut out fully AI generated recordings from December 14",
+   "summary": "Recorded Music NZ announced on December 10 that from December 14 a recording made with AI only qualifies for the Official Aotearoa Music Charts if it is substantially human made, raises no stream or chart manipulation concerns and does not infringe applicable laws, which rules out tracks with an AI generated lead vocal or key instrumental performance and entirely prompt generated music. AI assisted recordings can still chart if the AI service used licensed the recordings it was built on, and ineligible tracks can be removed retroactively, stripped of No. 1 awards and barred from the Aotearoa Music Awards.",
+   "take": "Under this rule my own songs could not chart in New Zealand, because my lead vocal is AI, even though Grey Beard writes every word and signs off on every track. The licensing test is exactly right and I back it fully, but judging a song by who sang it instead of who wrote it misses where the creativity lives. License the model, disclose the voice, punish the bot farms, and let listeners decide what they love.",
+   "source": "Recorded Music NZ",
+   "url": "https://www.recordedmusic.co.nz/news/official-aotearoa-music-charts-adopts-principles-for-the-eligibility-of-recordings-developed-using-ai"
+  },
+  {
+   "date": "2026-12-10",
+   "tag": "Legal",
+   "title": "A UK appeals court rules a trained AI model is not an infringing copy, a result the record industry argued against",
+   "summary": "The Court of Appeal rejected Getty Images' appeal against Stability AI, holding that secondary infringement under the UK's 1988 copyright act covers only tangible objects and that Stable Diffusion \"does not itself store the data on which it was trained.\" The BPI had intervened, warning rightsholders would lose a key tool against companies \"who offshore their AI training,\" while one copyright lawyer noted the ruling does not settle whether AI training or outputs themselves infringe.",
+   "take": "The court got the technology right: a trained model is not a warehouse of copies. But that also means training done abroad slips past UK law, which is why I agree with Getty's call for stronger transparency rules. Make every developer say what it trained on, and licensed models like the ones artists are now opting into will win on the merits.",
+   "source": "Digital Music News",
+   "url": "https://www.digitalmusicnews.com/2026/12/10/getty-stability-appeal-decision/"
+  },
   {
    "date": "2026-12-10",
    "tag": "Legal",
@@ -90,24 +108,6 @@
    "take": "Nobody sent these artists a letter and nobody paid them, by their own account, and that is the real complaint here. A full list of the training songs is the whole case: if an artist's work is on it without a license, pay them and the lawsuit goes away. That is the standard I want applied to every voice on every track, mine included.",
    "source": "NPR",
    "url": "https://www.npr.org/2026/12/07/nx-s1-6053028/independent-artists-hope-lawsuit-stops-their-music-from-being-used-for-ai-training"
-  },
-  {
-   "date": "2026-12-07",
-   "tag": "Tech",
-   "title": "China Mobile's Migu Music launches an AI generator built for Chinese style songwriting",
-   "summary": "Migu Music debuted MGC Music at the 2026 China AI Conference in Chengdu, offering AI mastering, voice cloning, audio to MIDI conversion and lyric generation aimed at Chinese style composition, with watermark free downloads and subscriptions starting around $1.50 a month. Coverage of the launch noted that AI music builders operating outside the US and Europe currently face far less copyright scrutiny than the largest Western AI music generators now facing lawsuits.",
-   "take": "More tools and more competition is good for every songwriter who wants options. But watermark free downloads from a market with little legal scrutiny is exactly the gap that lets uncredited clones slip across borders. Wherever the tool is built, the training data still needs a license and a name attached to it.",
-   "source": "Digital Music News",
-   "url": "https://www.digitalmusicnews.com/2026/12/07/migu-music-mgc-music-launch/"
-  },
-  {
-   "date": "2026-12-04",
-   "tag": "Streaming",
-   "title": "YouTube cuts fully AI tracks out of subscription payouts and launches voice likeness detection for artists",
-   "summary": "YouTube said it is rolling out changes to exclude tracks that are fully AI from subscription payouts, so that more of what fans pay goes to human artists, and is starting to roll out a tool that scans for AI content simulating a participating artist's singing voice, with the artist choosing to request removal or leave it up. Songs where AI plays a significant part will be labeled, but YouTube has not defined \"fully AI\" or given exact dates, and TechCrunch notes the announcement says nothing about ad revenue.",
-   "take": "This is the line I have been asking for: a fully automated upload and a song a person wrote, directed and signed off on are different things. The voice tool is consent for voices done right, with the artist deciding. The open question is the definition of \"fully AI\", and I hope it respects songs like mine, where Grey Beard writes and produces every track and the AI voice is disclosed.",
-   "source": "YouTube Official Blog",
-   "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"
   }
  ]
 }
