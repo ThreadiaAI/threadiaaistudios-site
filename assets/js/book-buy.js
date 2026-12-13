@@ -5,13 +5,17 @@
    change. Script only, because the page CSP is script-src 'self' and inline scripts are blocked. */
 (function () {
   "use strict";
-  var REF = "book-peep-game", PLACEHOLDER = "PENDING_DOM_STRIPE_LINK";
+  var PLACEHOLDER = "PENDING_DOM_STRIPE_LINK";
   var mounts = Array.prototype.slice.call(document.querySelectorAll("[data-book-buy]"));
   if (!mounts.length) return;
+  /* Per book settings ride on the mount, defaults are PEEP GAME so its page needs no change:
+     data-book-ref (client_reference_id), data-book-link (key in store.links),
+     data-book-price (key in store.prices), data-book-label (button text, {price} is filled in). */
+  function opt(m, k, d) { return m.getAttribute(k) || d; }
 
   function isLive(link) { return typeof link === "string" && /^https:\/\//i.test(link) && link !== PLACEHOLDER; }
-  function price(store) {
-    var p = store && store.prices && store.prices.book;
+  function price(store, key) {
+    var p = store && store.prices && store.prices[key || "book"];
     if (p == null) return "$5";
     return (p % 1 === 0) ? ("$" + p) : ("$" + p.toFixed(2));
   }
@@ -21,10 +25,11 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = cls;
-    btn.textContent = "Buy the full book · " + priceLabel + " · PDF + audiobook";
+    btn.textContent = opt(mount, "data-book-label", "Buy the full book · {price} · PDF + audiobook").replace("{price}", priceLabel);
+    var ref = opt(mount, "data-book-ref", "book-peep-game");
     btn.addEventListener("click", function () {
       var u = new URL(link);
-      u.searchParams.set("client_reference_id", REF.replace(/[^A-Za-z0-9_-]/g, "_"));
+      u.searchParams.set("client_reference_id", ref.replace(/[^A-Za-z0-9_-]/g, "_"));
       window.open(u.toString(), "_blank", "noopener");
     });
     mount.innerHTML = "";
@@ -37,7 +42,7 @@
     note.className = cls + " is-pending";
     note.setAttribute("role", "note");
     note.setAttribute("aria-disabled", "true");
-    note.textContent = "Buy the full book · " + priceLabel + " · available shortly";
+    note.textContent = opt(mount, "data-book-label", "Buy the full book · {price}").replace("{price}", priceLabel).split(" · ").slice(0, 2).join(" · ") + " · available shortly";
     mount.innerHTML = "";
     mount.appendChild(note);
   }
@@ -45,9 +50,9 @@
   fetch("/data/store.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (store) {
-      var link = store && store.links && store.links.book;
-      var priceLabel = price(store);
       mounts.forEach(function (mount) {
+        var link = store && store.links && store.links[opt(mount, "data-book-link", "book")];
+        var priceLabel = price(store, opt(mount, "data-book-price", "book"));
         if (isLive(link)) renderLive(mount, link, priceLabel); else renderPending(mount, priceLabel);
       });
     })
