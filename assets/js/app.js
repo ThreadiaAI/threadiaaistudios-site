@@ -408,15 +408,20 @@
 
   /* ---------------- Pulling Threads column ---------------- */
   function renderColumn(cols) {
-    const items = (cols && cols.items) || [];
+    const all = (cols && cols.items) || [];
+    renderColGrid("#colGrid", all.filter(a => (a.column || "threads") !== "loom"), "column");
+    renderColGrid("#loomGrid", all.filter(a => a.column === "loom"), "loom");
+  }
+  function renderColGrid(sel, items, key) {
+    const box = $(sel); if (!box) return;
     const d = s => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-    $("#colGrid").innerHTML = items.length ? items.map((a, i) => `<div class="col-wrap ${i === 0 ? "lead" : ""}"><button class="mini share-mini col-share" data-share-col="${i}" aria-label="Share ${esc(a.title)}">${ICON_SHARE} Share</button><a class="col-card ${i === 0 ? "lead" : ""}" href="${esc(a.url)}">
+    box.innerHTML = items.length ? items.map((a, i) => `<div class="col-wrap ${i === 0 ? "lead" : ""}"><button class="mini share-mini col-share" data-share-i="${i}" aria-label="Share ${esc(a.title)}">${ICON_SHARE} Share</button><a class="col-card ${i === 0 ? "lead" : ""}" href="${esc(a.url)}">
       <div class="col-top"><b>Issue ${String(a.issue).padStart(2, "0")}</b><span>${d(a.date)} · ${a.mins} min read</span></div>
       <h3>${esc(a.title)}</h3><p>${esc(a.dek)}</p>
       <div class="col-by"><img src="assets/img/at.jpg" alt="" width="32" height="32"><span>By A.T.</span><span class="col-go">Read the column →</span></div></a></div>`).join("")
       : `<p class="empty">The first column drops soon.</p>`;
-    $$("#colGrid [data-share-col]").forEach(b => b.onclick = () => share("column", items[+b.dataset.shareCol]));
-    animateIn("#colGrid .col-card");
+    $$(sel + " [data-share-i]").forEach(b => b.onclick = () => share("column", items[+b.dataset.shareI]));
+    animateIn(sel + " .col-card");
   }
 
   /* ---------------- motion ---------------- */

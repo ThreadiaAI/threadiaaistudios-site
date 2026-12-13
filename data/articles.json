@@ -1,7 +1,26 @@
 {
- "column": "Pulling Threads",
+ "columns": {
+  "threads": "Pulling Threads",
+  "loom": "The Loom"
+ },
  "items": [
   {
+   "column": "loom",
+   "slug": "ai-found-cracks-in-the-locks-on-your-bank-account",
+   "url": "articles/ai-found-cracks-in-the-locks-on-your-bank-account.html",
+   "title": "AI Just Found Cracks in the Locks That Guard Your Bank Account. Here's Why I'm Not Panicking Yet.",
+   "dek": "Two of the biggest AI labs admitted their unreleased models found weaknesses in the math that keeps the internet private. Nobody is robbing you tonight. But the clock on every lock you use just got shorter, and the people holding the details are asking us to trust them.",
+   "date": "2026-12-13",
+   "issue": 1,
+   "mins": 7,
+   "tags": [
+    "Security",
+    "Encryption",
+    "AI Safety"
+   ]
+  },
+  {
+   "column": "threads",
    "slug": "youtube-ai-payouts-fans-money",
    "url": "articles/youtube-ai-payouts-fans-money.html",
    "title": "YouTube Will Take What Fans Pay for AI Songs and Hand It to Someone Else. There's a Fairer Fix.",
@@ -16,6 +35,7 @@
    ]
   },
   {
+   "column": "threads",
    "slug": "korea-no-1-ai-song-songwriters-cant-get-paid",
    "url": "articles/korea-no-1-ai-song-songwriters-cant-get-paid.html",
    "title": "Korea Crowned an AI Assisted Song No. 1. Its Human Songwriters Still Can't Get Paid.",
@@ -30,6 +50,7 @@
    ]
   },
   {
+   "column": "threads",
    "slug": "tidal-banned-music-like-mine",
    "url": "articles/tidal-banned-music-like-mine.html",
    "title": "Tidal Just Banned Music Like Mine. They Picked the Wrong Enemy.",
