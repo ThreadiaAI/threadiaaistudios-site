@@ -5,6 +5,21 @@
  },
  "items": [
   {
+   "column": "threads",
+   "slug": "charts-judge-the-singer-not-the-song",
+   "url": "articles/charts-judge-the-singer-not-the-song.html",
+   "title": "From Today, New Zealand's Charts Won't Count a Song Sung in a Voice Like Mine. They're Grading the Singer, Not the Song.",
+   "dek": "New Zealand's new chart rule bars any track with an AI lead vocal, however much of it people wrote. The licensing test behind it is right. Judging a song by who sang it is not, and the stunt that just reached No. 20 in the UK shows why.",
+   "date": "2026-12-14",
+   "issue": 4,
+   "mins": 10,
+   "tags": [
+    "Charts",
+    "Policy",
+    "Songwriting"
+   ]
+  },
+  {
    "column": "loom",
    "slug": "ai-found-cracks-in-the-locks-on-your-bank-account",
    "url": "articles/ai-found-cracks-in-the-locks-on-your-bank-account.html",
