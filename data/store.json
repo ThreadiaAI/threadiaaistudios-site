@@ -6,7 +6,8 @@
   "single": 1.29,
   "beat_lease": 29.99,
   "book": 5,
-  "book_the_anunnaki": 14.99
+  "book_the_anunnaki": 14.99,
+  "book_agent_threads_1": 14.99
  },
  "beat_tiers": [
   {
@@ -42,7 +43,8 @@
   "beat-wav": "https://buy.stripe.com/fZu4gBalbaoNfzJ6XC93y04",
   "beat-stems": "https://buy.stripe.com/14A14p9h7eF32MX2Hm93y05",
   "book": "https://buy.stripe.com/eVq5kF1OFeF373dgyc93y06",
-  "book-the-anunnaki": "PENDING_DOM_STRIPE_LINK"
+  "book-the-anunnaki": "PENDING_DOM_STRIPE_LINK",
+  "book-agent-threads-1": "PENDING_DOM_STRIPE_LINK"
  },
  "delivery": "Pay securely with Stripe and download instantly. No account needed."
 }
