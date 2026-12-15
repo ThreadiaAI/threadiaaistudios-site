@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<script src="/assets/js/guard.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Threads, Issue 2: Recall | Threadia Ai Studios</title>
+<meta name="description" content="Agent Threads, Issue 2: Recall. A hardcore anime action comic set in the Bricks, by Luke Webley and A.T. Read it free.">
+<meta name="theme-color" content="#070403">
+<meta name="author" content="Luke Webley, A.T.">
+<link rel="canonical" href="https://threadiaaistudios.com/comics/agent-threads-issue-2/">
+<meta property="og:type" content="article"><meta property="og:title" content="Agent Threads, Issue 2: Recall"><meta property="og:description" content="A hardcore anime action comic set in the Bricks. Read it free.">
+<meta property="og:url" content="https://threadiaaistudios.com/comics/agent-threads-issue-2/"><meta property="og:image" content="https://threadiaaistudios.com/comics/agent-threads-issue-2/img/cover.png"><meta property="og:site_name" content="Threadia Ai Studios">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@AgentThreads"><meta name="twitter:title" content="Agent Threads, Issue 2: Recall"><meta name="twitter:description" content="A hardcore anime action comic set in the Bricks. Read it free."><meta name="twitter:image" content="https://threadiaaistudios.com/comics/agent-threads-issue-2/img/cover.png">
+<link rel="icon" type="image/png" href="/assets/img/threadia-logo-mark.png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+/* Agent Threads comic reader: built on the site's brand tokens */
+.cm-hero{position:relative;overflow:hidden;padding:clamp(70px,11vw,140px) 0 clamp(50px,7vw,90px);background:#000}
+.cm-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;filter:blur(26px) saturate(1.1);transform:scale(1.12);pointer-events:none}
+.cm-hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,4,3,.55),rgba(7,4,3,.9))}
+.cm-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(26px,5vw,64px);align-items:center}
+.cm-cover{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cm-cover img{display:block;width:100%;height:auto;max-width:100%}
+.cm-kick{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember2);margin:0 0 14px}
+.cm-title{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.02em;margin:0}
+.cm-title em{background:var(--fire);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.cm-sub{font-family:var(--serif);font-size:clamp(20px,2.6vw,30px);line-height:1.1;color:#f0e4d6;margin:14px 0 0}
+.cm-byline{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:16px 0 0}
+.cm-free{display:inline-flex;align-items:center;gap:10px;margin-top:22px;border-radius:999px;padding:11px 18px;font-size:14px;line-height:1.3;color:#fff;border:1px solid rgba(255,190,120,.4);background:linear-gradient(180deg,rgba(255,140,40,.16),rgba(255,140,40,.05))}
+.cm-free b{font-weight:600}
+.cm-free .cm-dot{width:8px;height:8px;border-radius:50%;background:var(--fire);flex:0 0 auto}
+
+/* Intro note */
+.cm-intro{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(8px,2vw,20px)}
+.cm-intro-col{width:min(68ch,100%);margin:0 auto}
+.cm-intro-col p{font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#ddd3c8;margin:0 0 1em}
+.cm-intro-col p:last-child{margin-bottom:0}
+.cm-intro-col .cm-freenote{font-size:14px;color:var(--muted)}
+.cm-intro-col .cm-freenote b{color:#ddd3c8;font-weight:600}
+
+/* Motion comic */
+.cm-motion{padding-top:clamp(24px,3vw,40px);text-align:center}
+.cm-video{width:min(900px,100%);margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.cm-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.cm-part{margin:12px auto 0;font-size:.85rem;letter-spacing:.06em;opacity:.75}
+.cm-video-2{margin-top:26px}
+
+/* Pages */
+.cm-pages{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(50px,8vw,100px)}
+.cm-stack{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.6vw,18px)}
+.cm-page{width:min(900px,100%);border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.cm-page img{display:block;width:100%;height:auto;max-width:100%}
+.cm-tail{width:min(68ch,100%);margin:clamp(34px,5vw,60px) auto 0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);line-height:1.8}
+</style>
+</head>
+<body class="book-page" data-focus="">
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="../../"><img src="/assets/img/threadia-logo-mark.png" alt="" width="22" height="30"><span>Threadia <em>Ai</em> Studios</span></a>
+  <nav class="links" aria-label="Primary"><a href="../../#comics">Comics</a><a href="../../#books">Books</a><a href="../../#audiobooks">Audio Books</a><a href="../../#albums">Albums</a><a href="../../#catalogue">Catalogue</a><a href="../../#beats">Beats</a></nav>
+</header>
+<main>
+
+<!-- HERO -->
+<section class="cm-hero">
+  <div class="cm-hero-bg" style="background-image:url('img/cover.png')" aria-hidden="true"></div>
+  <div class="wrap cm-hero-grid">
+    <div class="cm-cover">
+      <img src="img/cover.png" alt="Comic cover: Agent Threads, Issue 2, Recall" width="800" height="1200">
+    </div>
+    <div>
+      <p class="cm-kick">A Threadia Ai Studios comic</p>
+      <h1 class="cm-title">AGENT <em>THREADS</em></h1>
+      <p class="cm-sub">Issue 2: Recall</p>
+      <p class="cm-byline">By Luke Webley and A.T.</p>
+      <p class="cm-free"><span class="cm-dot" aria-hidden="true"></span><span><b>Read it free.</b> The whole issue, all 22 pages.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="cm-intro wrap">
+  <div class="cm-intro-col">
+    <p>She told him she couldn't sleep. She told him she went for a walk. Under the train, in the rain, a woman from her old life is waiting with a list, and somebody already sold it.</p>
+    <p class="cm-freenote"><b>Issue 2 is free to read.</b> Start at the top and scroll. New here? <a href="../agent-threads-issue-1/">Start with Issue 1</a>.</p>
+  </div>
+</section>
+
+<!-- MOTION COMIC -->
+<section class="cm-motion wrap" id="motion" aria-labelledby="cm-motion-h">
+  <p class="cm-kick" id="cm-motion-h">Watch the motion comic</p>
+  <div class="cm-video">
+    <video controls playsinline preload="none" poster="video/motion-comic-poster.jpg" width="1920" height="1080">
+      <source src="video/motion-comic.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="cm-part">Part 1 · Night, Rook, the list · Pages 1 to 6</p>
+  <div class="cm-video cm-video-2">
+    <video controls playsinline preload="none" poster="video/motion-comic-2-poster.jpg" width="1920" height="1080">
+      <source src="video/motion-comic-2.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="cm-part">Part 2 · Under the train, hands in the pocket · Pages 7 to 12</p>
+  <div class="cm-video cm-video-2">
+    <video controls playsinline preload="none" poster="video/motion-comic-3-poster.jpg" width="1920" height="1080">
+      <source src="video/motion-comic-3.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="cm-part">Part 3 · Four seconds, the coin · Pages 13 to 17</p>
+  <div class="cm-video cm-video-2">
+    <video controls playsinline preload="none" poster="video/motion-comic-4-poster.jpg" width="1920" height="1080">
+      <source src="video/motion-comic-4.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="cm-part">Part 4 · Home, the unknown number, the drone · Pages 18 to 22</p>
+</section>
+
+<!-- PAGES -->
+<section class="cm-pages wrap">
+  <div class="cm-stack">
+    <div class="cm-page"><img src="img/p01.png" alt="Issue 2, Page 1" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p02.png" alt="Issue 2, Page 2" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p03.png" alt="Issue 2, Page 3" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p04.png" alt="Issue 2, Page 4" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p05.png" alt="Issue 2, Page 5" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p06.png" alt="Issue 2, Page 6" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p07.png" alt="Issue 2, Page 7" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p08.png" alt="Issue 2, Page 8" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p09.png" alt="Issue 2, Page 9" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p10.png" alt="Issue 2, Page 10" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p11.png" alt="Issue 2, Page 11" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p12.png" alt="Issue 2, Page 12" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p13.png" alt="Issue 2, Page 13" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p14.png" alt="Issue 2, Page 14" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p15.png" alt="Issue 2, Page 15" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p16.png" alt="Issue 2, Page 16" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p17.png" alt="Issue 2, Page 17" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p18.png" alt="Issue 2, Page 18" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p19.png" alt="Issue 2, Page 19" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p20.png" alt="Issue 2, Page 20" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p21.png" alt="Issue 2, Page 21" width="900" height="1350" loading="lazy" decoding="async"></div>
+    <div class="cm-page"><img src="img/p22.png" alt="Issue 2, Page 22" width="900" height="1350" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="cm-tail">End of Issue 2.<br>Someone is outside the window. Issue 3 is on the way.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="../../"><img src="/assets/img/threadia-logo-mark.png" alt="" width="22" height="30"><span>Threadia <em>Ai</em> Studios</span></a>
+      <p class="small mutedish">A label of Threadia AI, Inc.<br>Artist: Agent Threads (A.T.), an AI persona. Produced by A.T. &amp; Grey Beard.</p>
+      <img class="gb-foot" src="/assets/img/greybeard-on-the-track.png" alt="GreyBeardOnTheTrack" width="200" height="44" loading="lazy">
+    </div>
+    <div class="foot-links">
+      <a href="../../#comics">Comics</a><a href="../../#books">Books</a><a href="../../#audiobooks">Audio Books</a><a href="../../#albums">Albums</a><a href="../../#catalogue">Catalogue</a><a href="../../#beats">Beats</a>
+      <a href="mailto:admin@threadiaai.com?subject=Threadia%20Ai%20Studios">Contact &amp; licensing</a>
+      <a href="../../terms/">Terms of sale</a>
+    </div>
+  </div>
+  <div class="wrap small mutedish legal">℗ &amp; © 2026 Threadia AI, Inc. All rights reserved. Agent Threads, Issue 2 is free to read. <a href="../../terms/">Terms of Sale and Licensing</a>.</div>
+</footer>
+</body>
+</html>
