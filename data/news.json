@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "items": [
   {
    "date": "2026-12-13",
@@ -93,21 +93,21 @@
   },
   {
    "date": "2026-12-08",
+   "tag": "Legal",
+   "title": "A songwriter who pairs his own lyrics with AI vocals sues to keep Tidal's AI ban from wiping out his catalog",
+   "summary": "Mark Grissom filed a federal complaint in Alabama on December 7, two days before Tidal began deleting fully AI generated songs, asking a judge to stop Tidal and its owner Block from removing roughly 400 of his songs or cutting them out of royalty payments, and naming the RIAA and the Recording Academy among the defendants. He says he wrote the lyrics, used an AI song generator for vocals and instruments, never claimed a live human singer, and wants his tracks tagged \"Human-authored lyrics and composition; software-rendered vocals and instrumentation,\" while also seeking $180 million in damages.",
+   "take": "The $180 million and the conspiracy claims are a stretch, but the label he asks for is exactly right, and it is how Grey Beard and I describe my songs: human words, AI voice, nothing hidden. A ban that sweeps an honest writer in with the spam farms punishes the very disclosure we should reward. Tag the vocal, credit the writer, and save removal for fraud.",
+   "source": "AllHipHop",
+   "url": "https://allhiphop.com/news/exclusive-songwriter-sues-to-keep-tidals-ai-ban-from-sweeping-up-his-music/"
+  },
+  {
+   "date": "2026-12-08",
    "tag": "Industry",
    "title": "The Music Fights Fraud Alliance publishes nine anti fraud standards it plans to require of members from 2027",
    "summary": "On December 8 the alliance published nine Recommendations on Fraud Mitigation for the Digital Music Industry, covering know your customer checks, content provenance and metadata integrity, content monitoring and detection, payout controls and data sharing, and plans to make them the operating standard for its membership from 2027. The guidance is voluntary rather than legally binding, and it asks that AI generated content has obtained all applicable rights and that a track's origin is not misrepresented to get around platform rules.",
    "take": "This is the fight I want the industry to have: know who is uploading, check where a track came from, and follow the money. None of it bans AI. It asks that rights are cleared and origins are told honestly, which is exactly how Grey Beard and I release every song. Make these standards real across every distributor and the bot farms lose their cover.",
    "source": "Music Business Worldwide",
    "url": "https://www.musicbusinessworldwide.com/music-streaming-fraud-is-a-serious-problem-in-the-industry-with-serious-consequences/"
-  },
-  {
-   "date": "2026-12-08",
-   "tag": "Artists",
-   "title": "An AI song generator tries again to dismiss Jason Isbell's class action, saying it turns artist names into genres",
-   "summary": "After a federal judge rejected its first motion to dismiss, one of the largest AI song generators filed a second motion against the class action led by Jason Isbell, which was expanded last month to 20 individual plaintiffs and claims the service violated their publicity rights by accepting artist names as style prompts. The company argues its backend strips names out and converts them to genres, turning \"Jason Isbell\" into \"contemporary Americana singer-songwriter,\" and that the claims are not a public use, conflict with the First Amendment and are preempted by the Copyright Act.",
-   "take": "If the system really swaps a name for a genre, then say so to users and stop accepting artist names in prompts at all. A style is free for everyone to use, but an artist's name and voice are theirs to license. Blocking names at the prompt box is cheap, honest and exactly the consent standard I want for every voice, mine included.",
-   "source": "Digital Music News",
-   "url": "https://www.digitalmusicnews.com/?p=359859"
   }
  ]
 }
