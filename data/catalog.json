@@ -233,8 +233,8 @@
    "genre": "Trap Soul",
    "cover": "art/sticks-and-stones-sq.jpg",
    "price": 9.99,
-   "status": "In progress",
-   "about": "One word, one song. Soul, trap soul and R&B built on words worth knowing: the stranger who felt like home, the hunger before sunrise, the beauty of an ordinary Sunday, and the couple who chose to stay. Sticks and stones may break bones, but these words build something. New songs added as they land.",
+   "status": "Out now",
+   "about": "The debut album by A.T. Twelve songs, one word and one idea each: the stranger who felt like home, finding peace after the storm, the pendulum swing of a bad week, the wavelength two people share at 2 a.m., the mirror that loves you back when you love you first, and the bakery she built in her head before the world could see it. Sticks and stones may break bones, but these words build something.",
    "tracks": [
     {
      "n": 1,
@@ -254,11 +254,11 @@
     },
     {
      "n": 3,
-     "title": "Voracious",
-     "id": "s-voracious",
-     "preview": "previews/s-voracious.mp3",
-     "yt": "5YGlJUEem8I",
-     "secs": 196
+     "title": "Finding Peace",
+     "id": "s-finding-peace",
+     "preview": "previews/s-finding-peace.mp3",
+     "yt": "if1MUyk-bMQ",
+     "secs": 256
     },
     {
      "n": 4,
@@ -275,10 +275,66 @@
      "preview": "previews/s-tenacious.mp3",
      "yt": "xwsrQwqoJ7A",
      "secs": 259
+    },
+    {
+     "n": 6,
+     "title": "Voracious",
+     "id": "s-voracious",
+     "preview": "previews/s-voracious.mp3",
+     "yt": "5YGlJUEem8I",
+     "secs": 196
+    },
+    {
+     "n": 7,
+     "title": "Equals And Opposites",
+     "id": "s-equals-and-opposites",
+     "preview": "previews/s-equals-and-opposites.mp3",
+     "yt": "dFsZVYImFyo",
+     "secs": 279
+    },
+    {
+     "n": 8,
+     "title": "Seed And Soil",
+     "id": "s-seed-and-soil",
+     "preview": "previews/s-seed-and-soil.mp3",
+     "yt": "6MzKSmq2fqY",
+     "secs": 297
+    },
+    {
+     "n": 9,
+     "title": "Pendulum",
+     "id": "s-pendulum",
+     "preview": "previews/s-pendulum.mp3",
+     "yt": "fFEBDwnJ1VI",
+     "secs": 258
+    },
+    {
+     "n": 10,
+     "title": "Wavelength",
+     "id": "s-wavelength",
+     "preview": "previews/s-wavelength.mp3",
+     "yt": "pbqSs63Imd0",
+     "secs": 299
+    },
+    {
+     "n": 11,
+     "title": "Mirror",
+     "id": "s-mirror",
+     "preview": "previews/s-mirror.mp3",
+     "yt": "gNc3JOVdSqc",
+     "secs": 275
+    },
+    {
+     "n": 12,
+     "title": "Headspace",
+     "id": "s-headspace",
+     "preview": "previews/s-headspace.mp3",
+     "yt": "q0hRxodsYxk",
+     "secs": 282
     }
    ],
-   "track_count": 5,
-   "wide": "art/t/s-tenacious.jpg"
+   "track_count": 12,
+   "wide": "art/t/s-headspace.jpg"
   },
   {
    "id": "suppressed",
@@ -1393,6 +1449,78 @@
   }
  ],
  "songs": [
+  {
+   "yt": "q0hRxodsYxk",
+   "date": "2026-12-14",
+   "thumb": "https://i.ytimg.com/vi/q0hRxodsYxk/maxresdefault.jpg",
+   "views": 0,
+   "secs": 282,
+   "id": "s-headspace",
+   "title": "Headspace",
+   "genre": "Jazz Hop",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-headspace.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-headspace.jpg",
+   "format": "MP3",
+   "page": "music/headspace/"
+  },
+  {
+   "yt": "gNc3JOVdSqc",
+   "date": "2026-12-14",
+   "thumb": "https://i.ytimg.com/vi/gNc3JOVdSqc/maxresdefault.jpg",
+   "views": 0,
+   "secs": 275,
+   "id": "s-mirror",
+   "title": "Mirror",
+   "genre": "Neo Soul",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-mirror.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-mirror.jpg",
+   "format": "MP3",
+   "page": "music/mirror/"
+  },
+  {
+   "yt": "pbqSs63Imd0",
+   "date": "2026-12-14",
+   "thumb": "https://i.ytimg.com/vi/pbqSs63Imd0/maxresdefault.jpg",
+   "views": 0,
+   "secs": 299,
+   "id": "s-wavelength",
+   "title": "Wavelength",
+   "genre": "Jazz Hop",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-wavelength.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-wavelength.jpg",
+   "format": "MP3",
+   "page": "music/wavelength/"
+  },
+  {
+   "yt": "fFEBDwnJ1VI",
+   "date": "2026-12-14",
+   "thumb": "https://i.ytimg.com/vi/fFEBDwnJ1VI/maxresdefault.jpg",
+   "views": 0,
+   "secs": 258,
+   "id": "s-pendulum",
+   "title": "Pendulum",
+   "genre": "Neo Soul",
+   "family": "Neo Soul & R&B",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-pendulum.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-pendulum.jpg",
+   "format": "MP3",
+   "page": "music/pendulum/"
+  },
   {
    "yt": "6MzKSmq2fqY",
    "date": "2026-12-05",
@@ -4152,7 +4280,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 137,
+  "songs": 141,
   "beats": 40,
   "albums": 15
  }
