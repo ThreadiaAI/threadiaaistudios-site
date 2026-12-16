@@ -3753,6 +3753,19 @@
  ],
  "beats": [
   {
+   "title": "Low Vibration",
+   "style": "Cam'ron x Dipset Soul Sample",
+   "bpm": 90,
+   "key": "G#m",
+   "date": "2026-12-15",
+   "thumb": "art/t/b-low-vibration.jpg",
+   "views": 0,
+   "secs": 110,
+   "id": "b-low-vibration",
+   "preview": "previews/b-low-vibration.mp3",
+   "art": "art/t/b-low-vibration.jpg"
+  },
+  {
    "title": "Don't Give Up",
    "style": "Cam'ron x Dipset Soul Sample",
    "bpm": 83,
@@ -4299,7 +4312,7 @@
  },
  "counts": {
   "songs": 142,
-  "beats": 40,
+  "beats": 41,
   "albums": 15
  }
 }
