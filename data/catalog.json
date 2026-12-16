@@ -1450,6 +1450,24 @@
  ],
  "songs": [
   {
+   "yt": "Gj1KqFsGFf0",
+   "date": "2026-12-15",
+   "thumb": "https://i.ytimg.com/vi/Gj1KqFsGFf0/maxresdefault.jpg",
+   "views": 0,
+   "secs": 256,
+   "id": "s-problem-for-every-solution",
+   "title": "Problem For Every Solution",
+   "genre": "Amapiano",
+   "family": "Afro",
+   "feat": "",
+   "remix": false,
+   "preview": "previews/s-problem-for-every-solution.mp3",
+   "artist": "A.T.",
+   "art": "art/t/s-problem-for-every-solution.jpg",
+   "format": "MP3",
+   "page": "music/problem-for-every-solution/"
+  },
+  {
    "yt": "q0hRxodsYxk",
    "date": "2026-12-14",
    "thumb": "https://i.ytimg.com/vi/q0hRxodsYxk/maxresdefault.jpg",
@@ -4280,7 +4298,7 @@
   "stations": "PLbc2XHuJHhkg"
  },
  "counts": {
-  "songs": 141,
+  "songs": 142,
   "beats": 40,
   "albums": 15
  }
