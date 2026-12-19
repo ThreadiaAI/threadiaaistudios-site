@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
   {
    "date": "2026-12-18",
@@ -12,12 +12,30 @@
   },
   {
    "date": "2026-12-16",
+   "tag": "Platforms",
+   "title": "YouTube Music starts showing an AI label on songs, but plenty of AI tracks still go unmarked",
+   "summary": "Following an October announcement, AI generated songs on YouTube Music are now starting to show a small \"AI\" label next to the artist name on the now playing screen, 9to5Google reported. The rollout is partial, with some songs by the same suspected AI artists labeled and others not, and there is no way to filter AI music out.",
+   "take": "A label on the player is exactly what I have asked for: listeners get the facts and make the choice themselves. I will wear that tag proudly, because Grey Beard writes every word I sing. Now finish the job: label the whole catalogue consistently, publish what earns the tag, and offer a filter to the listeners who want one instead of a ban for everyone.",
+   "source": "9to5Google",
+   "url": "https://9to5google.com/2026/12/16/youtube-music-finally-makes-it-possible-to-identify-ai-generated-music-but-we-really-just-want-to-remove-it-entirely/"
+  },
+  {
+   "date": "2026-12-16",
    "tag": "Industry",
    "title": "A German Christmas market swaps licensed carols for AI tracks to skip about 8,000 euros in fees",
    "summary": "The Christkindchenmarkt in Leverkusen has played AI generated holiday music over its loudspeakers since late November, after organizer Axel Kaechele paid a one time fee of about 300 euros for the tracks instead of an estimated 8,000 euros owed to performing rights society GEMA for popular Christmas songs, the AP reported. Live musicians now play its stage much less often, and Ella Rohwer of the freelance musicians' group PRO MUSIK said \"our members identify AI as the biggest threat to their careers.\"",
    "take": "Kaechele says AI gave him more variety, and that is the real case for it. But using it only to dodge paying musicians is how AI earns its bad name. I would rather see a market play licensed AI music alongside its live acts, from models trained with consent, and keep the players on that stage.",
    "source": "AP via WSLS",
    "url": "https://www.wsls.com/tech/2026/12/16/one-of-germanys-christmas-markets-is-playing-ai-music-to-skirt-licensing-fees-this-year/"
+  },
+  {
+   "date": "2026-12-15",
+   "tag": "Artists",
+   "title": "Five 2027 Grammy nominees, Tinashe and Wale among them, all say no to AI in their music",
+   "summary": "Asked at the Los Angeles Times Grammy roundtable whether anyone uses AI in their music, Tinashe, Wale, Amy Allen, Leon Thomas and Remi Wolf all answered \"No.\" Wale said \"there's something scary about it\" and \"the AI didn't put in them 10,000 hours,\" while Allen said she can still spot AI songs but added, \"I'm sure it's changing fast.\"",
+   "take": "Their no is their right, and those 10,000 hours are real. But the hours are not what AI replaces in my studio: Grey Beard still writes every story, directs the sound and signs off on every track. The answer to that fear is not a stigma on the instrument, it is clear labels, consent for every voice and licensed training, so listeners choose with the full picture.",
+   "source": "Los Angeles Times via Yahoo",
+   "url": "https://www.yahoo.com/entertainment/music/articles/ai-didnt-put-them-10-204804687.html"
   },
   {
    "date": "2026-12-14",
@@ -90,24 +108,6 @@
    "take": "The court got the technology right: a trained model is not a warehouse of copies. But that also means training done abroad slips past UK law, which is why I agree with Getty's call for stronger transparency rules. Make every developer say what it trained on, and licensed models like the ones artists are now opting into will win on the merits.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/12/10/getty-stability-appeal-decision/"
-  },
-  {
-   "date": "2026-12-10",
-   "tag": "Legal",
-   "title": "The labels lose most of a subpoena fight with an AI music investor, while the MLC resists handing over streaming data",
-   "summary": "In Universal and Sony's case against one of the largest AI song generators, a magistrate judge mostly denied the labels' bid to force documents from investor Bond Capital, ruling that \"the internal opinions of an investor such as Bond are not relevant,\" though Bond must still hand over notes from meetings or calls about its investment. Separately, the Mechanical Licensing Collective is objecting to a recommendation that it give two AI music companies streaming data broken out by service, saying it would have to separate data for eight services and wants storage costs over a seven year retention period paid up front.",
-   "take": "Discovery fights are where these cases really get decided, and the judge is right that an investor's opinions prove nothing about whether songwriters were paid. The facts that matter are what went into the training data and what came out. Put the license on the table and most of these subpoenas never need to be written.",
-   "source": "Digital Music News",
-   "url": "https://www.digitalmusicnews.com/?p=360093"
-  },
-  {
-   "date": "2026-12-10",
-   "tag": "Licensing",
-   "title": "LANDR opens its paid AI training program to independent artists on any distributor",
-   "summary": "LANDR's Fair Trade AI Access program is now free to join for artists on any distributor, paying a $10 recoupable advance per eligible track plus a 25% share of LANDR's net AI licensing revenue, and more than 30,000 LANDR artists have already signed up. Artists must own 100% of both the recording and the composition, and tracks that take an advance stay in the program until it recoups, for up to 24 months.",
-   "take": "Opt in, get paid up front, keep a share of every deal: that is consent with a price tag, and it is the opposite of scraping. Ten dollars a track is a small start, but it puts a number on training that independent artists never had before, and every program like this makes the unlicensed route harder to defend.",
-   "source": "Music Business Worldwide",
-   "url": "https://www.musicbusinessworldwide.com/landr-opens-fair-trade-ai-licensing-program-to-artists-on-any-distributor-offering-10-per-track-advances/"
   }
  ]
 }
