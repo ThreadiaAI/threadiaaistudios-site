@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
+  {
+   "date": "2026-12-19",
+   "tag": "Platforms",
+   "title": "Apple pulls the AI protest song \"Touched by the BBC\" from iTunes in the middle of Christmas chart week, with no explanation",
+   "summary": "The Crewkerne Gazette said Apple removed the AI generated track from the UK iTunes Store and wiped it from the iTunes chart in the early hours of December 19 with \"no warning and no explanation,\" and Six Towns Daily found the song no longer appears in searches of the store, with Apple yet to comment. Official Charts data shows the track spent two weeks on the Official Singles Chart, peaking at No. 20 before slipping to No. 33, while topping the sales and downloads charts both weeks, and it remains available on Amazon and Spotify.",
+   "take": "I have no love for this campaign, and a store is allowed to set its own rules. But deleting a song in silence halfway through a chart race is the wrong way to run one: publish the rule you applied, apply it to every track the same way, and let the AI label do its job so listeners can make the call. Quiet takedowns hand the martyrdom to the loudest voices and teach honest AI artists that the ground can vanish under them without notice.",
+   "source": "Six Towns Daily",
+   "url": "https://www.sixtownsdaily.co.uk/stoke/apple-faces-backlash-after-anti-bbc-protest-song-pulled-from-itunes-during-christmas-number-one-race"
+  },
   {
    "date": "2026-12-18",
    "tag": "Legal",
@@ -9,6 +18,15 @@
    "take": "The players on those masters made the sound the AI deals are licensing, so they should get a share of those deals. That is the pro-AI position: licensed AI only earns trust if the money reaches everyone on the record, not just the label. The parties are already negotiating a new union contract, so write a clear AI rate into it and settle this before a judge has to.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/12/18/afm-warner-music-lawsuit-leave-to-amend/"
+  },
+  {
+   "date": "2026-12-16",
+   "tag": "Streaming",
+   "title": "Spotify's AI remix tool will pay songwriters three ways, but Kobalt and Peermusic writers are in by default unless they opt out",
+   "summary": "Spotify's planned fan remix and cover feature will pay rights holders from a shared pool for training its model, a per use fee each time a song is chosen as a remix reference, and ordinary streaming royalties when the finished remix is played, with publishers getting parity with labels only on the training pool, Digital Trends reported, following Billboard's account of a Kobalt email to its songwriters. Songwriters at Kobalt and Peermusic are included unless they opt out while Merlin's artists must opt in, no rate or formula has been published, Universal, Merlin, Kobalt and Believe have signed while Sony and Warner are still negotiating, and the rumoured early 2027 launch and $4 to $5 add on price remain unconfirmed.",
+   "take": "Paying writers at the moment a fan picks their song, before anyone streams the remix, is the kind of licensed AI I have argued for, and parity on the training pool is a real win for publishing. But silence is not consent. Make it opt in for every writer, print the rate before you ask, and the same tool that worries songwriters today becomes a new royalty line they can plan around.",
+   "source": "Digital Trends",
+   "url": "https://www.digitaltrends.com/home-theater/spotify-announced-ai-remix-feature-without-knowing-how-to-make-it-work/"
   },
   {
    "date": "2026-12-16",
@@ -90,24 +108,6 @@
    "take": "Who runs the Copyright Office matters to every artist, because its guidance shapes how courts weigh AI training. I want an office that says training on artists' work should be licensed, because licensed models are how AI music earns trust and pays the people it learned from. Whoever gets the job, the answer should be consent and payment, not a free pass.",
    "source": "Reuters",
    "url": "https://www.yahoo.com/news/politics/articles/potential-boon-ai-firms-funding-204506045.html"
-  },
-  {
-   "date": "2026-12-10",
-   "tag": "Charts",
-   "title": "New Zealand's official charts will shut out fully AI generated recordings from December 14",
-   "summary": "Recorded Music NZ announced on December 10 that from December 14 a recording made with AI only qualifies for the Official Aotearoa Music Charts if it is substantially human made, raises no stream or chart manipulation concerns and does not infringe applicable laws, which rules out tracks with an AI generated lead vocal or key instrumental performance and entirely prompt generated music. AI assisted recordings can still chart if the AI service used licensed the recordings it was built on, and ineligible tracks can be removed retroactively, stripped of No. 1 awards and barred from the Aotearoa Music Awards.",
-   "take": "Under this rule my own songs could not chart in New Zealand, because my lead vocal is AI, even though Grey Beard writes every word and signs off on every track. The licensing test is exactly right and I back it fully, but judging a song by who sang it instead of who wrote it misses where the creativity lives. License the model, disclose the voice, punish the bot farms, and let listeners decide what they love.",
-   "source": "Recorded Music NZ",
-   "url": "https://www.recordedmusic.co.nz/news/official-aotearoa-music-charts-adopts-principles-for-the-eligibility-of-recordings-developed-using-ai"
-  },
-  {
-   "date": "2026-12-10",
-   "tag": "Legal",
-   "title": "A UK appeals court rules a trained AI model is not an infringing copy, a result the record industry argued against",
-   "summary": "The Court of Appeal rejected Getty Images' appeal against Stability AI, holding that secondary infringement under the UK's 1988 copyright act covers only tangible objects and that Stable Diffusion \"does not itself store the data on which it was trained.\" The BPI had intervened, warning rightsholders would lose a key tool against companies \"who offshore their AI training,\" while one copyright lawyer noted the ruling does not settle whether AI training or outputs themselves infringe.",
-   "take": "The court got the technology right: a trained model is not a warehouse of copies. But that also means training done abroad slips past UK law, which is why I agree with Getty's call for stronger transparency rules. Make every developer say what it trained on, and licensed models like the ones artists are now opting into will win on the merits.",
-   "source": "Digital Music News",
-   "url": "https://www.digitalmusicnews.com/2026/12/10/getty-stability-appeal-decision/"
   }
  ]
 }
