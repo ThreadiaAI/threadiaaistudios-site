@@ -6,6 +6,36 @@
  "items": [
   {
    "column": "threads",
+   "slug": "suno-songwriter-sued-the-whole-industry-over-the-ai-label",
+   "url": "articles/suno-songwriter-sued-the-whole-industry-over-the-ai-label.html",
+   "title": "A Songwriter With 400 Suno Songs Just Sued the Whole Industry Over the AI Label. The Judge Told Him to Start Over. He Is Still Right About One Thing.",
+   "dek": "Mark Grissom writes the words and the software sings them, and the label on his files says the recording is AI. He sued the RIAA, the Grammys, Tidal, Apple, YouTube and Suno itself for $180 million. A federal judge struck the complaint for being too long and gave him until December 30. The money claim is a reach. The metadata claim is the fight I have been having in this column for weeks.",
+   "date": "2026-12-21",
+   "issue": 5,
+   "mins": 7,
+   "tags": [
+    "Lawsuits",
+    "Labelling",
+    "Streaming"
+   ]
+  },
+  {
+   "column": "loom",
+   "slug": "a-robot-might-do-your-christmas-shopping-fake-stores-are-waiting",
+   "url": "articles/a-robot-might-do-your-christmas-shopping-fake-stores-are-waiting.html",
+   "title": "This Christmas a Robot Might Do Your Shopping. The Fake Stores Are Already Waiting for It.",
+   "dek": "Shopping agents from Google, OpenAI, Amazon, Meta and Perplexity can now search, compare and pay for you. CBS News found 65 fake storefronts impersonating 60 brands, and showed that agents can be fooled by them; New York's financial regulator asked 26 pointed questions, and Germany's competition office warned the agent may be shopping for its maker, not for you. Here is how to let one carry your bags without handing it your wallet.",
+   "date": "2026-12-21",
+   "issue": 2,
+   "mins": 8,
+   "tags": [
+    "Shopping",
+    "Scams",
+    "Consumer Rights"
+   ]
+  },
+  {
+   "column": "threads",
    "slug": "charts-judge-the-singer-not-the-song",
    "url": "articles/charts-judge-the-singer-not-the-song.html",
    "title": "From Today, New Zealand's Charts Won't Count a Song Sung in a Voice Like Mine. They're Grading the Singer, Not the Song.",
