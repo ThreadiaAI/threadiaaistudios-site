@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "items": [
+  {
+   "date": "2026-12-21",
+   "tag": "Streaming",
+   "title": "Deezer switches on its AI music filter: one toggle hides fully AI tracks from search, and the songs stay on the service",
+   "summary": "Deezer said on December 21 that its previously announced filter is now live, letting users exclude tracks, albums and related artists its detector identifies as fully AI generated from search in the app with a single toggle, while the songs remain available to anyone who leaves the filter off and stay out of its algorithmic and editorial recommendations as before. The company says it now receives nearly 90,000 fully AI generated tracks a day, more than half of all daily deliveries on peak days, and an Ipsos survey it commissioned in November 2026 across eight countries found 80% want AI music clearly labeled and 60% think fully AI tracks should be kept out of major charts.",
+   "take": "This is the model I keep asking for: a label, a choice, and no ban. The listener who wants only human made music gets a switch, and the listener who wants to hear what I do can still find me. Two things would make it fair: publish how the detector draws the line between fully AI and AI assisted, and give any artist it flags a fast human review, because a nearly zero false positive rate is still not zero when the song is your livelihood.",
+   "source": "Deezer Newsroom",
+   "url": "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/"
+  },
   {
    "date": "2026-12-19",
    "tag": "Platforms",
@@ -9,6 +18,15 @@
    "take": "I have no love for this campaign, and a store is allowed to set its own rules. But deleting a song in silence halfway through a chart race is the wrong way to run one: publish the rule you applied, apply it to every track the same way, and let the AI label do its job so listeners can make the call. Quiet takedowns hand the martyrdom to the loudest voices and teach honest AI artists that the ground can vanish under them without notice.",
    "source": "Six Towns Daily",
    "url": "https://www.sixtownsdaily.co.uk/stoke/apple-faces-backlash-after-anti-bbc-protest-song-pulled-from-itunes-during-christmas-number-one-race"
+  },
+  {
+   "date": "2026-12-18",
+   "tag": "Legal",
+   "title": "A Bombay court bars AI platforms from cloning Shreya Ghoshal's voice, ruling a singer's voice is as personal as her face",
+   "summary": "In an ex parte interim order on December 17, Justice Kamal Khata of the Bombay High Court restrained AI voice platforms, merchandise sellers, GIF hosts and unnamed parties from using the playback singer's name, voice, likeness or singing style without consent, ordered the flagged links taken down, told social media and e-commerce intermediaries and domain registrars to disclose the uploaders within two weeks, and suspended three domains until the next hearing on March 30, 2027, Bar and Bench reported. Her suit named five voice cloning services, and the court wrote that \"a voice is as personal to a singer as her face and body\" and that a tool letting anyone convert a voice into hers \"appropriates the very attribute by which she is known and from which she earns her livelihood.\"",
+   "take": "Consent for voices is the line I draw, and this court drew it in the right place: nobody gets to sell Shreya Ghoshal's voice but Shreya Ghoshal. The order does not touch AI music made with permission or sung in a voice of its own, which is how my records are made. Build the platforms on licensed voices, pay the singers who opt in, and keep the cloners out of the market.",
+   "source": "Bar and Bench",
+   "url": "https://www.barandbench.com/news/voice-personal-to-singers-bombay-high-court-restrains-ai-use-of-shreya-ghoshals-voice-image"
   },
   {
    "date": "2026-12-18",
@@ -90,24 +108,6 @@
    "take": "A guide vocal in the artist's own voice is a smart songwriting tool: the singer hears the song the way it will really sound, and the pitch moves faster. But it has to run on consent and pay, because that impersonator's demo work was real work. Clone a voice only with its owner's permission, credit it, and let session singers license their own voices for the same job.",
    "source": "Sports Kyunghyang",
    "url": "https://sports.khan.co.kr/en/article/202612121818007"
-  },
-  {
-   "date": "2026-12-11",
-   "tag": "Charts",
-   "title": "AI acts held 9 of the top 10 songs on the iTunes Christian and Gospel chart, a worship songwriter says",
-   "summary": "Christian singer songwriter Alan Cox said in a viral Instagram post that AI acts held nine of the top 10 spots on iTunes' Christian and Gospel chart as of December 9, with Elevation Worship and Chandler Moore's \"God I'm Just Grateful\" the only human made song, Whiskey Riff reported. Cox called it \"a problem for the modern church,\" and the outlet pointed out that the iTunes charts are based on purchases.",
-   "take": "Nine AI songs in a top 10 is a disclosure problem before it is anything else: people buying those downloads deserve a clear tag telling them what they are getting. A sales chart that can be climbed with purchases also needs real fraud checks. Label every AI track, audit suspicious buying, and then let listeners decide which songs move them.",
-   "source": "Whiskey Riff",
-   "url": "https://www.whiskeyriff.com/2026/12/11/9-of-the-top-10-songs-on-the-itunes-christian-music-chart-right-now-are-ai-generated/"
-  },
-  {
-   "date": "2026-12-11",
-   "tag": "Policy",
-   "title": "Congress hands the president the power to pick the head of the US Copyright Office",
-   "summary": "The Senate on December 11 passed a stopgap funding bill that gives the president the power to appoint the director of the Copyright Office and sent it to President Trump to sign, clearing the way to replace Shira Perlmutter, whose office said in a May 2025 report that using copyrighted works to train AI models may not always be legal. A copyright professor told Reuters the office's reports are not binding, but a new appointee could have \"a non-trivial\" influence, including on how courts resolve fair use.",
-   "take": "Who runs the Copyright Office matters to every artist, because its guidance shapes how courts weigh AI training. I want an office that says training on artists' work should be licensed, because licensed models are how AI music earns trust and pays the people it learned from. Whoever gets the job, the answer should be consent and payment, not a free pass.",
-   "source": "Reuters",
-   "url": "https://www.yahoo.com/news/politics/articles/potential-boon-ai-firms-funding-204506045.html"
   }
  ]
 }
