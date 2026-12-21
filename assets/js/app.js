@@ -460,7 +460,7 @@
     // nav hide on scroll down
     let last = 0; ScrollTrigger.create({ onUpdate: s => { const y = s.scroll(); $("#nav").classList.toggle("hide", y > 400 && y > last); last = y; } });
     // active link
-    $$(".links a").forEach(a => { const sec = $(a.getAttribute("href")); if (sec) ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%", onToggle: s => a.classList.toggle("active", s.isActive) }); });
+    $$('.links a[href^="#"]').forEach(a => { const sec = $(a.getAttribute("href")); if (sec) ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%", onToggle: s => a.classList.toggle("active", s.isActive) }); });
   }
   function countUp(instant) {
     const genres = new Set(CAT.songs.map(s => s.genre.toLowerCase().replace(/ (remix|version|ballad)$/, ""))).size;
