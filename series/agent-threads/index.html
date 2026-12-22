@@ -22,6 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TVSeries","name":"Agent Threads","url":"https://threadiaaistudios.com/series/agent-threads/","image":"https://threadiaaistudios.com/series/agent-threads/img/og.jpg","genre":["Animation","Action","Romance"],"numberOfSeasons":1,"description":"She retired from the deadliest unit in the world to live a quiet life with the man she loves. The world was not done with her.","productionCompany":{"@type":"Organization","name":"Threadia Ai Studios","parentOrganization":{"@type":"Organization","name":"Threadia AI, Inc.","url":"https://threadiaai.com"}},"copyrightHolder":{"@type":"Organization","name":"Threadia AI, Inc."},"copyrightYear":2026,"containsSeason":{"@type":"TVSeason","name":"Season One","seasonNumber":1,"numberOfEpisodes":10,"startDate":"2027"}}
 </script>
+<link rel="stylesheet" href="/assets/css/trailer.css?v=20261222a">
 <style>
 /* Agent Threads series hub: built on the site's brand tokens, gold on ink */
 .sh{--sgold:#f2c46d;--sgold2:#ffe9b0;--sgold3:#c9933a}
@@ -226,20 +227,28 @@
   </div>
 </section>
 
-<!-- TRAILER -->
-<section class="section sh-trailer" id="trailer">
-  <div class="wrap">
-    <div class="sec-head center">
-      <p class="kicker" style="justify-content:center">Official trailer</p>
-      <h2 class="sh-h2">First look at <em>Season One</em></h2>
+<!-- TRAILER: same player as the home page -->
+<section class="atp" id="trailer" aria-label="Agent Threads official trailer">
+  <img class="atp-art" src="/assets/trailer/art.webp" alt="A.T. with her blade drawn, gold threads pulling from her glowing bangles" width="1600" height="900">
+  <div class="atp-glow" aria-hidden="true"></div>
+  <img class="atp-title" src="/assets/trailer/title.webp" alt="Agent Threads" width="555" height="265">
+  <div class="atp-frame" id="atpFrame">
+    <div class="atp-hide" aria-hidden="true"></div>
+    <svg class="atp-stitch" aria-hidden="true"><path id="atpStitch"/></svg>
+    <div class="atp-screen"><video id="atpVid" src="/assets/trailer/who-are-you.mp4" poster="/assets/trailer/poster.jpg" muted autoplay loop playsinline preload="auto" disablepictureinpicture></video></div>
+    <div class="atp-rail">
+      <button class="atp-b atp-snd" id="atpSnd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>Turn on sound</span></button>
+      <div class="atp-line" id="atpLine" role="slider" tabindex="0" aria-label="Trailer position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><svg viewBox="0 0 38 14" aria-hidden="true"><path d="M0 7C2 4 8 4.4 12 5L38 7 12 9C8 9.6 2 10 0 7Z" fill="#fff3cf" stroke="#9a6a22" stroke-width=".7"/><ellipse cx="6" cy="7" rx="3.2" ry="1.1" fill="#2a0a10"/></svg></div>
+      <button class="atp-b ico" id="atpShare" type="button" aria-expanded="false" aria-controls="atpMenu" aria-label="Share the trailer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8"/></svg><span>Share</span></button>
+      <button class="atp-b ico" id="atpFull" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
-    <!-- TRAILER SLOT: when the final cut is approved, replace this figure with the video facade (data-yt) or a self hosted player. -->
-    <figure class="sh-frame reveal" id="trailer-slot">
-      <img src="img/trailer-placeholder.jpg" alt="Agent Threads trailer: A.T. and Kai back to back in the rain, a train and a red laser sight behind them" width="1920" height="1080">
-      <span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-      <figcaption class="soon"><b>Coming soon</b><span>The trailer drops here first.</span></figcaption>
-    </figure>
-    <p class="sh-trailer-note">Be first to see it: <a href="/#join">join The A.T. Letter</a>, or follow <a href="https://www.youtube.com/@Agent-Threads" rel="noopener">Agent Threads on YouTube</a>.</p>
+  </div>
+  <svg class="atp-threads" id="atpThreads" aria-hidden="true"><defs><linearGradient id="atpGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1400" y2="500"><stop stop-color="#ffb347"/><stop offset=".6" stop-color="#ffe9b0"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs></svg>
+  <img class="atp-front" src="/assets/trailer/front.webp" alt="" aria-hidden="true" width="1600" height="900">
+  <p class="atp-cap"><span>Season One · Coming 2027</span><a href="/books/agent-threads/">Read three chapters free</a></p>
+  <div class="atp-menu" id="atpMenu" hidden>
+    <b>Share the trailer</b>
+    <button type="button" data-s="copy">Copy link</button><a data-s="x" target="_blank" rel="noopener">Post on X</a><a data-s="fb" target="_blank" rel="noopener">Share on Facebook</a><a data-s="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" data-s="embed">Copy player for your own site</button>
   </div>
 </section>
 
@@ -378,6 +387,7 @@
   <div class="wrap small mutedish legal">&copy; 2025, 2026 Threadia AI, Inc. All rights reserved. Agent Threads, A.T. and all related characters, names and art are trademarks and copyrights of Threadia AI, Inc. <a href="#legal">Rights and legal notice</a>.</div>
 </footer>
 <script src="/assets/js/share.js"></script>
+<script src="/assets/js/trailer.js?v=20261222a"></script>
 <script src="/assets/js/nav.js"></script>
 <script src="/assets/js/series.js"></script>
 </body>
