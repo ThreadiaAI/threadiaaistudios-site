@@ -1,0 +1,107 @@
+{
+ "show": "The Anunnaki",
+ "chapter": "Chapter One, Cast Down",
+ "opens": "2027-01-01T07:00:00Z",
+ "parts": [
+  {
+   "title": "The Order",
+   "hook": "A king asks for the unthinkable.",
+   "still": "king.jpg",
+   "yt": "",
+   "rail": [
+    {
+     "img": "https://i.ytimg.com/vi/qeWg-A9WhdY/maxresdefault.jpg",
+     "kick": "Music in this part",
+     "title": "ÀṢẸ by A.T.",
+     "text": "It plays under the opening. Hear the full song now.",
+     "cta": "Get the song",
+     "href": "/#catalogue",
+     "preview": "/previews/s-ase.mp3"
+    },
+    {
+     "img": "/art/books/the-anunnaki/cover.jpg",
+     "kick": "Read ahead",
+     "title": "The Anunnaki, Book One",
+     "text": "The whole story is already written. Find out what happens next tonight.",
+     "cta": "Get the novel",
+     "href": "/books/the-anunnaki/"
+    },
+    {
+     "img": "/art/books/the-anunnaki/ch01.jpg",
+     "kick": "Hear it free",
+     "title": "Full cast audiobook",
+     "text": "The prologue and first chapters are free. Close your eyes and listen.",
+     "cta": "Listen free",
+     "href": "/books/the-anunnaki/#listen"
+    }
+   ]
+  },
+  {
+   "title": "Brothers",
+   "hook": "One of them is lying.",
+   "still": "enlil.jpg",
+   "yt": "",
+   "rail": [
+    {
+     "img": "img/enlil.jpg",
+     "kick": "Music in this part",
+     "title": "Hollow Crown",
+     "text": "The beat under the two brothers. Yours to license.",
+     "cta": "License the beat",
+     "href": "/#beats",
+     "preview": "/previews/b-hollow-crown.mp3"
+    },
+    {
+     "img": "/art/books/the-anunnaki/cover.jpg",
+     "kick": "Read ahead",
+     "title": "The Anunnaki, Book One",
+     "text": "The whole story is already written. Find out what happens next tonight.",
+     "cta": "Get the novel",
+     "href": "/books/the-anunnaki/"
+    },
+    {
+     "img": "/art/books/the-anunnaki/ch01.jpg",
+     "kick": "Hear it free",
+     "title": "Full cast audiobook",
+     "text": "The prologue and first chapters are free. Close your eyes and listen.",
+     "cta": "Listen free",
+     "href": "/books/the-anunnaki/#listen"
+    }
+   ]
+  },
+  {
+   "title": "Cast Down",
+   "hook": "A world breaks.",
+   "still": "bridge.jpg",
+   "yt": "",
+   "rail": [
+    {
+     "img": "img/bridge.jpg",
+     "kick": "Music in this part",
+     "title": "Siege Mode",
+     "text": "The beat under the attack. Yours to license.",
+     "cta": "License the beat",
+     "href": "/#beats",
+     "preview": "/previews/b-siege-mode.mp3"
+    },
+    {
+     "img": "/art/books/the-anunnaki/cover.jpg",
+     "kick": "Read ahead",
+     "title": "The Anunnaki, Book One",
+     "text": "The whole story is already written. Find out what happens next tonight.",
+     "cta": "Get the novel",
+     "href": "/books/the-anunnaki/"
+    },
+    {
+     "img": "https://i.ytimg.com/vi/qeWg-A9WhdY/maxresdefault.jpg",
+     "kick": "Music in this part",
+     "title": "ÀṢẸ by A.T.",
+     "text": "It plays under the opening. Hear the full song now.",
+     "cta": "Get the song",
+     "href": "/#catalogue",
+     "preview": "/previews/s-ase.mp3"
+    }
+   ]
+  }
+ ]
+}

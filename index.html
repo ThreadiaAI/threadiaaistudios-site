@@ -54,16 +54,16 @@
       </div>
     </div>
     <div class="nav-g">
-      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-series">Agent Threads<i></i></button>
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-series">Shows<i></i></button>
       <div class="nav-panel" id="np-series">
-        <a class="np-feat" href="series/agent-threads/"><img src="series/agent-threads/img/keyart-wide-960.jpg" alt="" loading="lazy"><span class="np-k">Original series · Season One, coming 2027</span><b>Enter the series</b></a>
+        <a class="np-feat" href="/series/the-anunnaki/"><img src="/series/the-anunnaki/img/signal.jpg" alt="" loading="lazy"><span class="np-k">Season One is free</span><b>Watch The Anunnaki</b></a>
         <div class="np-grid">
-          <a class="np-new" href="#series"><b>The Series</b><span>Trailer, episodes, cast and story</span></a>
-          <a href="#comics"><b>Comics</b><span>Issues 1 and 2, free to read</span></a>
-          <a href="books/agent-threads/"><b>Book One</b><span>The novel, three chapters free</span></a>
-          <a href="books/agent-threads/#listen"><b>Audiobook</b><span>Full cast, listen free</span></a>
-          <a href="series/agent-threads/#episodes"><b>Episodes</b><span>Season One, ten episodes</span></a>
-          <a href="series/agent-threads/#cast"><b>Cast</b><span>Threads, Kai, Rook and the Hollow Five</span></a>
+          <a class="np-new" href="/series/the-anunnaki/"><b>The Anunnaki</b><span>Two brothers, one dying world</span></a>
+          <a href="/series/agent-threads/"><b>Agent Threads</b><span>Anime action, for viewers 18 and up</span></a>
+          <a href="/series/agent-threads/#episodes"><b>Episode guide</b><span>Agent Threads, ten episodes</span></a>
+          <a href="/series/agent-threads/#cast"><b>Cast</b><span>Threads, Kai, Rook and the Hollow Five</span></a>
+          <a href="/comics/agent-threads-issue-1/"><b>Comics</b><span>Issues 1 and 2, free to read</span></a>
+          <a href="/#audiobooks"><b>Audiobooks</b><span>Hear both stories, free to start</span></a>
         </div>
       </div>
     </div>
@@ -114,6 +114,17 @@
 </header>
 
 <main id="main">
+<!-- WATCH FREE: both shows -->
+<style>.wf{padding:108px 0 56px}.wf-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}.wf-h h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:.95;letter-spacing:-.025em}.wf-h h1 em{color:var(--gold)}.wf-h p{color:#c4cad6;max-width:380px;font-size:16px;line-height:1.5}
+.wf-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wf-c{position:relative;display:block;min-height:min(58vh,560px);border-radius:var(--r);overflow:hidden;border:1px solid var(--line2)}.wf-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.wf-c:hover img{transform:scale(1.04)}.wf-c:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wf-c::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,10,.96) 8%,rgba(5,6,10,.55) 38%,transparent 66%)}.wf-t{position:absolute;z-index:1;left:26px;right:26px;bottom:26px}.wf-t b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1}.wf-t span{display:block;color:#d9dce4;margin:10px 0 18px;font-size:16px;line-height:1.45}.wf-t i{display:inline-block;font-style:normal;font-weight:600;color:#05060a;background:var(--gold);padding:12px 20px;border-radius:999px}.wf-t small{margin-left:12px;color:#c4cad6;font-size:14px}
+@media(max-width:820px){.wf{padding:92px 0 36px}.wf-g{grid-template-columns:1fr}.wf-c{min-height:400px}.wf-t small{display:block;margin:12px 0 0}}</style>
+<section class="wf" id="watch-free" aria-label="Watch free"><div class="wrap">
+<div class="wf-h"><h1>Watch <em>free.</em></h1><p>Two original series. Every Season One episode is free. Pick a world.</p></div>
+<div class="wf-g">
+<a class="wf-c" href="/series/the-anunnaki/"><img src="/series/the-anunnaki/img/deck.jpg" alt=""><div class="wf-t"><b>The Anunnaki</b><span>Two brothers. One dying world. One order nobody should follow.</span><i>Enter the show</i><small>Opens January 1</small></div></a>
+<a class="wf-c" href="/series/agent-threads/"><img src="/series/agent-threads/img/poster-uncut.jpg" alt="" style="object-position:50% 14%"><div class="wf-t"><b>Agent Threads</b><span>She retired from the deadliest unit in the world. The world was not done with her.</span><i>Enter the show</i><small>Coming 2027 &middot; 18 and up</small></div></a>
+</div></div></section>
 <!-- THE TRAILER: self hosted, loops muted until a visitor turns the sound on. Stays until Luke retires it. -->
 <section class="atp" id="trailer" aria-label="Agent Threads official trailer">
   <img class="atp-art" src="/assets/trailer/art.webp" alt="A.T. with her blade drawn, gold threads pulling from her glowing bangles" width="1600" height="900">
@@ -144,10 +155,10 @@
   <canvas id="heroSnow" class="hero-snow" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <p class="eyebrow reveal"><span class="dot"></span> Threadia Ai Studios · Est. 2026</p>
-    <h1 class="hero-title" aria-label="Every genre. One voice.">
+    <h2 class="hero-title" aria-label="Every genre. One voice.">
       <span class="line"><span class="split">Every genre.</span></span>
       <span class="line"><em class="split grad">One voice.</em></span>
-    </h1>
+    </h2>
     <p class="hero-sub reveal">The home of <strong>Agent Threads</strong>, the AI artist known as A.T., and <strong>Grey Beard</strong>, the producer behind her. Songs, beats, albums and films, written and made in house, from Kingston to Kompa to the Bronx.</p>
     <div class="hero-cta reveal">
       <button class="btn btn-primary" id="playAll"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor"/></svg> Play the catalogue</button>
@@ -242,7 +253,7 @@
       </a>
       <a class="sr-card reveal" href="series/agent-threads/#episodes">
         <img src="series/agent-threads/img/poster.jpg" alt="" loading="lazy" width="64" height="96">
-        <span><span class="k">Watch it · 2027</span><b>Season One</b><span class="d">Ten episodes. The pilot airs free. Story, cast and episode guide inside.</span></span>
+        <span><span class="k">Watch it · 2027</span><b>Season One</b><span class="d">Ten episodes. Season One is free. Story, cast and episode guide inside.</span></span>
       </a>
     </div>
     <p class="sr-fine">Agent Threads, its title, key art, storylines, music and every character depicted, including A.T. and her name, image and likeness, are original works created and owned exclusively by Threadia AI, Inc. and Threadia Ai Studios. Copyright &copy; 2025, 2026 Threadia AI, Inc. All rights reserved. AGENT THREADS&trade; and A.T.&trade; are trademarks of Threadia AI, Inc. Unauthorized copying, re uploading, streaming or distribution is prohibited and is punishable under 17 U.S.C. &sect;&sect; 501 to 506 by statutory damages of up to $150,000 per work, and under 18 U.S.C. &sect;&sect; 2319 and 2319C by up to five years in federal prison for a first offense. <a href="series/agent-threads/#legal">Read the full rights notice</a>.</p>
