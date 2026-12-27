@@ -97,4 +97,7 @@
 .st8-grid span{display:block;margin:10px 0 3px;font-size:.78rem;opacity:.7}
 .st8-grid b{display:block;font-size:.95rem;line-height:1.3;font-weight:600}
 @media(max-width:900px){.st8-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#st8 p>.btn{margin:4px 3px}
+.st8-grid b{min-height:2.6em}
+@media(max-width:900px){.st8-grid b{min-height:3.9em}}
+#did-you-know p>.btn,#st8 p>.btn{vertical-align:middle}
+#did-you-know p>.btn,#st8 p>.btn{margin:4px 3px}
