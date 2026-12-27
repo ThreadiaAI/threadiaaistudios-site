@@ -1,9 +1,9 @@
 /* Christmas dressing: soft snowfall over the hero and a string of twinkle lights on the nav.
-   Seasonal: shows from Nov 20 through Jan 6 (or anytime with ?xmas=1), and stays still under reduced motion. */
+   Seasonal: shows from Nov 20 through Dec 25 (or anytime with ?xmas=1), and stays still under reduced motion. */
 (() => {
   "use strict";
   const d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-  const season = (m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 6) || /[?&]xmas=1/.test(location.search);
+  const season = (m === 11 && day >= 20) || (m === 12 && day <= 25) || /[?&]xmas=1/.test(location.search);
   if (!season) { document.documentElement.classList.add("no-xmas"); return; }
   document.documentElement.classList.add("xmas-on");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;

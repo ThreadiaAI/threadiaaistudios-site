@@ -40,7 +40,8 @@
   window.TASOne = { stopAll: function () { pauseMedia(null); pauseFrames(null); } };
 })();
 
-/* Holiday background music: the soft N.S.M Christmas instrumental plays as visitors arrive (back on, Luke 2026-12-10,
+/* Background music: "Stay" (Kai's song from Agent Threads) all year, the N.S.M Christmas instrumental from Nov 20 to
+   Dec 25 (Luke 2026-12-26). It plays as visitors arrive (back on, Luke 2026-12-10,
    after a day as opt in), with a small pause button that stays with them (fixed, bottom left beside the sound toggle)
    as they move around the site. Browsers refuse sound before a visitor's first tap, click or key, so it tries straight
    away and otherwise starts on that first gesture. It stops the moment the visitor presses play on anything else (a
@@ -49,14 +50,12 @@
    that preview or video stops (Luke 2026-12-01), unless the visitor turned the music off with the pill. */
 (function () {
   "use strict";
-  var SRC = (document.querySelector('meta[name="bgm"]') || {}).content || "/assets/audio/nsm-christmas-instrumental-suno.mp3";
-  var TITLE = "N.S.M Christmas (Instrumental)";
-  var VOL = 0.32, K_OFF = "tas_bgm_off", K_T = "tas_bgm_t", K_P = "tas_bgm_paused";
+  var d = new Date(), mo = d.getMonth() + 1, day = d.getDate();
+  var XMAS = document.documentElement.classList.contains("xmas-on") || /[?&]xmas=1/.test(location.search) || (mo === 11 && day >= 20) || (mo === 12 && day <= 25);
+  var SRC = (document.querySelector('meta[name="bgm"]') || {}).content || (XMAS ? "/assets/audio/nsm-christmas-instrumental-suno.mp3" : "/assets/audio/stay-kais-song.mp3");
+  var TITLE = XMAS ? "N.S.M Christmas (Instrumental)" : "Stay (Kai's Song)";
+  var VOL = 0.32, K_OFF = "tas_bgm_off", K_T = "tas_bgm_t_" + (XMAS ? "nsm" : "stay"), K_P = "tas_bgm_paused";
   var store = { get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } }, set: function (s, k, v) { try { s.setItem(k, v); } catch (e) {} } };
-  if (!document.documentElement.classList.contains("xmas-on") && !/[?&]xmas=1/.test(location.search)) {
-    var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
-    if (!((m === 11 && day >= 20) || m === 12 || (m === 1 && day <= 6))) return;
-  }
   var a = new Audio(); a.src = SRC; a.loop = true; a.preload = "auto"; a.volume = 0; a.setAttribute("data-bgm", "");
   var t0 = parseFloat(store.get(sessionStorage, K_T) || "0"); if (t0 > 0) a.addEventListener("loadedmetadata", function () { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
   function userOff() { return store.get(localStorage, K_OFF) === "1" || store.get(sessionStorage, K_P) === "1"; }

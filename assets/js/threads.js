@@ -14,8 +14,8 @@
   precision highp float;
   uniform vec2 r; uniform float t; uniform vec2 m; uniform float lv;
   float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5453); }
-  vec3 ribbon(float x){ // blue -> teal -> green -> warm gold edge
-    vec3 a = vec3(.184,.420,1.), b = vec3(.094,.784,.769), c = vec3(.420,.890,.541), d = vec3(.949,.769,.427);
+  vec3 ribbon(float x){ // oxblood -> ember -> gold -> bone
+    vec3 a = vec3(.62,.07,.13), b = vec3(.86,.25,.13), c = vec3(.949,.68,.32), d = vec3(1.,.90,.68);
     return x < .5 ? mix(a,b,x*2.) : (x < .85 ? mix(b,c,(x-.5)/.35) : mix(c,d,(x-.85)/.15));
   }
   void main(){

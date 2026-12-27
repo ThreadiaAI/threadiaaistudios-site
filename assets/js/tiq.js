@@ -21,7 +21,7 @@
   var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
   var chance = function (p) { return Math.random() < p; };
   var d = new Date(), mo = d.getMonth() + 1, day = d.getDate();
-  var XMAS = (mo === 11 && day >= 20) || mo === 12 || (mo === 1 && day <= 6);
+  var XMAS = (mo === 11 && day >= 20) || (mo === 12 && day <= 25);
   var visits = (+store.get(localStorage, "tiq_visits") || 0) + 1; store.set(localStorage, "tiq_visits", String(visits));
   var caughtTotal = +store.get(localStorage, "tiq_caught") || 0;
 
