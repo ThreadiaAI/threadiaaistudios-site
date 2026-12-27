@@ -3,7 +3,7 @@
   var root = document.getElementById('watch'); if (!root) return;
   var stage = document.getElementById('wStage'), list = document.getElementById('wParts'), now = document.getElementById('wNow'),
       rail = document.getElementById('wRail'), next = document.getElementById('wNext'), end = document.getElementById('wEnd');
-  var parts = [], cur = 0, frame = null, opens = 0, timer = 0, remind = document.getElementById('wRemind'), YT = 'https://www.youtube-nocookie.com';
+  var parts = [], gate = '', cur = 0, frame = null, opens = 0, timer = 0, remind = document.getElementById('wRemind'), YT = 'https://www.youtube-nocookie.com';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   function lock() {
     var w = el('div', 'w-lock'), c = el('div', 'w-count'), cells = {};
@@ -12,10 +12,18 @@
     ['days', 'hours', 'min', 'sec'].forEach(function (k) { var s = el('span'), n = document.createTextNode('0'); s.appendChild(n); s.appendChild(el('i', '', k)); cells[k] = n; c.appendChild(s); });
     c.setAttribute('role', 'timer'); w.appendChild(c); w.appendChild(el('small', '', 'Free to watch, right here. 12:00 AM Arizona time.')); stage.appendChild(w);
     function tick() {
-      var t = Math.floor((opens - Date.now()) / 1000); if (t <= 0) { clearInterval(timer); load(true); return; }
+      var t = Math.floor((opens - Date.now()) / 1000); if (t <= 0) { clearInterval(timer); stage.lastChild.querySelector('b').textContent = 'Opening now'; unlock(); return; }
       cells.days.data = Math.floor(t / 86400); cells.hours.data = Math.floor(t / 3600) % 24; cells.min.data = Math.floor(t / 60) % 60; cells.sec.data = t % 60;
     }
     timer = setInterval(tick, 1000); tick();
+  }
+  /* The video id is not in watch.json. The server hands it out only after the opening time on ITS clock. */
+  function unlock() {
+    fetch(gate, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      if (d.open) { (d.videos || []).forEach(function (v, i) { if (parts[i]) parts[i].yt = v; }); opens = 0; show(cur);
+        var k = document.getElementById('wKick'); if (k) k.textContent = 'Season One is free. Episode One is open'; }
+      else { opens = Date.now() + Math.max(1, d.opens_in) * 1000; show(cur); }
+    }).catch(function () { timer = setTimeout(unlock, 5000); });
   }
   function show(i) {
     clearInterval(timer);
@@ -31,7 +39,7 @@
       if (opens > Date.now()) lock(); else stage.appendChild(el('span', 'w-soon', 'Coming soon'));
     }
     if (remind) remind.hidden = !!p.yt;
-    now.textContent = 'Part ' + (i + 1) + '. ' + p.title;
+    now.textContent = (p.label || 'Part ' + (i + 1)) + '. ' + p.title;
     [].forEach.call(list.children, function (li, k) { li.firstChild.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     rail.textContent = '';
     p.rail.forEach(function (r) {
@@ -50,14 +58,14 @@
     var s = m.event === 'onStateChange' ? m.info : m.info && m.info.playerState;
     if (s === 0) { if (cur < parts.length - 1) show(cur + 1); else end.hidden = false; }
   });
-  function load(again) { fetch('watch.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    parts = d.parts; opens = Date.parse(d.opens || 0) || 0; list.textContent = '';
+  function load() { fetch('watch.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    parts = d.parts; gate = d.gate || ''; opens = Date.parse(d.opens || 0) || 0; list.textContent = '';
     parts.forEach(function (p, i) {
       var li = el('li'), b = el('button', 'w-part'); b.type = 'button'; var im = el('img'); im.src = 'img/' + p.still; im.alt = ''; b.appendChild(im);
-      var s = el('span'); s.appendChild(el('small', '', 'Part ' + (i + 1))); s.appendChild(el('b', '', p.title)); s.appendChild(el('i', '', p.hook)); b.appendChild(s);
+      var s = el('span'); s.appendChild(el('small', '', p.label || 'Part ' + (i + 1))); s.appendChild(el('b', '', p.title)); s.appendChild(el('i', '', p.hook)); b.appendChild(s);
       b.addEventListener('click', function () { go(i); }); li.appendChild(b); list.appendChild(li);
     });
-    show(again ? cur : 0);
+    show(0); if (gate && opens <= Date.now()) unlock();
   }); }
   load();
 })();

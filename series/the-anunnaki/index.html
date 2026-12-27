@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://buy.stripe.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; media-src 'self'; connect-src 'self' https://fzhwurshslggysqqbsmp.supabase.co; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://buy.stripe.com">
 <script src="/assets/js/guard.js"></script>
 
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://threadiaaistudios.com/series/the-anunnaki/"><meta property="og:title" content="The Anunnaki. Watch free January 1"><meta property="og:description" content="Two brothers. One dying world. One order nobody should follow."><meta property="og:image" content="https://threadiaaistudios.com/series/the-anunnaki/img/king.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/img/threadia-logo-mark.png">
 <link rel="stylesheet" href="/assets/css/fonts.css"><link rel="stylesheet" href="/assets/css/site.css?v=20261221a">
-<style>.an{--g:#f2c46d;--g2:#ffe9b0}.an h1,.an h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.95}.an h1{font-size:clamp(44px,7vw,96px)}.an h2{font-size:clamp(34px,4.6vw,62px)}
+<style>.an [hidden]{display:none!important}.an{--g:#f2c46d;--g2:#ffe9b0}.an h1,.an h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.95}.an h1{font-size:clamp(44px,7vw,96px)}.an h2{font-size:clamp(34px,4.6vw,62px)}
 .an h1 em,.an h2 em{font-style:italic;color:var(--g)}.an .kicker{color:var(--g)}.an-top{padding:120px 0 26px}.an-top p.lede{max-width:640px;margin-top:16px}
 .w-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}.w-stage{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid rgba(242,196,109,.35);box-shadow:0 60px 120px -50px #000,0 0 90px -30px rgba(242,196,109,.35)}
 .w-stage iframe,.w-stage img{width:100%;height:100%;border:0;object-fit:cover;display:block}.w-soon{position:absolute;left:20px;bottom:18px;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#05060a;background:var(--g);padding:10px 14px;border-radius:999px}
@@ -103,12 +103,12 @@
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 <main id="main" class="an">
-<section class="an-top"><div class="wrap"><p class="kicker">Season One is free. Chapter One opens January 1</p><h1>The <em>Anunnaki</em></h1><p class="lede">Two brothers. One dying world. The older one has been sent to bring the younger one home, or end him.</p></div></section>
+<section class="an-top"><div class="wrap"><p class="kicker" id="wKick">Season One is free. Episode One opens January 1</p><h1>The <em>Anunnaki</em></h1><p class="lede">Two brothers. One dying world. The older one has been sent to bring the younger one home, or end him.</p></div></section>
 <section id="watch" style="scroll-margin-top:90px"><div class="wrap">
-<div class="w-grid"><div><div class="w-stage" id="wStage"></div></div><ol class="w-list" id="wParts" aria-label="Parts of Chapter One"></ol></div>
+<div class="w-grid"><div><div class="w-stage" id="wStage"></div></div><ol class="w-list" id="wParts" aria-label="Episodes"></ol></div>
 <div class="w-bar"><p id="wNow" aria-live="polite"></p><a class="btn btn-ghost" id="wRemind" href="/#join" hidden>Email me when it opens</a><button class="btn btn-primary" id="wNext" type="button" hidden></button></div>
-<div class="w-end" id="wEnd" hidden><h2>He is still <em>out there.</em></h2><p>Get the next chapter first, by email. Or read it tonight.</p><a class="btn btn-primary" href="/#join">Tell me first</a> <a class="btn btn-ghost" href="/books/the-anunnaki/">Read what happens next</a></div>
-<div class="w-rail" id="wRail" aria-label="From this part"></div></div></section>
+<div class="w-end" id="wEnd" hidden><h2>He is still <em>out there.</em></h2><p>Get the next episode first, by email. Or read it tonight.</p><a class="btn btn-primary" href="/#join">Tell me first</a> <a class="btn btn-ghost" href="/books/the-anunnaki/">Read what happens next</a></div>
+<div class="w-rail" id="wRail" aria-label="From this episode"></div></div></section>
 <!--SV--><section class="section" id="screensavers" style="scroll-margin-top:90px"><style>.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}.sv figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--ink2)}.sv figure:first-child{grid-column:1/-1}.sv img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.sv figcaption{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 16px}.sv b{font-size:17px}.sv span{display:flex;gap:8px}.sv a{font-size:14px;font-weight:600;color:var(--g2);border:1px solid rgba(242,196,109,.45);border-radius:999px;padding:9px 14px}.sv a:hover{background:var(--g);color:#05060a}.sv a:focus-visible{outline:2px solid var(--g);outline-offset:3px}@media(max-width:1000px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.sv{grid-template-columns:1fr}}</style><div class="wrap"><h2>Free <em>screen savers</em></h2><p class="lede">Take the world of The Anunnaki with you. Seven pictures in 4K for your computer, and sized for your phone.</p><div class="sv">
 <figure><img src="/series/the-anunnaki/screensavers/five-gods-small.jpg" width="800" height="450" alt="The Five Gods, art from The Anunnaki" loading="lazy"><figcaption><b>The Five Gods</b><span><a href="/series/the-anunnaki/screensavers/five-gods-4k.jpg" download="The Anunnaki, The Five Gods 4K.jpg" aria-label="Download The Five Gods for computer">Computer 4K</a><a href="/series/the-anunnaki/screensavers/five-gods-phone.jpg" download="The Anunnaki, The Five Gods phone.jpg" aria-label="Download The Five Gods for phone">Phone</a></span></figcaption></figure>
 <figure><img src="/series/the-anunnaki/screensavers/crash-small.jpg" width="800" height="450" alt="The Crash, art from The Anunnaki" loading="lazy"><figcaption><b>The Crash</b><span><a href="/series/the-anunnaki/screensavers/crash-4k.jpg" download="The Anunnaki, The Crash 4K.jpg" aria-label="Download The Crash for computer">Computer 4K</a><a href="/series/the-anunnaki/screensavers/crash-phone.jpg" download="The Anunnaki, The Crash phone.jpg" aria-label="Download The Crash for phone">Phone</a></span></figcaption></figure>
@@ -139,6 +139,6 @@
   </div>
   <div class="wrap small mutedish legal">&copy; 2025, 2026 Threadia AI, Inc. All rights reserved. The Anunnaki, its characters, names and art are trademarks and copyrights of Threadia AI, Inc.</div>
 </footer>
-<script src="/assets/js/nav.js"></script><script src="/assets/js/watch.js"></script>
+<script src="/assets/js/nav.js"></script><script src="/assets/js/watch.js?v=20261227a"></script>
 </body>
 </html>
