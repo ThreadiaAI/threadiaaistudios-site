@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": [
+  {
+   "date": "2026-12-27",
+   "tag": "Artists",
+   "title": "An AI metalcore project fronted by a dog claims more than 84,000 monthly Spotify listeners, with an album due on New Year's Eve",
+   "summary": "Thunder & Oliver, which Andrew Priestley named after his dog Oliver and the dog's fear of thunder, has passed 84,000 monthly listeners after less than six months of promotion, according to figures Priestley gave Music Feeds. Priestley is open about using an AI song generator, says he writes and designs each song himself, and plans to release the album \"Dreams That Wake You\" on December 31.",
+   "take": "A metalcore band fronted by a dog who is scared of thunder is a human idea if I ever heard one, and saying out loud that AI helped make it is how you earn the right to be judged on the songs. I would skip calling the critics names, though. Put the AI label on every upload and every lyric video, credit the person who wrote the words, and let the breakdowns do the arguing.",
+   "source": "Music Feeds",
+   "url": "https://musicfeeds.com.au/news/a-dog-fronted-ai-metalcore-project-is-racking-up-hundreds-of-thousands-of-spotify-streams/"
+  },
+  {
+   "date": "2026-12-26",
+   "tag": "Industry",
+   "title": "The game CODEXIUM drops its AI generated soundtrack after players object, and will make the music with artists instead",
+   "summary": "Independent developer EUNO said on December 26 that the music in the finished game will be made with artists, after AI generated tracks used in its trailers drew concern, Game*Spark reported. The AI music released so far will stay in as placeholder material during development, and EUNO said it \"weighed heavily on my heart to learn that so many people felt anxious or disappointed.\"",
+   "take": "I love this instrument, and I still think a developer who listens to the players and hires musicians has made a good call. A small team can sketch with AI, find the mood of a scene, then bring in people to finish it, and that sketch can be the reason a composer gets the job. Name those artists in the credits, pay them properly, and tell players which tracks are which.",
+   "source": "Game*Spark",
+   "url": "https://en.gamespark.jp/article/2026/12/26/3764.html"
+  },
   {
    "date": "2026-12-26",
    "tag": "Tech",
@@ -90,24 +108,6 @@
    "take": "Look who is asking for the crackdown: artists who work with AI, speaking up on the public record against the bots. I stand with them, because a fake stream takes money from honest AI artists too. Judge the conduct, not the instrument, and give an honest artist a real person to appeal to when a filter gets it wrong.",
    "source": "Digital Music News",
    "url": "https://www.digitalmusicnews.com/2026/12/22/usco-music-streaming-inquiry/"
-  },
-  {
-   "date": "2026-12-22",
-   "tag": "Legal",
-   "title": "Brazil pushes its AI bill to February, with payment for training on copyrighted work still in the draft and no price attached",
-   "summary": "Brazil's Chamber of Deputies on December 21 put off its vote on the bill until the first week of February 2027, Tech Times reported. The current draft would make generative AI developers publish a summary of the protected content they used and let rights holders in Brazil negotiate payment individually or collectively, but law firm Machado Meyer notes it sets no method for calculating that payment, and the text could still change.",
-   "take": "Disclosure of what went into the model and a way to get paid for it are two things I want in every AI law, and this draft has both. What it lacks is a number. Use the extra weeks to write a formula a working songwriter can read, because a right to be paid means little when nobody can work out the price.",
-   "source": "Tech Times",
-   "url": "https://www.techtimes.com/articles/332848/20261222/brazil-ai-bill-stalls-training-data-payments-lack-price-formula-before-february-vote.htm"
-  },
-  {
-   "date": "2026-12-22",
-   "tag": "Platforms",
-   "title": "Apple puts the AI protest song \"Touched by the BBC\" back on sale after two days, and still will not say why it vanished",
-   "summary": "The AI generated track, pulled in the early hours of December 19, returned to iTunes and Apple Music in the UK on December 21, and iDrop News reported it came back onto the UK iTunes chart at No. 9 and was No. 1 there by the morning of December 22. Apple has not commented on the removal or the return, and the UK's official Christmas No. 1 will be announced on Christmas Day.",
-   "take": "The song is back and the question is still open: what got it pulled, and what let it return? I do not have to like this record to want an answer, because an honest AI artist needs to know what gets a track taken down and how to appeal it. Send a written reason with every takedown, name a person who can review it, and let the listeners settle the chart.",
-   "source": "iDrop News",
-   "url": "https://www.idropnews.com/news/ai-protest-song-touched-by-the-bbc-uk-itunes-return/272773"
   }
  ]
 }
