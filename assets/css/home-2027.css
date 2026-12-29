@@ -101,3 +101,8 @@
 @media(max-width:900px){.st8-grid b{min-height:3.9em}}
 #did-you-know p>.btn,#st8 p>.btn{vertical-align:middle}
 #did-you-know p>.btn,#st8 p>.btn{margin:4px 3px}
+
+/* founders: LinkedIn under each picture, 2026 12 29 */
+.founder .mono{margin-bottom:14px}
+.founder-li{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:12px;padding:0 16px;border:1px solid var(--line2);border-radius:999px;color:inherit;text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,background .2s}
+.founder-li:hover,.founder-li:focus-visible{border-color:var(--teal);background:rgba(63,224,184,.1)}
