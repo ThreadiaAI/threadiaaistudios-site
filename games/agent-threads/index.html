@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="/assets/js/guard.js"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Threads, the game | Play free in your browser | Threadia Ai Studios</title>
+<meta name="description" content="A free beat em up you play in your browser. Four stages, four killers, one blade. Keyboard, controller or phone. For players 18 and up.">
+<meta name="theme-color" content="#05060a">
+<link rel="canonical" href="https://threadiaaistudios.com/games/agent-threads/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Threads, the game. Play it free.">
+<meta property="og:description" content="A free beat em up you play in your browser. Four stages, four killers, one blade. Keyboard, controller or phone. For players 18 and up.">
+<meta property="og:url" content="https://threadiaaistudios.com/games/agent-threads/">
+<meta property="og:image" content="https://threadiaaistudios.com/games/agent-threads/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/threadia-logo-mark.png">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Agent Threads","url":"https://threadiaaistudios.com/games/agent-threads/","image":"https://threadiaaistudios.com/games/agent-threads/img/og.jpg","description":"A free beat em up you play in your browser. Four stages, four killers, one blade. Keyboard, controller or phone. For players 18 and up.","genre":"Beat em up","gamePlatform":"Web browser","contentRating":"18+","author":{"@type":"Organization","name":"Threadia Ai Studios"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+@font-face{font-family:Anton;src:url(play/fonts/Anton-Regular.ttf);font-display:swap}
+.gm{--g:#ffc675;--r:#ef334b;--c:#fff2db}
+.gm-hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:120px 0 clamp(36px,6vw,72px)}
+.gm-hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:52% 18%}
+.gm-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#05060a 2%,#05060acc 26%,#05060a00 62%)}
+.gm h1,.gm h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1}
+.gm h1{font-size:clamp(58px,11vw,168px);color:var(--c);text-shadow:0 4px 30px #000a}
+.gm h2{font-size:clamp(34px,5vw,68px);color:var(--c);margin-bottom:26px}
+.gm-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:20px}
+.gm-play{display:inline-block;background:var(--r);color:#fff;font:400 clamp(24px,2.6vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:20px 46px 21px;border-radius:3px;transition:background .2s,transform .2s}
+.gm-play:hover,.gm-play:focus-visible{background:#ff4a60;transform:translateY(-2px)}
+.gm-row p{max-width:480px;font-size:17px;line-height:1.5;color:#ece6d8}
+.gm-sec{padding:clamp(48px,7vw,96px) 0}
+.gm-film{background:#000} .gm-film video{display:block;width:100%;max-height:86vh;aspect-ratio:16/9;margin:auto}
+.gm-stages{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.4vw,34px)}
+.gm-stages img{display:block;width:100%;height:auto;border-radius:3px}
+.gm-stages div{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:baseline;padding-top:14px}
+.gm-stages b{font:400 27px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--c)}
+.gm-stages span{color:var(--g);font-size:14px} .gm-stages p{grid-column:1/-1;color:#c9c3b6;font-size:16px;line-height:1.5}
+.gm-moves{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.gm-moves img{width:100%;height:auto;border-radius:3px}
+.gm table{width:100%;border-collapse:collapse}
+.gm thead th{font-size:13px;color:#a9a497;text-align:left;font-weight:500;padding:0 12px 10px 0}
+.gm tbody th{text-align:left;font:400 23px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--c);padding:15px 16px 15px 0;border-top:1px solid #ffffff1f}
+.gm tbody small{display:block;font:400 15px/1.45 var(--sans,"Inter Tight",sans-serif);text-transform:none;color:#c9c3b6;margin-top:5px;max-width:380px}
+.gm td{border-top:1px solid #ffffff1f;padding:15px 12px 15px 0;color:var(--g);font-size:16px;vertical-align:top;white-space:nowrap}
+.gm-pads{margin-top:24px;color:#c9c3b6;font-size:16px;line-height:1.55;max-width:640px}
+.gm-end{text-align:center;padding:0 0 clamp(60px,8vw,110px)} .gm-end p{margin-top:18px;color:#a9a497;font-size:14px}
+@media (max-width:820px){.gm-stages,.gm-moves{grid-template-columns:1fr}.gm-moves img{max-width:340px;margin:auto}.gm-stages div{grid-template-columns:1fr}.gm-hero>img{object-position:55% 0}.gm td{white-space:normal;font-size:15px}.gm tbody th{font-size:20px}}
+</style>
+</head>
+<body class="gm">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav" data-navjs="menu">
+  <a class="brand" href="/" aria-label="Threadia Ai Studios home">
+    <img src="/assets/img/threadia-logo-mark.png" alt="" width="22" height="30">
+    <span>Threadia <em>Ai</em> Studios</span>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <div class="nav-g">
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-music">Music<i></i></button>
+      <div class="nav-panel" id="np-music">
+        <a class="np-feat" href="/#albums"><img src="/assets/img/at.jpg" alt="" loading="lazy"><span class="np-k">Listen</span><b>Original music. One of one.</b></a>
+        <div class="np-grid">
+          <a href="/#today"><b>Today</b><span>What is new on the label</span></a>
+          <a href="/#albums"><b>Albums</b><span>Full records, MP3</span></a>
+          <a href="/#catalogue"><b>Catalogue</b><span>Every single, with previews</span></a>
+          <a href="/#beats"><b>Beats</b><span>License a Grey Beard instrumental</span></a>
+          <a href="/#pulse"><b>Pulse</b><span>Nursing study albums with Nurse NiNi</span></a>
+          <a href="/#spotlight"><b>Spotlight</b><span>The record we are playing now</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-g">
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-series">Agent Threads<i></i></button>
+      <div class="nav-panel" id="np-series">
+        <a class="np-feat" href="/series/agent-threads/"><img src="/series/agent-threads/img/keyart-wide-960.jpg" alt="" loading="lazy"><span class="np-k">Original series · Season One, coming 2027</span><b>Enter the series</b></a>
+        <div class="np-grid">
+          <a class="np-new" href="/games/agent-threads/"><b>Play the game</b><span>Agent Threads, free in your browser, 18 and up</span></a>
+          <a class="np-new" href="/#series"><b>The Series</b><span>Trailer, episodes, cast and story</span></a>
+          <a href="/#comics"><b>Comics</b><span>Issues 1 and 2, free to read</span></a>
+          <a href="/books/agent-threads/"><b>Book One</b><span>The novel, three chapters free</span></a>
+          <a href="/books/agent-threads/#listen"><b>Audiobook</b><span>Full cast, listen free</span></a>
+          <a href="/series/agent-threads/#episodes"><b>Episodes</b><span>Season One, ten episodes</span></a>
+          <a href="/series/agent-threads/#cast"><b>Cast</b><span>Threads, Kai, Rook and the Hollow Five</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-g">
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-books">Books<i></i></button>
+      <div class="nav-panel" id="np-books">
+        <a class="np-feat" href="/#books"><img src="/art/books/the-anunnaki/cover.jpg" alt="" loading="lazy"><span class="np-k">Read and hear</span><b>Books from the studio</b></a>
+        <div class="np-grid">
+          <a href="/#books"><b>Books</b><span>Novels, free chapters first</span></a>
+          <a href="/#audiobooks"><b>Audio Books</b><span>Full cast, free to start</span></a>
+          <a href="/books/the-anunnaki/"><b>The Anunnaki</b><span>Book One of the novel series</span></a>
+          <a href="/books/agent-threads/"><b>Agent Threads, Book One</b><span>The season, in full</span></a>
+          <a href="/books/peep-game/"><b>Peep Game</b><span>The Seven Hermetic Principles</span></a>
+          <a href="/books/drevasque/"><b>Drevasque</b><span>A supernatural romance, in progress</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-g">
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-cols">Columns<i></i></button>
+      <div class="nav-panel" id="np-cols">
+        <a class="np-feat" href="/#threads-col"><img src="/assets/img/og.jpg" alt="" loading="lazy"><span class="np-k">By A.T.</span><b>Receipts, not rumors</b></a>
+        <div class="np-grid">
+          <a href="/#st8"><b>Record St8</b><span>A.T. and T.IQ bust AI myths on video</span></a>
+          <a href="/#threads-col"><b>Pulling Threads</b><span>The music business, from inside it</span></a>
+          <a href="/#loom-col"><b>The Loom</b><span>Tech and AI, for people who live with it</span></a>
+          <a href="/#news"><b>AI Music News</b><span>The week, in brief</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-g">
+      <button class="nav-gb" type="button" aria-expanded="false" aria-controls="np-studio">Studio<i></i></button>
+      <div class="nav-panel" id="np-studio">
+        <a class="np-feat np-feat-logo" href="/#studio"><img src="/assets/img/threadia-logo-mark.png" alt="" loading="lazy"><span class="np-k">Threadia Ai Studios</span><b>Who we are</b></a>
+        <div class="np-grid">
+          <a href="/#studio"><b>The Studio</b><span>How the music gets made</span></a>
+          <a href="/#founders"><b>Founders</b><span>The people behind the label</span></a>
+          <a href="/#join"><b>The A.T. Letter</b><span>Hear it first</span></a>
+          <a href="mailto:admin@threadiaai.com?subject=Threadia%20Ai%20Studios"><b>Contact</b><span>Licensing and press</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main id="main">
+<section class="gm-hero">
+  <img src="img/cover.webp" alt="A.T. with her blade drawn, and the four bosses behind her: The Shotgun, Brick, Silk and Vex" width="1672" height="941" fetchpriority="high">
+  <div class="wrap">
+    <h1>Agent Threads</h1>
+    <div class="gm-row"><a class="gm-play" href="play/">Play free</a><p>Four stages. Four killers. One blade. It runs right here in your browser, with nothing to download. For players 18 and up.</p></div>
+  </div>
+</section>
+
+<section class="gm-sec"><div class="wrap"><h2>Fight your way to Vex</h2><ul class="gm-stages"><li><img src="img/s1.webp" alt="The Last Job, stage 1, in play" width="960" height="540" loading="lazy"><div><b>The Last Job</b><span>Night train. Boss: The Shotgun</span><p>One grey case. A car full of guards. The man at the end does not miss twice.</p></div></li><li><img src="img/s2.webp" alt="Under the El, stage 2, in play" width="960" height="540" loading="lazy"><div><b>Under the El</b><span>Rain alley. Boss: Brick</span><p>Steel knuckles in the rain. He laughs when you hit him. Hit him harder.</p></div></li><li><img src="img/s3.webp" alt="The Safehouse, stage 3, in play" width="960" height="540" loading="lazy"><div><b>The Safehouse</b><span>Underground. Boss: Silk</span><p>She trained beside A.T., and her two knives were built to cut the wire.</p></div></li><li><img src="img/s4.webp" alt="The Gala, stage 4, in play" width="960" height="540" loading="lazy"><div><b>The Gala</b><span>Top floor. Boss: Vex</span><p>White coat, black blade. He parries steel. He has no answer for the Dragon Kick.</p></div></li></ul></div></section>
+<section class="gm-sec" id="moves"><div class="wrap gm-moves">
+  <img src="img/poster.webp" alt="Game poster: A.T., sword in hand, with all four bosses around her" width="900" height="1125" loading="lazy">
+  <div><h2>Learn these five first</h2>
+  <table><thead><tr><th scope="col">Move</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead><tbody><tr><th scope="row">Take the head<small>Finish a weak enemy with the high cut.</small></th><td>Up + U</td><td>Up + RT</td></tr><tr><th scope="row">Parry<small>Right before the hit lands. With the blade out you split the bullet.</small></th><td>Tap Q</td><td>Tap LB</td></tr><tr><th scope="row">Red Thread<small>Gold wire from her bracelets drags three of them in.</small></th><td>Down + E</td><td>Down + RB</td></tr><tr><th scope="row">Dragon Kick<small>Spin, wait for KICK NOW, then end it.</small></th><td>Shift, then K</td><td>B, then Y</td></tr><tr><th scope="row">Rage<small>Fill the bar. Hit harder, move faster, heal on every hit.</small></th><td>R</td><td>View</td></tr></tbody></table>
+  <p class="gm-pads">Walk with WASD, punch with J, kick with K, draw the blade with U. Pair a Bluetooth controller to your computer or phone and press any button. On a phone, turn it sideways and use the buttons on the screen. The full list of moves is in the game.</p></div>
+</div></section>
+<section class="gm-end"><div class="wrap"><a class="gm-play" href="play/">Play free</a><p>Graphic violence, blood and decapitation. You can turn the blood off in the menu. Your progress stays on your own device.</p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/"><img src="/assets/img/threadia-logo-mark.png" alt="" width="22" height="30"><span>Threadia <em>Ai</em> Studios</span></a>
+      <p class="small mutedish">A label of Threadia AI, Inc.</p>
+      <img class="gb-foot" src="/assets/img/greybeard-on-the-track.png" alt="GreyBeardOnTheTrack" width="200" height="44" loading="lazy">
+    </div>
+    <div class="foot-links">
+      <a href="/#series">The Series</a><a href="/#comics">Comics</a><a href="/books/agent-threads/">Book One</a><a href="/#albums">Albums</a><a href="/#catalogue">Catalogue</a>
+      <a href="mailto:admin@threadiaai.com?subject=Agent%20Threads">Contact &amp; licensing</a>
+      <a href="/terms/">Terms of sale</a>
+      <a href="/series/agent-threads/#legal">Rights notice</a>
+    </div>
+  </div>
+  <div class="wrap small mutedish legal">&copy; 2025, 2026 Threadia AI, Inc. All rights reserved. Agent Threads, A.T. and all related characters, names and art are trademarks and copyrights of Threadia AI, Inc. <a href="/series/agent-threads/#legal">Rights and legal notice</a>.</div>
+</footer>
+<script src="/assets/js/nav.js"></script>
+</body>
+</html>
