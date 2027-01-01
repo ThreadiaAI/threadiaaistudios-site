@@ -12,7 +12,18 @@
    "yt": "",
    "rail": [
     {
-     "img": "https://i.ytimg.com/vi/qeWg-A9WhdY/maxresdefault.jpg",
+     "img": "img/song.webp",
+     "square": true,
+     "kick": "The opening song",
+     "title": "Anunnaki by A.T.",
+     "text": "The song that opens this episode, an epic hymn sung in Sumerian. Get the full song now.",
+     "cta": "Get the song",
+     "href": "/music/anunnaki/",
+     "preview": "/previews/s-anunnaki.mp3"
+    },
+    {
+     "img": "/art/t/s-ase.jpg",
+     "square": true,
      "kick": "Music in this episode",
      "title": "ÀṢẸ by A.T.",
      "text": "You hear it in this episode. Get the full song now.",

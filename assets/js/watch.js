@@ -43,7 +43,7 @@
     [].forEach.call(list.children, function (li, k) { li.firstChild.setAttribute('aria-current', k === i ? 'true' : 'false'); });
     rail.textContent = '';
     p.rail.forEach(function (r) {
-      var c = el('div', 'w-card'), d = el('div'); var im = el('img'); im.src = r.img; im.alt = ''; im.loading = 'lazy'; c.appendChild(im);
+      var c = el('div', 'w-card'), d = el('div'); var im = el('img'); im.src = r.img; im.alt = ''; im.loading = 'lazy'; if (r.square) { im.style.aspectRatio = '1'; im.style.height = 'auto'; } c.appendChild(im);
       d.appendChild(el('span', 'k', r.kick)); d.appendChild(el('b', '', r.title)); d.appendChild(el('p', '', r.text));
       if (r.preview) { var a = el('audio'); a.controls = true; a.preload = 'none'; a.src = r.preview; a.setAttribute('aria-label', 'Preview of ' + r.title); d.appendChild(a); }
       var g = el('a', 'w-go', r.cta); g.href = r.href; d.appendChild(g); c.appendChild(d); rail.appendChild(c);
