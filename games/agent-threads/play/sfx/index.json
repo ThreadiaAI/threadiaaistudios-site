@@ -39,5 +39,8 @@
 "spool": "heavy.mp3",
 "garrote": "snap.mp3",
 "music": "music.mp3",
-"spin": "bigslash.mp3"
+"spin": "bigslash.mp3",
+"warp": "warp.mp3",
+"boom": "boom.mp3",
+"won": "won.mp3"
 }
