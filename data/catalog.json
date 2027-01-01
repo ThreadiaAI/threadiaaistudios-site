@@ -3215,7 +3215,8 @@
    "remix": false,
    "preview": "previews/s-ase.mp3",
    "art": "art/t/s-ase.jpg",
-   "format": "MP3"
+   "format": "MP3",
+   "page": "music/ase/"
   },
   {
    "yt": "gawye1-UH4Y",
