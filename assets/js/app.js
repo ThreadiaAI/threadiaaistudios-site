@@ -364,7 +364,8 @@
   }
   $("#licenseInfo").onclick = () => openLicense(null);
   function openBeat(b) {
-    const tiers = STORE.beat_tiers || [{ key: "mp3", name: "Lease", price: STORE.prices.beat_lease, terms: "" }];
+    const tiers = (STORE.beat_tiers || [{ key: "mp3", name: "Lease", price: STORE.prices.beat_lease, terms: "" }])
+      .filter(t => t.key !== "stems" || !(STORE.no_stems || []).includes(b.id));   // no stems on file, so never sell them
     openDrawer(`<p class="kicker">${esc(b.style)} type beat · ${b.bpm} BPM ${esc(b.key)}</p>
       <h2 class="d-title">${esc(b.title)}</h2><p class="d-sub">Produced by Grey Beard</p>
       <div class="d-cover" style="aspect-ratio:16/9;background-image:url('${esc(art(b))}')"></div>
